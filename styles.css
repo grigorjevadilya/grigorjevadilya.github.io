@@ -368,6 +368,57 @@ svg {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.hero__portrait {
+  position: relative;
+  z-index: 1;
+  width: clamp(230px, 27vw, 330px);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+}
+
+.hero__portrait-accent {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  bottom: -16px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, #d8e7e1 0%, #eef3ef 55%, #e3ebe6 100%);
+  border: 1px solid #d2dfd9;
+}
+
+.hero__portrait-img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 26px;
+  border: 8px solid #fbfdfc;
+  background: #e9efec;
+  box-shadow: 0 30px 60px -30px rgba(16, 37, 34, 0.5);
+  filter: saturate(0.92) contrast(1.02);
+}
+
+.hero__portrait-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 14px 30px -20px rgba(16, 37, 34, 0.5);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .hero h1 {
   margin: 18px 0 20px;
   font-family: var(--font-display);
@@ -422,7 +473,8 @@ svg {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 420px;
+  min-height: 500px;
+  padding: 16px;
   animation: rise 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -438,99 +490,15 @@ svg {
 }
 
 .hero__panel::before {
-  width: min(430px, 100%);
-  height: min(430px, 100%);
-  border: 1px solid rgba(47, 111, 99, 0.18);
+  width: min(560px, 112%);
+  height: min(560px, 112%);
+  background: radial-gradient(circle, rgba(47, 111, 99, 0.13) 0%, rgba(47, 111, 99, 0.04) 48%, transparent 70%);
 }
 
 .hero__panel::after {
-  width: min(310px, 78%);
-  height: min(310px, 78%);
-  border: 1px dashed rgba(47, 111, 99, 0.24);
-}
-
-.profile-card {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 352px);
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.profile-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.profile-card__badge {
-  padding: 7px 11px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.profile-card__monogram {
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, var(--accent) 0%, #3f8c7c 100%);
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.profile-card__role {
-  margin-top: 18px;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.profile-card__list {
-  display: grid;
-  gap: 10px;
-  margin: 24px 0;
-}
-
-.profile-card__list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-}
-
-.profile-card__list li::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.profile-card__footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: 0.78rem;
-  color: var(--muted);
+  width: min(470px, 100%);
+  height: min(470px, 100%);
+  border: 1px solid rgba(47, 111, 99, 0.16);
 }
 
 .float-tag {
@@ -549,13 +517,13 @@ svg {
 }
 
 .float-tag--1 {
-  top: 10%;
-  left: 0;
+  top: 7%;
+  left: -30px;
 }
 
 .float-tag--2 {
-  right: 0;
-  bottom: 12%;
+  right: -28px;
+  bottom: 17%;
   animation-delay: -3s;
 }
 
@@ -1064,7 +1032,7 @@ a.contact-link__value:hover {
   }
 
   .hero__panel {
-    min-height: 380px;
+    min-height: 480px;
   }
 
   .about__grid {
@@ -1145,22 +1113,11 @@ a.contact-link__value:hover {
   }
 
   .hero__panel {
-    min-height: 340px;
+    min-height: 400px;
   }
 
   .float-tag {
     display: none;
-  }
-
-  .profile-card {
-    padding: 22px;
-  }
-
-  .profile-card__monogram {
-    width: 68px;
-    height: 68px;
-    border-radius: 20px;
-    font-size: 1.5rem;
   }
 
   .case-card__visual {
