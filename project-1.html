@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 01 — Система оценки клиентского опыта ACSI / FCR · Дилафруз Григорьева</title>
+  <meta name="description" content="Кейс бизнес-аналитика: выстраивание системы оценки клиентского опыта ACSI и FCR в банке, поиск корневых причин сбоев и рост метрик на 15%." />
+  <meta property="og:title" content="Кейс 01 — Система оценки клиентского опыта ACSI / FCR" />
+  <meta property="og:description" content="Как с нуля выстроить аналитику клиентского опыта, найти сбои в CRM и ДБО и поднять ACSI и FCR на 15%." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Кейс 01</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Кейс 01 · Банковский финтех</p>
+          <h1>Система оценки клиентского опыта ACSI / FCR</h1>
+          <p class="case-hero__lead">
+            Как в дивизионе дистанционного обслуживания банка выстроить аналитику
+            клиентского опыта с нуля, найти корневые причины сбоев и поднять
+            удовлетворённость и долю решённых с первого обращения вопросов на 15%.
+          </p>
+
+          <ul class="case-meta">
+            <li>
+              <span>Роль</span>
+              <strong>Бизнес-аналитик процессов · руководитель аналитической группы качества</strong>
+            </li>
+            <li>
+              <span>Домен</span>
+              <strong>Банк · дистанционное обслуживание клиентов</strong>
+            </li>
+            <li>
+              <span>Стек</span>
+              <strong>CRM · телефония и речевая аналитика · MS Excel</strong>
+            </li>
+          </ul>
+        </header>
+
+        <div class="case-body">
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">01</span>
+              <h2>Контекст и задача</h2>
+            </div>
+            <p>
+              В дивизионе дистанционного обслуживания крупного банка не существовало
+              системного алгоритма оценки удовлетворённости клиентов. Операторы
+              работали с противоречивыми скриптами, в CRM и мобильном приложении (ДБО)
+              возникали логические сбои, а клиенты не получали оперативных статусов
+              по своим обращениям.
+            </p>
+            <p>
+              Из-за этого вопросы не решались с первого раза: клиенты массово
+              перезванивали на горячую линию и оставляли негативные оценки. Задачей
+              было с нуля выстроить систему аналитики клиентского опыта, найти
+              корневые причины сбоев и снизить поток повторных обращений.
+            </p>
+            <ul class="case-list">
+              <li>Не было единых критериев и регулярной отчётности по ACSI и FCR.</li>
+              <li>Скрипты, CRM и мобильное приложение противоречили друг другу.</li>
+              <li>Клиенты не видели статус заявки и звонили повторно за уточнением.</li>
+            </ul>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">02</span>
+              <h2>Что было сделано</h2>
+            </div>
+
+            <div class="case-steps">
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Методология оценки с нуля</h3>
+                  <p>
+                    Спроектировала алгоритмы и критерии оценки сквозных метрик:
+                    ACSI (индекс удовлетворённости клиентов) и FCR (доля вопросов,
+                    решённых с первого обращения). Определила формы регулярной
+                    отчётности, по которым команда начала работать системно.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Анализ «As Is» и требования «To Be»</h3>
+                  <p>
+                    Ежедневно анализировала до 50 негативных обращений и логов,
+                    группировала причины сбоев в сводных таблицах Excel и выявляла
+                    логические ошибки в мобильном приложении и CRM. Найденные баги
+                    переводила в структурированные табличные требования и передавала
+                    в ИТ-департамент.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Экономическое обоснование СМС-уведомлений</h3>
+                  <p>
+                    Выявила, что значительная доля повторных звонков связана
+                    с ожиданием статуса по заявке. После первичного отказа руководства
+                    из-за стоимости трафика собрала аналитику в Excel: посчитала
+                    затраты времени операторов на однотипные запросы и сравнила
+                    стоимость звонка с ценой СМС. Наглядный расчёт окупаемости убедил
+                    менеджмент запустить доработку.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Масштабирование и контроль качества</h3>
+                  <p>
+                    После отладки процесса собрала и возглавила небольшую
+                    аналитическую группу: распределила потоки задач между
+                    специалистами и выстроила контроль качества анализа обращений.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <ul class="tag-list case-block__tags" aria-label="Использованные инструменты">
+              <li>CRM</li>
+              <li>Платформа телефонии</li>
+              <li>Речевая аналитика</li>
+              <li>MS Excel · сводные таблицы</li>
+              <li>Юнит-экономика</li>
+              <li>«As Is / To Be»</li>
+            </ul>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">03</span>
+              <h2>Результаты и эффект</h2>
+            </div>
+
+            <div class="case-results">
+              <div class="case-result">
+                <strong>+15%</strong>
+                <span>рост сквозных метрик ACSI и FCR</span>
+              </div>
+              <div class="case-result">
+                <strong>СМС</strong>
+                <span>автоматические статусы вместо повторных звонков</span>
+              </div>
+              <div class="case-result">
+                <strong>−</strong>
+                <span>поток дублирующих обращений в контакт-центр</span>
+              </div>
+            </div>
+
+            <ul class="case-list case-list--check">
+              <li>
+                Устранены выявленные баги ПО, доработана логика мобильного приложения
+                и обновлены скрипты по переданным требованиям.
+              </li>
+              <li>
+                Сквозные метрики удовлетворённости и решения вопросов с первого
+                обращения выросли на 15%.
+              </li>
+              <li>
+                Внедрены автоматические СМС-уведомления: клиенты получают статус
+                по заявке, линия разгружена от дублирующих звонков.
+              </li>
+              <li>
+                Создана и возглавлена аналитическая группа, выстроен регулярный
+                контроль качества анализа обращений.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="nda-note" role="note" aria-label="Примечание о конфиденциальности" data-reveal>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            <path d="M12 15v2"></path>
+          </svg>
+          <p>
+            <strong>Конфиденциальность.</strong> В связи с соглашением о неразглашении
+            (NDA) внутренние документы, схемы и скриншоты систем по данному проекту
+            не публикуются.
+          </p>
+        </aside>
+
+        <div class="case-footer">
+          <a class="button button--primary" href="index.html#cases"><span aria-hidden="true">←</span> Назад к портфолио</a>
+          <a class="case-footer__next" href="project-2.html">Ещё один кейс <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
