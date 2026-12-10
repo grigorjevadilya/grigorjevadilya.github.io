@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TO BE — Рецепты в приложении Самокат · BPMN 2.0</title>
+<style>
+  :root{
+    --pink:#ff4d6d; --coral:#ff7a59; --ink:#3b1f27; --muted:#8a6470;
+    --line:#f0d3da; --bg:#fff7f8; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;overflow:hidden}
+  header{height:64px;display:flex;align-items:center;gap:18px;padding:0 22px;background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:5}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .logo .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--coral));box-shadow:0 4px 10px rgba(255,77,109,.35)}
+  .title{font-size:15px;font-weight:700}
+  .subtitle{font-size:12px;color:var(--muted);margin-top:1px}
+  .spacer{flex:1}
+  .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  button.tool{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;height:34px;min-width:34px;padding:0 11px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  button.tool:hover{border-color:#f3a6b8;background:#fff4f6}
+  button.tool.active{background:#ffe8ee;border-color:#f08ca0;color:#a63f57}
+  .divider{width:1px;height:24px;background:var(--line);margin:0 4px}
+  main{display:flex;height:calc(100% - 64px)}
+  aside{width:280px;min-width:280px;background:var(--card);border-right:1px solid var(--line);padding:18px 18px 26px;overflow:auto}
+  aside h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .legend{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+  .lg{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#4a2a34}
+  .sw{width:30px;height:20px;flex:none;display:flex;align-items:center;justify-content:center}
+  .sw.task{background:#ffe8ee;border:1.4px solid #ef8ba0;border-radius:5px}
+  .sw.service{background:#ffe8ee;border:1.4px solid #ef8ba0;border-radius:5px;font-size:11px;color:#a63f57;font-weight:800}
+  .sw.start{width:18px;height:18px;border-radius:50%;background:#e6f7ea;border:2px solid #3c9a52;margin:0 6px}
+  .sw.end{width:18px;height:18px;border-radius:50%;background:#ffe6e6;border:4px solid #c0392b;margin:0 6px}
+  .sw.xor{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:14px solid #f6d47a;transform:scale(1.05)}
+  .sw.and{width:22px;height:22px;background:#fff3d1;border:1.4px solid #d8a21c;transform:rotate(45deg);border-radius:2px}
+  .sw.seq{width:32px;height:0;border-top:2px solid #7c3b4c;position:relative}
+  .sw.seq:after{content:"";position:absolute;right:-2px;top:-5px;border-left:7px solid #7c3b4c;border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .sw.msg{width:32px;border-top:2px dashed #a25d93}
+  .sw.ann{width:26px;height:17px;background:#fffdf2;border:1px solid #d9c98a;border-radius:3px}
+  .note{font-size:12px;line-height:1.55;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+  .note b{color:var(--ink)}
+  .pill{display:inline-block;background:#ffe8ee;color:#a63f57;border-radius:20px;padding:1px 8px;font-size:10.5px;font-weight:700;margin-right:4px}
+  #stage{position:relative;flex:1;overflow:hidden;cursor:grab;background:
+    radial-gradient(circle at 1px 1px, #f3dde2 1px, transparent 0) 0 0/22px 22px, var(--bg)}
+  #stage.dragging{cursor:grabbing}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  #world svg{display:block;background:#fff;border-radius:6px;box-shadow:0 18px 50px rgba(90,30,45,.16)}
+  .badge{position:absolute;left:18px;bottom:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:11.5px;color:var(--muted);backdrop-filter:blur(4px)}
+  .zoomval{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
+  #world.hide-msg .flow-msg{display:none}
+  #world.hide-ann .annotation{display:none}
+  @media (max-width:900px){aside{display:none}.subtitle{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span><span>Самокат</span></div>
+  <div>
+    <div class="title">TO BE · Рецепты в приложении</div>
+    <div class="subtitle">BPMN 2.0 · 2 пула · 9 задач · 1 XOR · 5 message flows</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="tools">
+    <button class="tool" id="zout" title="Уменьшить">−</button>
+    <button class="tool" id="zin" title="Увеличить">+</button>
+    <button class="tool" id="fit" title="Вписать в экран">Вписать</button>
+    <button class="tool" id="one" title="Масштаб 100%">100%</button>
+    <span class="divider"></span>
+    <button class="tool active" id="tmsg" title="Показать/скрыть message flows">Message flows</button>
+    <button class="tool active" id="tann" title="Показать/скрыть аннотации">Аннотации</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <h3>Легенда</h3>
+    <div class="legend">
+      <div class="lg"><span class="sw task"></span>Задача клиента</div>
+      <div class="lg"><span class="sw service">⚙</span>Сервисная задача</div>
+      <div class="lg"><span class="sw service">✉</span>Отправка сообщения</div>
+      <div class="lg"><span class="sw start"></span>Стартовое событие</div>
+      <div class="lg"><span class="sw end"></span>Конечное событие</div>
+      <div class="lg"><span class="sw xor"></span>XOR — выбор ветки</div>
+      <div class="lg"><span class="sw seq"></span>Поток операций</div>
+      <div class="lg"><span class="sw msg"></span>Message flow</div>
+      <div class="lg"><span class="sw ann"></span>Аннотация</div>
+    </div>
+    <h3>Как читать</h3>
+    <div class="note">
+      <p style="margin:0 0 8px"><span class="pill">5</span>message flows: запросы клиента и ответы приложения.</p>
+      <p style="margin:0 0 8px"><span class="pill">2</span>пула: клиент и приложение Самокат, у каждого свои старт и финиш.</p>
+      <p style="margin:0 0 8px"><b>Клиент:</b> найти рецепт → открыть карточку → выбрать товар → проверить корзину.</p>
+      <p style="margin:0 0 8px"><b>Приложение:</b> принять запрос → найти рецепт и собрать карточку → рассчитать цены и остатки → обновить корзину → отправить уведомление.</p>
+      <p style="margin:0">Сплошные стрелки не пересекают пулы. Бэкенд и даркстор намеренно не показаны — только ключевая логика.</p>
+    </div>
+    <h3 style="margin-top:20px">Файлы</h3>
+    <div class="note" style="border-top:none;padding-top:0">
+      <a href="TO_BE_Recipes.bpmn" style="color:#c24560">TO_BE_Recipes.bpmn</a> — для Camunda / Draw.io<br>
+      <a href="TO_BE_Recipes.svg" style="color:#c24560">TO_BE_Recipes.svg</a> — векторная схема
+    </div>
+  </aside>
+  <section id="stage">
+    <div id="world"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 660" width="100%" height="100%" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#d8a7b3" flood-opacity="0.35"/></filter>
+<marker id="seqArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3b4c"/></marker>
+</defs>
+<rect x="0" y="0" width="1900" height="660" fill="#ffffff"/>
+<g class="pool" data-id="P_Client">
+<rect x="30" y="20" width="1840" height="280" rx="10" fill="#fffafb" stroke="#e6bcc5" stroke-width="1.6"/>
+<line x1="66" y1="20" x2="66" y2="300" stroke="#e6bcc5" stroke-width="1.2"/>
+<text x="0" y="0" transform="translate(52,160) rotate(-90)" text-anchor="middle" font-size="15" font-weight="700" fill="#a63f57">Клиент</text>
+</g>
+<g class="pool" data-id="P_App">
+<rect x="30" y="390" width="1840" height="240" rx="10" fill="#fffafb" stroke="#e6bcc5" stroke-width="1.6"/>
+<line x1="66" y1="390" x2="66" y2="630" stroke="#e6bcc5" stroke-width="1.2"/>
+<text x="0" y="0" transform="translate(52,510) rotate(-90)" text-anchor="middle" font-size="15" font-weight="700" fill="#a63f57">Приложение Самокат</text>
+</g>
+<line x1="666.9" y1="82" x2="709" y2="115" stroke="#b9a3ab" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="901.5" y1="82" x2="837.6" y2="115" stroke="#b9a3ab" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="1577" y1="84" x2="1630" y2="137" stroke="#b9a3ab" stroke-width="1" stroke-dasharray="3 4"/>
+<g class="annotation" data-id="AN1">
+<rect x="470" y="32" width="330" height="50" rx="6" fill="#fffdf2" stroke="#d9c98a" stroke-width="1.1"/>
+<text x="479" y="54" font-size="14.5" fill="#5c4a18">NFR-01: карточка и остатки ≤ 1,5 с</text>
+</g>
+<g class="annotation" data-id="AN2">
+<rect x="820" y="32" width="260" height="50" rx="6" fill="#fffdf2" stroke="#d9c98a" stroke-width="1.1"/>
+<text x="829" y="54" font-size="14.5" fill="#5c4a18">NFR-02: раскрытие ≤ 0,2 с</text>
+</g>
+<g class="annotation" data-id="AN3">
+<rect x="1290" y="30" width="520" height="54" rx="6" fill="#fffdf2" stroke="#d9c98a" stroke-width="1.1"/>
+<text x="1299" y="52" font-size="14.5" fill="#5c4a18">Границы: от открытия приложения до корзины. Оформление,</text>
+<text x="1299" y="72" font-size="14.5" fill="#5c4a18">оплата, сборка и доставка — вне скоупа.</text>
+</g>
+<g class="flow-seq" data-id="F01">
+<polyline points="106,155 140,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F02">
+<polyline points="300,155 380,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F03">
+<polyline points="580,155 660,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F04">
+<polyline points="860,155 940,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F05">
+<polyline points="1160,155 1200,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F06">
+<polyline points="1250,155 1340,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F07">
+<polyline points="1225,130 1225,94 1050,94 1050,115" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F08">
+<polyline points="1520,155 1630,155" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F09">
+<polyline points="126,510 210,510" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F10">
+<polyline points="440,510 540,510" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F11">
+<polyline points="790,510 900,510" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F12">
+<polyline points="1110,510 1220,510" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-seq" data-id="F13">
+<polyline points="1460,510 1620,510" fill="none" stroke="#7c3b4c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#seqArrow)"/>
+</g>
+<g class="flow-msg" data-id="MF1">
+<polyline points="480,195 480,310 108,310 108,492" fill="none" stroke="#a25d93" stroke-width="1.35" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline points="102.1,482.7 108,492 113.9,482.7" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<polyline points="480,195 489,195" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<circle cx="480" cy="195" r="4" fill="#fffafb" stroke="#a25d93" stroke-width="1.3"/>
+</g>
+<g class="flow-msg" data-id="MF2">
+<polyline points="325,470 325,327 760,327 760,195" fill="none" stroke="#a25d93" stroke-width="1.35" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline points="765.9,204.3 760,195 754.1,204.3" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<polyline points="325,470 334,470" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<circle cx="325" cy="470" r="4" fill="#fffafb" stroke="#a25d93" stroke-width="1.3"/>
+</g>
+<g class="flow-msg" data-id="MF3">
+<polyline points="665,470 665,344 1080,344 1080,195" fill="none" stroke="#a25d93" stroke-width="1.35" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline points="1085.9,204.3 1080,195 1074.1,204.3" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<polyline points="665,470 674,470" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<circle cx="665" cy="470" r="4" fill="#fffafb" stroke="#a25d93" stroke-width="1.3"/>
+</g>
+<g class="flow-msg" data-id="MF4">
+<polyline points="1120,195 1120,361 1005,361 1005,470" fill="none" stroke="#a25d93" stroke-width="1.35" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline points="999.1,460.7 1005,470 1010.9,460.7" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<polyline points="1120,195 1129,195" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<circle cx="1120" cy="195" r="4" fill="#fffafb" stroke="#a25d93" stroke-width="1.3"/>
+</g>
+<g class="flow-msg" data-id="MF5">
+<polyline points="1340,470 1340,376 1430,376 1430,195" fill="none" stroke="#a25d93" stroke-width="1.35" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<polyline points="1435.9,204.3 1430,195 1424.1,204.3" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<polyline points="1340,470 1349,470" fill="none" stroke="#a25d93" stroke-width="1.35"/>
+<circle cx="1340" cy="470" r="4" fill="#fffafb" stroke="#a25d93" stroke-width="1.3"/>
+</g>
+<g class="node node-start" data-id="S1">
+<circle cx="88" cy="155" r="18" fill="#e6f7ea" stroke="#3c9a52" stroke-width="2"/>
+</g>
+<g class="node node-task" data-id="C1">
+<rect x="140" y="115" width="160" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="220" y="148" text-anchor="middle" font-size="21" fill="#3b1f27">Открыть</text>
+<text x="220" y="174" text-anchor="middle" font-size="21" fill="#3b1f27">приложение</text>
+</g>
+<g class="node node-task" data-id="C2">
+<rect x="380" y="115" width="200" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="480" y="135" text-anchor="middle" font-size="21" fill="#3b1f27">Найти рецепт:</text>
+<text x="480" y="161" text-anchor="middle" font-size="21" fill="#3b1f27">кнопка или</text>
+<text x="480" y="187" text-anchor="middle" font-size="21" fill="#3b1f27">поиск</text>
+</g>
+<g class="node node-task" data-id="C3">
+<rect x="660" y="115" width="200" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="760" y="135" text-anchor="middle" font-size="21" fill="#3b1f27">Открыть</text>
+<text x="760" y="161" text-anchor="middle" font-size="21" fill="#3b1f27">карточку: шаги</text>
+<text x="760" y="187" text-anchor="middle" font-size="21" fill="#3b1f27">и КБЖУ</text>
+</g>
+<g class="node node-task" data-id="C4">
+<rect x="940" y="115" width="220" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1050" y="148" text-anchor="middle" font-size="21" fill="#3b1f27">Выбрать товар и</text>
+<text x="1050" y="174" text-anchor="middle" font-size="21" fill="#3b1f27">нажать «+»</text>
+</g>
+<g class="node node-xor" data-id="G1">
+<polygon points="1225,130 1250,155 1225,180 1200,155" fill="#fff3d1" stroke="#d8a21c" stroke-width="1.4"/>
+<text x="1225" y="162" text-anchor="middle" font-size="20" fill="#a97b0a">&#215;</text>
+</g>
+<g class="node node-task" data-id="C5">
+<rect x="1340" y="115" width="180" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<text x="1430" y="148" text-anchor="middle" font-size="21" fill="#3b1f27">Проверить</text>
+<text x="1430" y="174" text-anchor="middle" font-size="21" fill="#3b1f27">корзину</text>
+</g>
+<g class="node node-end" data-id="E1">
+<circle cx="1648" cy="155" r="18" fill="#ffe6e6" stroke="#c0392b" stroke-width="4"/>
+</g>
+<g class="node node-msgstart" data-id="MS1">
+<circle cx="108" cy="510" r="18" fill="#e6f7ea" stroke="#3c9a52" stroke-width="2"/>
+<rect x="101" y="505" width="14" height="10" fill="none" stroke="#2f7d44" stroke-width="1"/>
+<polyline points="101,505 108,511 115,505" fill="none" stroke="#2f7d44" stroke-width="1"/>
+</g>
+<g class="node node-service" data-id="A1">
+<rect x="210" y="470" width="230" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<g stroke="#a63f57" stroke-width="1.2" fill="none">
+<circle cx="225" cy="485" r="4.6"/>
+<line x1="229.6" y1="485" x2="232.2" y2="485"/>
+<line x1="228.3" y1="488.3" x2="230.1" y2="490.1"/>
+<line x1="225" y1="489.6" x2="225" y2="492.2"/>
+<line x1="221.7" y1="488.3" x2="219.9" y2="490.1"/>
+<line x1="220.4" y1="485" x2="217.8" y2="485"/>
+<line x1="221.7" y1="481.7" x2="219.9" y2="479.9"/>
+<line x1="225" y1="480.4" x2="225" y2="477.8"/>
+<line x1="228.3" y1="481.7" x2="230.1" y2="479.9"/>
+</g>
+<text x="325" y="490" text-anchor="middle" font-size="21" fill="#3b1f27">Найти рецепт и</text>
+<text x="325" y="516" text-anchor="middle" font-size="21" fill="#3b1f27">сформировать</text>
+<text x="325" y="542" text-anchor="middle" font-size="21" fill="#3b1f27">карточку</text>
+</g>
+<g class="node node-service" data-id="A2">
+<rect x="540" y="470" width="250" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<g stroke="#a63f57" stroke-width="1.2" fill="none">
+<circle cx="555" cy="485" r="4.6"/>
+<line x1="559.6" y1="485" x2="562.2" y2="485"/>
+<line x1="558.3" y1="488.3" x2="560.1" y2="490.1"/>
+<line x1="555" y1="489.6" x2="555" y2="492.2"/>
+<line x1="551.7" y1="488.3" x2="549.9" y2="490.1"/>
+<line x1="550.4" y1="485" x2="547.8" y2="485"/>
+<line x1="551.7" y1="481.7" x2="549.9" y2="479.9"/>
+<line x1="555" y1="480.4" x2="555" y2="477.8"/>
+<line x1="558.3" y1="481.7" x2="560.1" y2="479.9"/>
+</g>
+<text x="665" y="490" text-anchor="middle" font-size="21" fill="#3b1f27">Рассчитать цены и</text>
+<text x="665" y="516" text-anchor="middle" font-size="21" fill="#3b1f27">остатки по</text>
+<text x="665" y="542" text-anchor="middle" font-size="21" fill="#3b1f27">даркстору</text>
+</g>
+<g class="node node-service" data-id="A3">
+<rect x="900" y="470" width="210" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<g stroke="#a63f57" stroke-width="1.2" fill="none">
+<circle cx="915" cy="485" r="4.6"/>
+<line x1="919.6" y1="485" x2="922.2" y2="485"/>
+<line x1="918.3" y1="488.3" x2="920.1" y2="490.1"/>
+<line x1="915" y1="489.6" x2="915" y2="492.2"/>
+<line x1="911.7" y1="488.3" x2="909.9" y2="490.1"/>
+<line x1="910.4" y1="485" x2="907.8" y2="485"/>
+<line x1="911.7" y1="481.7" x2="909.9" y2="479.9"/>
+<line x1="915" y1="480.4" x2="915" y2="477.8"/>
+<line x1="918.3" y1="481.7" x2="920.1" y2="479.9"/>
+</g>
+<text x="1005" y="503" text-anchor="middle" font-size="21" fill="#3b1f27">Добавить товар</text>
+<text x="1005" y="529" text-anchor="middle" font-size="21" fill="#3b1f27">в корзину</text>
+</g>
+<g class="node node-send" data-id="A4">
+<rect x="1220" y="470" width="240" height="80" rx="9" fill="#ffe8ee" stroke="#ef8ba0" stroke-width="1.4" filter="url(#shadow)"/>
+<rect x="1228" y="479" width="16" height="11" rx="1.5" fill="none" stroke="#a63f57" stroke-width="1.1"/>
+<polyline points="1228,480 1236,485 1244,480" fill="none" stroke="#a63f57" stroke-width="1.1"/>
+<text x="1340" y="503" text-anchor="middle" font-size="21" fill="#3b1f27">Отправить клиенту</text>
+<text x="1340" y="529" text-anchor="middle" font-size="21" fill="#3b1f27">уведомление</text>
+</g>
+<g class="node node-end" data-id="E2">
+<circle cx="1638" cy="510" r="18" fill="#ffe6e6" stroke="#c0392b" stroke-width="4"/>
+</g>
+<text x="88" y="189" text-anchor="middle" font-size="14" fill="#6b4550">Потребность</text>
+<text x="1225" y="199" text-anchor="middle" font-size="14" fill="#6b4550">Все</text>
+<text x="1225" y="215" text-anchor="middle" font-size="14" fill="#6b4550">ингредиенты</text>
+<text x="1225" y="231" text-anchor="middle" font-size="14" fill="#6b4550">собраны?</text>
+<text x="1648" y="189" text-anchor="middle" font-size="14" fill="#6b4550">Корзина</text>
+<text x="1648" y="205" text-anchor="middle" font-size="14" fill="#6b4550">сформирована</text>
+<text x="108" y="544" text-anchor="middle" font-size="14" fill="#6b4550">Запрос от клиента</text>
+<text x="1638" y="544" text-anchor="middle" font-size="14" fill="#6b4550">Результат</text>
+<text x="1638" y="560" text-anchor="middle" font-size="14" fill="#6b4550">отправлен</text>
+<text x="1295" y="143" text-anchor="middle" font-size="14.5" fill="#7c3b4c" paint-order="stroke" stroke="#fffafb" stroke-width="4">Да</text>
+<text x="1135" y="86" text-anchor="middle" font-size="14.5" fill="#7c3b4c" paint-order="stroke" stroke="#fffafb" stroke-width="4">Нет</text>
+<text x="290" y="304" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8d4f80" paint-order="stroke" stroke="#ffffff" stroke-width="4">запрос на рецепты</text>
+<text x="540" y="321" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8d4f80" paint-order="stroke" stroke="#ffffff" stroke-width="4">карточка рецепта</text>
+<text x="870" y="338" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8d4f80" paint-order="stroke" stroke="#ffffff" stroke-width="4">матрица: цены и остатки</text>
+<text x="1095" y="356" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8d4f80" paint-order="stroke" stroke="#ffffff" stroke-width="4">«+»</text>
+<text x="1385" y="370" text-anchor="middle" font-size="13.5" font-style="italic" fill="#8d4f80" paint-order="stroke" stroke="#ffffff" stroke-width="4">корзина</text>
+</svg></div>
+    <div class="badge">Перетаскивайте схему · колесо — масштаб · двойной клик — вписать</div>
+    <div class="zoomval" id="zv">100%</div>
+  </section>
+</main>
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const world = document.getElementById('world');
+  const svg = world.querySelector('svg');
+  const zv = document.getElementById('zv');
+  let scale = 1, tx = 0, ty = 0;
+  let vb = {width:2900, height:1760};
+  if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) {
+    vb.width = svg.viewBox.baseVal.width; vb.height = svg.viewBox.baseVal.height;
+  }
+  if (svg) {
+    svg.setAttribute('width', vb.width); svg.setAttribute('height', vb.height);
+    svg.style.width = vb.width + 'px'; svg.style.height = vb.height + 'px';
+    world.style.width = vb.width + 'px'; world.style.height = vb.height + 'px';
+  }
+  function apply(){
+    world.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    zv.textContent = Math.round(scale * 100) + '%';
+  }
+  function fit(){
+    const r = stage.getBoundingClientRect();
+    scale = Math.min((r.width - 40) / vb.width, (r.height - 40) / vb.height);
+    scale = Math.max(0.08, Math.min(scale, 2));
+    tx = (r.width - vb.width * scale) / 2;
+    ty = (r.height - vb.height * scale) / 2;
+    apply();
+  }
+  function zoomAt(cx, cy, factor){
+    const ns = Math.max(0.08, Math.min(4, scale * factor));
+    const k = ns / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = ns; apply();
+  }
+  document.getElementById('zin').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1.25); };
+  document.getElementById('zout').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 0.8); };
+  document.getElementById('fit').onclick = fit;
+  document.getElementById('one').onclick = () => { scale = 1; tx = 20; ty = 20; apply(); };
+  document.getElementById('tmsg').onclick = function(){ world.classList.toggle('hide-msg'); this.classList.toggle('active'); };
+  document.getElementById('tann').onclick = function(){ world.classList.toggle('hide-ann'); this.classList.toggle('active'); };
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 0.89);
+  }, {passive:false});
+  let drag = false, sx = 0, sy = 0;
+  stage.addEventListener('mousedown', function(e){ drag = true; sx = e.clientX - tx; sy = e.clientY - ty; stage.classList.add('dragging'); });
+  window.addEventListener('mousemove', function(e){ if(!drag) return; tx = e.clientX - sx; ty = e.clientY - sy; apply(); });
+  window.addEventListener('mouseup', function(){ drag = false; stage.classList.remove('dragging'); });
+  stage.addEventListener('dblclick', fit);
+  window.addEventListener('resize', function(){ /* keep view */ });
+  fit();
+})();
+</script>
+</body>
+</html>

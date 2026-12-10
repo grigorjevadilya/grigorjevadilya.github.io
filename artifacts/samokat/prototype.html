@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Самокат · Рецепты — кликабельный прототип</title>
+<style>
+  :root{
+    --pink:#ff4f6e; --pink-2:#ff7a59; --pink-soft:#ffe8ee; --pink-soft-2:#fff1f4;
+    --ink:#2e1b22; --muted:#8b6b75; --line:#f3dce2; --card:#ffffff; --bg:#fff7f9;
+    --green:#2fa36b; --green-soft:#e7f7ef; --amber:#b9821a; --amber-soft:#fff4d9;
+    --red:#d64545; --radius:18px;
+    --shadow:0 10px 30px rgba(120,40,60,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 12% 8%, #ffd9e2 0%, transparent 60%),
+      radial-gradient(800px 520px at 88% 92%, #ffe1d3 0%, transparent 62%),
+      linear-gradient(140deg,#fff3f6,#ffeef2 55%,#fff6f1);
+    display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;
+  }
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid #ff92a6;outline-offset:2px}
+  .ic{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- phone shell ---------- */
+  .phone{
+    position:relative;width:390px;height:844px;max-height:calc(100vh - 28px);
+    background:#fff;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 0 0 10px #2a171d, 0 0 0 12px #46262f, 0 34px 90px rgba(80,20,40,.35);
+  }
+  .island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:108px;height:26px;border-radius:16px;background:#1d1114;z-index:60;pointer-events:none}
+  #app{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);position:relative}
+  #screens{flex:1;min-height:0;position:relative}
+
+  .statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#3a2229;background:transparent;z-index:5}
+  .statusbar .sb-r{display:flex;align-items:center;gap:5px}
+  .sb-bars{display:flex;align-items:flex-end;gap:2px;height:11px}
+  .sb-bars i{width:3px;background:currentColor;border-radius:1px;display:block}
+  .sb-bars i:nth-child(1){height:4px}.sb-bars i:nth-child(2){height:6px}.sb-bars i:nth-child(3){height:9px}.sb-bars i:nth-child(4){height:11px}
+  .sb-batt{width:20px;height:10px;border:1.4px solid currentColor;border-radius:3px;position:relative;padding:1.4px}
+  .sb-batt:after{content:"";position:absolute;right:-3.4px;top:2.4px;width:2px;height:3.6px;background:currentColor;border-radius:0 1px 1px 0}
+  .sb-batt i{display:block;height:100%;width:72%;background:currentColor;border-radius:1px}
+
+  /* ---------- screens ---------- */
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);transform:translateX(24px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+  .screen.active{transform:none;opacity:1;pointer-events:auto}
+  .screen.under{transform:translateX(-14px)}
+  .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:18px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .screen.has-bar .scroll{padding-bottom:96px}
+  .screen.has-nav .scroll{padding-bottom:96px}
+
+  /* ---------- common ---------- */
+  .topbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 16px 10px}
+  .topbar h1{font-size:20px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+  .topbar .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);flex:none;transition:.15s}
+  .iconbtn:active{transform:scale(.94)}
+  .iconbtn.ghost{background:rgba(255,255,255,.75);backdrop-filter:blur(8px)}
+  .spacer{flex:1}
+  .logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:19px;letter-spacing:-.02em}
+  .logo .dot{width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,var(--pink),var(--pink-2));box-shadow:0 4px 10px rgba(255,79,110,.4);position:relative}
+  .logo .dot:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #fff;opacity:.85}
+  .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:11.5px;font-weight:600;color:#55333d;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip .ic{width:14px;height:14px;color:var(--pink)}
+  .chip .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #a8818c;margin-left:1px}
+  .head{padding:6px 16px 12px}
+  .head h1{font-size:26px;line-height:1.1;margin:0 0 4px;font-weight:900;letter-spacing:-.03em}
+  .head p{margin:0;font-size:12.5px;color:var(--muted)}
+  .section{padding:16px 16px 4px}
+  .section-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .section-h h2{font-size:15.5px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .section-h .link{background:none;border:none;color:var(--pink);font-size:12px;font-weight:700;padding:2px}
+  .hscroll{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}
+  .hscroll::-webkit-scrollbar{display:none}
+  .hscroll>*{scroll-snap-align:start;flex:none}
+
+  /* home */
+  .home-top{flex:none;display:flex;align-items:center;gap:10px;padding:4px 16px 8px}
+  .searchbar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 12px;height:46px;box-shadow:0 6px 16px rgba(120,40,60,.05);margin:2px 16px 6px}
+  .searchbar .ic{width:19px;height:19px;color:#a8818c;flex:none}
+  .searchbar input{flex:1;min-width:0;border:none;background:transparent;font-size:14px;color:var(--ink);outline:none}
+  .searchbar input::placeholder{color:#b2939c}
+  .searchbar .mic{width:18px;height:18px;color:#c7a7b0}
+
+  .hero{margin:12px 16px;border-radius:24px;padding:22px 20px;position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(125deg,#ff3f67 0%,#ff5f70 45%,#ff8a5c 100%);
+    box-shadow:0 16px 34px rgba(255,79,110,.3)}
+  .hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-70px;background:rgba(255,255,255,.16)}
+  .hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:20px;bottom:-72px;background:rgba(255,255,255,.12)}
+  .hero .kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+  .hero h2{font-size:24px;line-height:1.12;margin:8px 0 6px;font-weight:900;letter-spacing:-.02em;max-width:232px}
+  .hero p{font-size:12.5px;line-height:1.45;margin:0 0 16px;opacity:.92;max-width:225px}
+  .hero .btn-hero{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#e8335a;border:none;border-radius:14px;padding:11px 16px;font-size:13.5px;font-weight:800;box-shadow:0 8px 18px rgba(120,10,40,.18);position:relative;z-index:1}
+  .hero .btn-hero .ic{width:17px;height:17px;stroke-width:2.2}
+  .hero .food{position:absolute;right:-6px;bottom:-16px;font-size:104px;line-height:1;transform:rotate(-12deg);filter:drop-shadow(0 12px 18px rgba(120,20,40,.25));pointer-events:none}
+
+  .tags{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+  .tags::-webkit-scrollbar{display:none}
+  .tag{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:600;color:#5a3641}
+  .tag.active{background:#ffe1e8;border-color:#ffc2cf;color:#c22b4c}
+
+  .recipe-card{width:172px;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 8px 20px rgba(120,40,60,.06);text-align:left;padding:0}
+  .recipe-card .img{height:112px;display:grid;place-items:center;font-size:54px;position:relative}
+  .recipe-card .img .badge-time{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:#4a2a34;border-radius:8px;padding:3px 7px;font-size:10px;font-weight:800;display:flex;align-items:center;gap:3px}
+  .recipe-card .img .badge-time .ic{width:11px;height:11px}
+  .recipe-card .body{padding:10px 11px 12px}
+  .recipe-card .body b{display:block;font-size:12.5px;line-height:1.28;font-weight:800;min-height:32px}
+  .recipe-card .body span{display:block;margin-top:5px;font-size:10.5px;color:var(--muted)}
+  .recipe-card:active{transform:scale(.985)}
+
+  .prod-row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px;width:100%;text-align:left}
+  .prod-thumb{width:54px;height:54px;border-radius:13px;display:grid;place-items:center;font-size:27px;flex:none}
+  .prod-row .info{flex:1;min-width:0}
+  .prod-row .info b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prod-row .info span{font-size:10.5px;color:var(--muted)}
+  .prod-row .price{font-size:13px;font-weight:800;white-space:nowrap}
+  .price small{font-size:10px;font-weight:600;color:var(--muted);text-decoration:line-through;margin-left:3px}
+
+  .addbtn{width:32px;height:32px;border-radius:10px;border:none;background:var(--pink-soft);color:#d12a4e;display:grid;place-items:center;flex:none}
+  .addbtn .ic{width:16px;height:16px;stroke-width:2.4}
+  .addbtn:active{transform:scale(.9)}
+  .addbtn[disabled]{background:#f4eef0;color:#c4aeb5;cursor:not-allowed}
+
+  /* bottom nav */
+  .tabbar{position:absolute;left:0;right:0;bottom:0;height:76px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-around;padding:9px 10px 0;z-index:30}
+  .tab{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#a78690;font-size:9.5px;font-weight:700;width:64px;padding:4px 0;position:relative}
+  .tab .ic{width:21px;height:21px}
+  .tab.active{color:var(--pink)}
+  .tab .cnt{position:absolute;top:0;right:13px;min-width:16px;height:16px;border-radius:8px;background:var(--pink);color:#fff;font-size:9px;display:grid;place-items:center;padding:0 4px;font-weight:800;border:2px solid #fff}
+
+  /* hub */
+  .hub-hero{margin:4px 16px 8px;border-radius:20px;padding:16px;background:linear-gradient(120deg,#fff0f3,#ffe3d9);border:1px solid #ffd6de;display:flex;align-items:center;gap:12px}
+  .hub-hero .em{font-size:40px}
+  .hub-hero b{display:block;font-size:14px;margin-bottom:3px}
+  .hub-hero span{font-size:11.5px;color:#7c5560;line-height:1.4;display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+  .r-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+  .r-card .img{height:92px;display:grid;place-items:center;font-size:44px}
+  .r-card .body{padding:8px 10px 10px}
+  .r-card .body b{font-size:12px;line-height:1.25;display:block;min-height:30px}
+  .r-card .body span{font-size:10px;color:var(--muted)}
+
+  /* search */
+  .search-top{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 10px}
+  .search-top .searchbar{margin:0;flex:1;height:44px}
+  .search-top .cancel{background:none;border:none;color:var(--pink);font-size:13px;font-weight:700;padding:6px}
+  .notice{margin:8px 16px 12px;border-radius:14px;padding:12px 13px;background:var(--amber-soft);border:1px solid #f0dca6;color:#6d5312;font-size:11.5px;line-height:1.45;display:flex;gap:9px}
+  .notice .ic{width:17px;height:17px;flex:none;margin-top:1px}
+  .notice b{display:block;margin-bottom:2px;font-size:12px}
+  .empty{padding:38px 28px;text-align:center;color:var(--muted)}
+  .empty .em{font-size:46px;display:block;margin-bottom:12px}
+  .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+  .empty p{font-size:12px;line-height:1.5;margin:0 0 16px}
+  .btn{border:none;border-radius:13px;padding:12px 16px;font-size:13px;font-weight:800;background:var(--pink);color:#fff;box-shadow:0 8px 18px rgba(255,79,110,.28)}
+  .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn:active{transform:scale(.985)}
+
+  .rec-tile{margin:0 16px 12px;border-radius:20px;background:#fff;border:1px solid #ffd3dd;overflow:hidden;box-shadow:0 12px 26px rgba(120,40,60,.08);display:flex;text-align:left;padding:0;width:calc(100% - 32px)}
+  .rec-tile .img{width:104px;flex:none;display:grid;place-items:center;font-size:52px;position:relative}
+  .rec-tile .img .badge{position:absolute;top:8px;left:8px;background:#fff;color:#c22b4c;font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:7px;padding:3px 6px}
+  .rec-tile .body{padding:12px 12px 12px 0;flex:1;min-width:0}
+  .rec-tile .body b{font-size:14px;line-height:1.25;display:block;margin-bottom:5px}
+  .rec-tile .body p{font-size:10.5px;color:var(--muted);margin:0 0 8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rec-tile .meta{display:flex;gap:9px;font-size:10px;color:#6b4550;font-weight:600;align-items:center}
+  .rec-tile .meta .ic{width:12px;height:12px;color:var(--pink)}
+  .rec-tile .go{margin-top:9px;font-size:11px;font-weight:800;color:var(--pink);display:flex;align-items:center;gap:3px}
+  .rec-tile .go .ic{width:13px;height:13px}
+
+  /* recipe */
+  .recipe-top{position:absolute;top:8px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;z-index:20}
+  .recipe-hero{height:214px;display:grid;place-items:center;font-size:108px;position:relative;flex:none;margin:0}
+  .recipe-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%,rgba(255,255,255,.9) 100%)}
+  .recipe-sheet{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;z-index:2;padding:18px 16px 0}
+  .recipe-title{font-size:23px;line-height:1.12;font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
+  .meta-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .mchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px 9px;font-size:10.5px;font-weight:700;color:#5a3641}
+  .mchip .ic{width:12px;height:12px;color:var(--pink)}
+
+  .steps-wrap{position:relative}
+  .steps{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:none;width:148px;scroll-snap-align:start;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+  .step .pic{height:96px;display:grid;place-items:center;font-size:46px;position:relative}
+  .step .num{position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:#c22b4c;font-size:10.5px;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .step .txt{padding:8px 9px 10px;font-size:10.5px;line-height:1.35;color:#4b2b34}
+  .dots{display:flex;justify-content:center;gap:4px;margin:0 0 8px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:#e7ccd4;transition:.2s}
+  .dots i.on{width:16px;border-radius:4px;background:var(--pink)}
+
+  .expand{margin:4px 0 0;border-top:1px dashed var(--line);padding-top:12px}
+  .expand-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:none;padding:2px 0;font-size:13px;font-weight:800;color:var(--ink)}
+  .expand-btn .left{display:flex;align-items:center;gap:7px}
+  .expand-btn .ic{width:16px;height:16px;color:var(--pink);transition:transform .2s}
+  .expand.open .expand-btn .ic{transform:rotate(180deg)}
+  .speed{font-size:9px;font-weight:800;color:#2f8a5c;background:var(--green-soft);border-radius:6px;padding:2px 5px}
+  .expand-body{max-height:0;overflow:hidden;transition:max-height .2s ease;opacity:0}
+  .expand.open .expand-body{max-height:340px;opacity:1}
+  .expand-body p{font-size:12px;line-height:1.55;color:#5d3b45;margin:10px 0 12px}
+  .kbju{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+  .kbju div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
+  .kbju b{display:block;font-size:14px;font-weight:900}
+  .kbju span{font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+
+  .ing-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px}
+  .ing-head h2{font-size:17px;margin:0;font-weight:900;letter-spacing:-.02em}
+  .ing-head span{font-size:10.5px;color:var(--muted)}
+  .cat{margin-top:14px}
+  .cat-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+  .cat-h b{font-size:12.5px;font-weight:800}
+  .cat-h span{font-size:9.5px;color:var(--muted)}
+  .brands{display:flex;gap:9px;overflow-x:auto;padding:1px 0 4px;scrollbar-width:none}
+  .brands::-webkit-scrollbar{display:none}
+  .brand{flex:none;width:141px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;position:relative;transition:.2s}
+  .brand .top{display:flex;align-items:flex-start;gap:7px}
+  .brand .top>div:last-child{min-width:0;flex:1}
+  .brand .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex:none}
+  .brand .brandname{font-size:8.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--pink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .pname{font-size:10.5px;line-height:1.3;color:#3d232b;margin-top:1px;min-height:27px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .brand .bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:7px;gap:4px}
+  .brand .p{font-size:13.5px;font-weight:900;line-height:1.1}
+  .brand .p small{display:block;font-size:8.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .brand .plus{width:28px;height:28px;border-radius:9px;border:none;background:var(--pink-soft);color:#d12a4e;display:grid;place-items:center;flex:none}
+  .brand .plus .ic{width:14px;height:14px;stroke-width:2.6}
+  .brand .plus:active{transform:scale(.9)}
+  .brand.out{background:#fbf6f7;border-style:dashed}
+  .brand.out .ico,.brand.out .pname,.brand.out .p{opacity:.5}
+  .brand.out .plus{display:none}
+  .soldout{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+  .soldout b{font-size:9px;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:3px 5px;font-weight:800}
+  .soldout button{background:none;border:none;font-size:9px;font-weight:800;color:var(--pink);padding:2px;text-decoration:underline;text-underline-offset:2px}
+  .brand.pulse{animation:pulse 1s ease 2}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,79,110,0)}50%{box-shadow:0 0 0 5px rgba(255,79,110,.22)}}
+
+  .cartbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;gap:12px;background:#2e1b22;color:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 14px 30px rgba(46,27,34,.35)}
+  .cartbar.show{display:flex}
+  .cartbar .n{width:30px;height:30px;border-radius:10px;background:var(--pink);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+  .cartbar .t{flex:1;min-width:0}
+  .cartbar .t b{display:block;font-size:10px;font-weight:600;opacity:.7}
+  .cartbar .t span{font-size:14px;font-weight:900}
+  .cartbar button{border:none;border-radius:12px;background:#fff;color:#2e1b22;font-size:11.5px;font-weight:800;padding:9px 12px;white-space:nowrap}
+
+  /* cart */
+  .cart-list{padding:2px 16px}
+  .cart-item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:9px}
+  .cart-item .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:none}
+  .cart-item .inf{flex:1;min-width:0}
+  .cart-item .inf b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-item .inf span{font-size:9.5px;color:var(--muted);display:block;margin-top:1px}
+  .cart-item .inf .warn{font-size:9px;color:var(--amber);margin-top:3px;display:flex;align-items:center;gap:3px}
+  .cart-item .inf .warn .ic{width:11px;height:11px}
+  .qty{display:flex;align-items:center;gap:7px;background:var(--pink-soft-2);border-radius:10px;padding:3px}
+  .qty button{width:24px;height:24px;border-radius:7px;border:none;background:#fff;display:grid;place-items:center;color:#c22b4c}
+  .qty button .ic{width:12px;height:12px;stroke-width:2.6}
+  .qty b{font-size:11px;min-width:10px;text-align:center}
+  .sum-card{margin:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+  .sum-row{display:flex;justify-content:space-between;font-size:12px;color:#5d3b45;padding:5px 0}
+  .sum-row.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:11px;font-size:15px;font-weight:900;color:var(--ink)}
+  .sum-row.total span:last-child{font-size:18px}
+  .sum-row .free{color:var(--green);font-weight:800}
+  .promo{margin:0 16px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(110deg,#fff3e8,#ffe8ee);border:1px dashed #ffc3b0;border-radius:14px;padding:11px 12px;font-size:10.5px;color:#7a4a3b;line-height:1.4}
+  .promo .em{font-size:22px}
+
+  /* modal / sheet */
+  .scrim{position:absolute;inset:0;background:rgba(38,18,26,.42);opacity:0;pointer-events:none;transition:.22s;z-index:80;backdrop-filter:blur(2px)}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:8px 16px 24px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:90;max-height:82%;overflow:auto}
+  .sheet.show{transform:none}
+  .grab{width:40px;height:4px;border-radius:2px;background:#ecd6dc;margin:4px auto 12px}
+  .sheet h3{font-size:18px;margin:0 0 4px;font-weight:900;letter-spacing:-.02em}
+  .sheet .sub{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+  .store{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px;background:#fff;width:100%;text-align:left;position:relative}
+  .store.on{border-color:#ff9db0;background:#fff6f8}
+  .store .pin{width:34px;height:34px;border-radius:11px;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;flex:none}
+  .store .pin .ic{width:17px;height:17px}
+  .store b{display:block;font-size:12px;font-weight:800}
+  .store span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .store .eta{font-size:9.5px;font-weight:800;color:var(--green);margin-top:4px}
+  .store .check{position:absolute;right:11px;top:11px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+  .store.on .check{background:var(--pink);border-color:var(--pink)}
+  .store .check .ic{width:12px;height:12px;stroke-width:3}
+
+  .demopanel{position:absolute;right:14px;bottom:92px;z-index:70;width:238px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(70,20,40,.22);padding:12px;display:none}
+  .demopanel.show{display:block}
+  .demopanel h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .demopanel .switch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-size:10.5px;font-weight:600;color:#4b2b34}
+  .demopanel .switch small{display:block;font-weight:500;color:var(--muted);font-size:9px;margin-top:1px}
+  .toggle{width:34px;height:20px;border-radius:12px;background:#e9d5db;border:none;position:relative;flex:none;transition:.2s}
+  .toggle:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .toggle.on{background:var(--pink)}
+  .toggle.on:after{left:17px}
+  .demopanel .dbtn{width:100%;margin-top:8px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px;font-size:10px;font-weight:700;color:#5d3b45}
+
+  .toast{position:absolute;left:50%;bottom:102px;transform:translate(-50%,18px);background:#2e1b22;color:#fff;font-size:11.5px;font-weight:600;padding:10px 14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.24s;z-index:120;max-width:320px;text-align:center;line-height:1.35}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .skeleton{background:linear-gradient(100deg,#f6e8ec 30%,#fdf3f5 50%,#f6e8ec 70%);background-size:220% 100%;animation:sh 1.2s infinite;border-radius:12px}
+  @keyframes sh{to{background-position:-120% 0}}
+  .sk-card{height:150px;border-radius:16px;margin-bottom:10px}
+
+  /* extra components */
+  .iconbtn.liked{color:var(--pink);border-color:#ffc3cf;background:#fff3f6}
+  .iconbtn.liked .ic{fill:var(--pink)}
+  .hint-line{font-size:10.5px;color:var(--muted);margin:3px 0 0;line-height:1.4}
+  .stock-error{margin:12px 0 4px;border:1px solid #f3c9c9;background:#fff5f5;border-radius:16px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+  .stock-error .ic{width:18px;height:18px;color:#cf4444;flex:none;margin-top:1px}
+  .stock-error b{display:block;font-size:12.5px;margin-bottom:3px;color:#8d2b2b}
+  .stock-error p{font-size:10.5px;line-height:1.45;color:#8a5555;margin:0 0 9px}
+  .stock-error .btn{padding:8px 12px;font-size:10.5px;background:#fff;color:#b23636;border:1px solid #f0bfbf;box-shadow:none}
+  .cart-foot{padding:4px 16px 22px}
+  .cart-foot .btn{width:100%}
+  .search-sug{margin:4px 16px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .search-sug h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .sug-chips{display:flex;gap:7px;flex-wrap:wrap}
+  .sug{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 11px;font-size:11.5px;font-weight:600;color:#5a3641}
+  .sug:active{background:#fff1f4}
+  .product-list{display:flex;flex-direction:column;gap:9px;padding:0 16px}
+  .section-sub{font-size:10.5px;color:var(--muted);margin:-4px 0 10px}
+  .mini-caption{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#b08d97;margin:0 0 7px}
+  .sheet .btn{width:100%;margin-top:6px}
+  .sheet .btn+.btn{margin-top:8px}
+  .sheet .order-emoji{font-size:46px;text-align:center;margin:4px 0 10px}
+  .sheet .order-text{font-size:12px;line-height:1.55;color:#65424c;text-align:center;margin:0 0 14px}
+
+  @media (max-width:480px){
+    body{display:block;background:#fff;overflow:hidden}
+    .phone{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+    .island{display:none}
+    #app{height:100%}
+  }
+  @media (max-height:880px) and (min-width:481px){
+    .phone{height:calc(100vh - 28px)}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8.5 7.5h7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5.4M17.5 14.7c2 .5 3.2 1.9 3.6 4.3"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.3 6-5.4 0-2.4-1.4-4.3-3.2-6.1-.5 1.4-1.3 2.4-2.4 3.1.2-3.3-1.1-6-3.8-7.9.2 2.6-.6 4.4-1.8 6.1C5.6 12.3 5 13.9 5 15.6 5 18.7 8 21 12 21z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z"/><path d="M12 9v5M12 17.2v.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/></symbol>
+</svg>
+
+<div class="phone" id="phone">
+  <div class="island"></div>
+  <div id="app">
+    <div class="statusbar"><span>12:30</span><span class="sb-r"><span class="sb-bars"><i></i><i></i><i></i><i></i></span><span class="sb-batt"><i></i></span></span></div>
+    <div id="screens"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="demopanel" id="demoPanel"></div>
+  </div>
+</div>
+<script>
+/* ---------- данные прототипа ---------- */
+const STORE_LIST = [
+  { id:'lenina', name:'Самокат на Ленина', addr:'ул. Ленина, 42', eta:'12–20 мин', emoji:'🏪' },
+  { id:'mira',   name:'Самокат на Мира',   addr:'ул. Мира, 18',   eta:'15–25 мин', emoji:'🏬' }
+];
+
+const RECIPES = [
+  {
+    id:'pasta',
+    title:'Паста с томатами и базиликом',
+    short:'Сочные томаты, пармезан и свежий базилик — ужин за 25 минут.',
+    emoji:'🍝',
+    grad:'linear-gradient(135deg,#ffe3c4 0%,#ffb98f 55%,#ff9d76 100%)',
+    time:25, portions:4, kcal:520, prot:18, fat:16, carb:72,
+    desc:'Обжарьте чеснок на оливковом масле, добавьте томаты и тушите 10 минут. Отварите спагетти аль денте, соедините с соусом, снимите с огня и добавьте пармезан и базилик. Секрет — ложка воды от пасты: соус станет шелковистым.',
+    tags:['Паста','На ужин','Быстро'],
+    steps:[
+      { emoji:'🧄', text:'Разогрейте масло и обжарьте чеснок 1 минуту.' },
+      { emoji:'🍅', text:'Добавьте томаты, соль и тушите 10 минут.' },
+      { emoji:'🍝', text:'Отварите спагетти аль денте 8–9 минут.' },
+      { emoji:'🧀', text:'Соедините с соусом, добавьте пармезан и базилик.' }
+    ],
+    cats:[
+      { name:'Паста', hint:'2 порции', items:[
+        { brand:'Barilla', name:'Спагетти №5', emoji:'🍝', price:189, old:219, weight:'450 г', l:true, m:true, tint:'#fff1d9' },
+        { brand:'De Cecco', name:'Пенне ригате', emoji:'🍜', price:219, weight:'500 г', l:true, m:false, tint:'#fde8d7' },
+        { brand:'Rollton', name:'Лапша яичная', emoji:'🍥', price:79, weight:'400 г', l:true, m:true, tint:'#fff4cf' }
+      ]},
+      { name:'Томаты', hint:'2 банки', items:[
+        { brand:'Pomito', name:'Томаты в собственном соку', emoji:'🥫', price:129, weight:'400 г', l:true, m:true, tint:'#ffe0da' },
+        { brand:'Самокат', name:'Помидоры черри', emoji:'🍅', price:249, weight:'250 г', l:true, m:false, tint:'#ffd9d2' },
+        { brand:'Иль Гранде', name:'Пассата', emoji:'🍅', price:159, weight:'500 г', l:false, m:true, tint:'#ffd5cb' }
+      ]},
+      { name:'Сыр', hint:'1 упаковка', items:[
+        { brand:'Parmigiano', name:'Пармезан 12 месяцев', emoji:'🧀', price:549, weight:'150 г', l:false, m:true, tint:'#fff0bd' },
+        { brand:'Пекорино', name:'Романо тёртый', emoji:'🧀', price:489, weight:'100 г', l:true, m:true, tint:'#ffefc2' }
+      ]},
+      { name:'Зелень', hint:'1 пучок', items:[
+        { brand:'Самокат', name:'Базилик свежий', emoji:'🌿', price:69, weight:'30 г', l:true, m:true, tint:'#dff2d9' },
+        { brand:'Самокат', name:'Петрушка', emoji:'🌱', price:49, weight:'50 г', l:true, m:true, tint:'#e2f5dc' }
+      ]}
+    ]
+  },
+  {
+    id:'chicken',
+    title:'Курица терияки с рисом',
+    short:'Глянцевая курица, рис жасмин и брокколи — как из любимого кафе.',
+    emoji:'🍱',
+    grad:'linear-gradient(135deg,#ffe0d6 0%,#ffb3a0 55%,#f88f7a 100%)',
+    time:30, portions:2, kcal:610, prot:38, fat:18, carb:74,
+    desc:'Обжарьте курицу до корочки, влейте соус терияки и уварите до глянца. Рис промойте и отварите, брокколи бланшируйте 2 минуты. Соберите боул: рис, курица, овощи и кунжут.',
+    tags:['На ужин','Быстро','Азия'],
+    steps:[
+      { emoji:'🍗', text:'Нарежьте курицу и обжарьте до корочки.' },
+      { emoji:'🥣', text:'Влейте терияки и уварите соус до глянца.' },
+      { emoji:'🍚', text:'Отварите рис жасмин 12 минут.' },
+      { emoji:'🥦', text:'Бланшируйте брокколи и соберите боул.' }
+    ],
+    cats:[
+      { name:'Курица', hint:'400 г', items:[
+        { brand:'Самокат', name:'Филе бедра', emoji:'🍗', price:319, weight:'400 г', l:true, m:true, tint:'#ffe2d5' },
+        { brand:'Петелинка', name:'Грудка', emoji:'🍖', price:289, weight:'450 г', l:true, m:true, tint:'#ffe6dc' },
+        { brand:'Мираторг', name:'Филе индейки', emoji:'🦃', price:349, weight:'400 г', l:true, m:false, tint:'#ffe0d2' }
+      ]},
+      { name:'Соус', hint:'1 бутылка', items:[
+        { brand:'Kikkoman', name:'Соус терияки', emoji:'🥣', price:159, weight:'250 мл', l:true, m:true, tint:'#f3e0cf' },
+        { brand:'Сэн Сой', name:'Соевый соус', emoji:'🍶', price:129, weight:'250 мл', l:true, m:true, tint:'#f0dbc8' }
+      ]},
+      { name:'Рис', hint:'1 упаковка', items:[
+        { brand:'Мистраль', name:'Рис жасмин', emoji:'🍚', price:149, weight:'500 г', l:true, m:true, tint:'#f6f0da' },
+        { brand:'Националь', name:'Рис басмати', emoji:'🍛', price:179, weight:'500 г', l:true, m:true, tint:'#f7f1df' }
+      ]},
+      { name:'Овощи', hint:'300 г', items:[
+        { brand:'Самокат', name:'Брокколи', emoji:'🥦', price:129, weight:'300 г', l:true, m:true, tint:'#dff0d5' },
+        { brand:'Самокат', name:'Перец болгарский', emoji:'🫑', price:119, weight:'250 г', l:true, m:true, tint:'#e6f2d3' }
+      ]}
+    ]
+  },
+  {
+    id:'syrniki',
+    title:'Сырники с ягодами',
+    short:'Нежные внутри, золотистые снаружи. Завтрак, который просят повторить.',
+    emoji:'🥞',
+    grad:'linear-gradient(135deg,#ffe8ef 0%,#ffc2cf 55%,#ffa3b5 100%)',
+    time:20, portions:3, kcal:340, prot:16, fat:12, carb:38,
+    desc:'Смешайте творог, яйцо, сахар и муку до однородности. Сформируйте сырники, обваляйте в муке и обжарьте по 3 минуты с каждой стороны. Подавайте с ягодами и сметаной.',
+    tags:['Завтрак','Быстро','Дети'],
+    steps:[
+      { emoji:'🥣', text:'Смешайте творог, яйцо, сахар и муку.' },
+      { emoji:'🤲', text:'Сформируйте сырники и обваляйте в муке.' },
+      { emoji:'🍳', text:'Обжарьте по 3 минуты с каждой стороны.' },
+      { emoji:'🫐', text:'Подавайте с ягодами и сметаной.' }
+    ],
+    cats:[
+      { name:'Творог', hint:'400 г', items:[
+        { brand:'Простоквашино', name:'Творог 5%', emoji:'🥛', price:189, weight:'300 г', l:true, m:true, tint:'#eef2fb' },
+        { brand:'Савушкин', name:'Творог 9%', emoji:'🍶', price:159, weight:'350 г', l:true, m:false, tint:'#eaf0fa' }
+      ]},
+      { name:'Яйца', hint:'2 шт.', items:[
+        { brand:'Самокат', name:'Яйца С1', emoji:'🥚', price:99, weight:'10 шт.', l:true, m:true, tint:'#fff5d9' },
+        { brand:'Окское', name:'Яйца С0', emoji:'🥚', price:129, weight:'10 шт.', l:true, m:true, tint:'#fff2ce' }
+      ]},
+      { name:'Мука', hint:'1 упаковка', items:[
+        { brand:'Макфа', name:'Мука пшеничная', emoji:'🌾', price:89, weight:'1 кг', l:true, m:true, tint:'#f7efdc' },
+        { brand:'Предпортовая', name:'Мука в/с', emoji:'🌾', price:119, weight:'1 кг', l:true, m:true, tint:'#f8f0d8' }
+      ]},
+      { name:'Ягоды', hint:'200 г', items:[
+        { brand:'Самокат', name:'Малина', emoji:'🍓', price:249, weight:'200 г', l:false, m:true, tint:'#ffe0e6' },
+        { brand:'Самокат', name:'Черника', emoji:'🫐', price:299, weight:'200 г', l:true, m:true, tint:'#e7e3fb' }
+      ]}
+    ]
+  },
+  {
+    id:'salad',
+    title:'Салат с киноа и авокадо',
+    short:'Лёгкий, но сытный: киноа, авокадо, руккола и лимонная заправка.',
+    emoji:'🥗',
+    grad:'linear-gradient(135deg,#e2f5dc 0%,#b9e6ae 55%,#9bd88e 100%)',
+    time:15, portions:2, kcal:290, prot:9, fat:17, carb:27,
+    desc:'Промойте киноа и отварите 12 минут. Авокадо нарежьте ломтиками, рукколу промойте. Смешайте оливковое масло и лимонный сок, посолите и заправьте салат перед подачей.',
+    tags:['ПП','Быстро','На ужин'],
+    steps:[
+      { emoji:'🌾', text:'Промойте и отварите киноа 12 минут.' },
+      { emoji:'🥑', text:'Нарежьте авокадо ломтиками.' },
+      { emoji:'🥬', text:'Промойте рукколу и обсушите.' },
+      { emoji:'🍋', text:'Смешайте заправку и подавайте.' }
+    ],
+    cats:[
+      { name:'Киноа', hint:'1 упаковка', items:[
+        { brand:'Мистраль', name:'Киноа белая', emoji:'🌾', price:199, weight:'350 г', l:true, m:true, tint:'#f3efd8' },
+        { brand:'Националь', name:'Киноа триколор', emoji:'🌾', price:179, weight:'300 г', l:true, m:true, tint:'#f0ecd2' }
+      ]},
+      { name:'Авокадо', hint:'2 шт.', items:[
+        { brand:'Самокат', name:'Авокадо Хасс', emoji:'🥑', price:159, weight:'1 шт.', l:true, m:true, tint:'#e1f0cf' },
+        { brand:'Фруктовая лавка', name:'Авокадо мягкий', emoji:'🥑', price:139, weight:'1 шт.', l:true, m:false, tint:'#e6f2d4' }
+      ]},
+      { name:'Зелень', hint:'1 упаковка', items:[
+        { brand:'Самокат', name:'Руккола', emoji:'🥬', price:89, weight:'100 г', l:true, m:true, tint:'#dff0d5' },
+        { brand:'Самокат', name:'Шпинат', emoji:'🍃', price:99, weight:'100 г', l:true, m:true, tint:'#dcefd1' }
+      ]},
+      { name:'Заправка', hint:'1 бутылка', items:[
+        { brand:'Monini', name:'Оливковое масло', emoji:'🫒', price:349, old:399, weight:'250 мл', l:true, m:true, tint:'#eaf0d4' },
+        { brand:'Самокат', name:'Лимон', emoji:'🍋', price:59, weight:'1 шт.', l:true, m:true, tint:'#fff6cf' }
+      ]}
+    ]
+  }
+];
+
+const PRODUCTS = [
+  { id:'banana', name:'Бананы', brand:'Самокат', emoji:'🍌', price:89, weight:'1 кг', tint:'#fff3cf', l:true, m:true },
+  { id:'milk', name:'Молоко 3,2%', brand:'Простоквашино', emoji:'🥛', price:99, weight:'1 л', tint:'#eef2fb', l:true, m:true },
+  { id:'eggs', name:'Яйца С1', brand:'Самокат', emoji:'🥚', price:99, weight:'10 шт.', tint:'#fff5d9', l:true, m:true },
+  { id:'bread', name:'Хлеб бородинский', brand:'Хлебный дом', emoji:'🍞', price:69, weight:'400 г', tint:'#f6e8d2', l:true, m:true },
+  { id:'cheese', name:'Сыр российский', brand:'Красная цена', emoji:'🧀', price:219, weight:'200 г', tint:'#fff0bd', l:true, m:true },
+  { id:'avocado', name:'Авокадо Хасс', brand:'Самокат', emoji:'🥑', price:159, weight:'1 шт.', tint:'#e1f0cf', l:true, m:true },
+  { id:'tomato', name:'Помидоры черри', brand:'Самокат', emoji:'🍅', price:249, weight:'250 г', tint:'#ffd9d2', l:true, m:true },
+  { id:'coffee', name:'Кофе зерновой', brand:'Paulig', emoji:'☕', price:599, weight:'250 г', tint:'#eaded4', l:true, m:true }
+];
+(function(){
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const app = $('#app'), screens = $('#screens'), sheet = $('#sheet'), scrim = $('#scrim');
+  const toastEl = $('#toast'), demoPanel = $('#demoPanel');
+
+  const state = {
+    screen: 'home',
+    recipeId: null,
+    q: '',
+    tag: 'Все',
+    dark: 'lenina',
+    archive: true,
+    stockError: false,
+    liked: {},
+    cart: {},
+    searchLoading: false
+  };
+  let stack = [];
+  let searchTimer = null;
+  let toastTimer = null;
+
+  /* ---------- index ---------- */
+  const INDEX = {};
+  const FLAT = [];
+  RECIPES.forEach(function (r) {
+    r.cats.forEach(function (c, ci) {
+      c.items.forEach(function (it, ii) {
+        const key = 'r:' + r.id + ':' + ci + ':' + ii;
+        INDEX[key] = { item: it, recipe: r, cat: c, key: key, kind: 'recipe' };
+        FLAT.push({ obj: it, key: key, recipe: r, cat: c });
+      });
+    });
+  });
+  PRODUCTS.forEach(function (p) {
+    const key = 'p:' + p.id;
+    INDEX[key] = { item: p, recipe: null, cat: null, key: key, kind: 'product' };
+    FLAT.push({ obj: p, key: key, recipe: null, cat: null });
+  });
+
+  /* ---------- helpers ---------- */
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function rub(n) { return Number(n).toLocaleString('ru-RU') + ' ₽'; }
+  function icon(name, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>'; }
+  function currentStore() { return STORE_LIST.filter(function (s) { return s.id === state.dark; })[0]; }
+  function avail(it) { return state.dark === 'lenina' ? !!it.l : !!it.m; }
+  function cartCount() {
+    return Object.keys(state.cart).reduce(function (n, k) { return n + state.cart[k].qty; }, 0);
+  }
+  function cartSum() {
+    return Object.keys(state.cart).reduce(function (s, k) { return s + state.cart[k].qty * state.cart[k].price; }, 0);
+  }
+  function storeLabel() {
+    const s = currentStore();
+    return icon('pin') + '<span>' + esc(s.addr) + '</span><i class="caret"></i>';
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+  }
+  function scrollTopNow() {
+    const sc = $('.screen.active .scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+
+  /* ---------- components ---------- */
+  function recipeCard(r) {
+    return '<button class="recipe-card" data-act="openRecipe" data-id="' + r.id + '">' +
+      '<div class="img" style="background:' + r.grad + '">' + r.emoji +
+        '<span class="badge-time">' + icon('clock') + r.time + ' мин</span>' +
+      '</div>' +
+      '<div class="body"><b>' + esc(r.title) + '</b><span>' + r.portions + ' порции · ' + r.kcal + ' ккал</span></div>' +
+    '</button>';
+  }
+  function rCard(r) {
+    return '<button class="r-card" data-act="openRecipe" data-id="' + r.id + '">' +
+      '<div class="img" style="background:' + r.grad + '">' + r.emoji + '</div>' +
+      '<div class="body"><b>' + esc(r.title) + '</b><span>' + r.time + ' мин · ' + r.kcal + ' ккал</span></div>' +
+    '</button>';
+  }
+  function productRow(obj, key) {
+    const on = avail(obj);
+    return '<div class="prod-row">' +
+      '<div class="prod-thumb" style="background:' + obj.tint + '">' + obj.emoji + '</div>' +
+      '<div class="info"><b>' + esc(obj.brand) + '</b><span>' + esc(obj.name) + ' · ' + esc(obj.weight) + '</span></div>' +
+      '<div class="price">' + rub(obj.price) + '</div>' +
+      '<button class="addbtn" data-act="add" data-key="' + key + '" aria-label="Добавить ' + esc(obj.name) + '"' + (on ? '' : ' disabled') + '>' + icon(on ? 'plus' : 'x') + '</button>' +
+    '</div>';
+  }
+  function tabs(active) {
+    const n = cartCount();
+    function t(id, label, ic) {
+      return '<button class="tab ' + (active === id ? 'active' : '') + '" data-act="nav" data-screen="' + id + '">' +
+        icon(ic) + '<span>' + label + '</span>' +
+        (id === 'cart' ? '<span class="cnt" data-cart-count style="' + (n ? '' : 'display:none') + '">' + n + '</span>' : '') +
+      '</button>';
+    }
+    return '<div class="tabbar">' + t('home', 'Главная', 'home') + t('hub', 'Рецепты', 'book') + t('search', 'Поиск', 'search') + t('cart', 'Корзина', 'cart') + '</div>';
+  }
+  function cartBar() {
+    const n = cartCount();
+    return '<div class="cartbar ' + (n ? 'show' : '') + '">' +
+      '<div class="n" data-cart-count>' + n + '</div>' +
+      '<div class="t"><b>В корзине</b><span data-cart-sum>' + rub(cartSum()) + '</span></div>' +
+      '<button data-act="goCart">В корзину ' + icon('chev') + '</button>' +
+    '</div>';
+  }
+
+  /* ---------- home ---------- */
+  function homeScreen() {
+    return '<div class="home-top">' +
+        '<div class="logo"><span class="dot"></span>Самокат</div>' +
+        '<div class="spacer"></div>' +
+        '<button class="chip" data-act="stores">' + storeLabel() + '</button>' +
+        '<button class="iconbtn" data-act="demo" aria-label="Демо-режим">' + icon('spark') + '</button>' +
+      '</div>' +
+      '<div class="searchbar">' + icon('search') +
+        '<input id="homeSearch" type="text" autocomplete="off" placeholder="Блюдо, продукт или рецепт" aria-label="Поиск">' +
+      '</div>' +
+      '<div class="scroll">' +
+        '<div class="hero">' +
+          '<div class="kicker">Готовить — просто</div>' +
+          '<h2>Что приготовим сегодня?</h2>' +
+          '<p>Рецепты, пошаговые карточки и все ингредиенты — в одном месте.</p>' +
+          '<button class="btn-hero" data-act="nav" data-screen="hub">Смотреть рецепты ' + icon('chev') + '</button>' +
+          '<span class="food">🍳</span>' +
+        '</div>' +
+        '<div class="tags">' +
+          ['Завтрак', 'Паста', 'На ужин', 'ПП', 'Быстро'].map(function (t) {
+            return '<button class="tag" data-act="tagFilter" data-tag="' + t + '">' + t + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="section"><div class="section-h"><h2>Рецепты для вас</h2><button class="link" data-act="nav" data-screen="hub">Все</button></div>' +
+          '<div class="hscroll">' + RECIPES.slice(0, 3).map(recipeCard).join('') + '</div>' +
+        '</div>' +
+        '<div class="section"><div class="section-h"><h2>Часто заказываете</h2></div>' +
+          '<div class="product-list">' + PRODUCTS.slice(0, 4).map(function (p) { return productRow(p, 'p:' + p.id); }).join('') + '</div>' +
+        '</div>' +
+        '<div class="section" style="padding-bottom:22px"><div class="promo"><span class="em">🎁</span><div><b>Скидка 10% на первый заказ</b><br>Промокод применится автоматически в корзине.</div></div></div>' +
+      '</div>' + cartBar() + tabs('home');
+  }
+
+  /* ---------- hub ---------- */
+  function hubFiltered(tag) {
+    return RECIPES.filter(function (r) { return r.tags.indexOf(tag) >= 0; });
+  }
+  function hubScreen() {
+    if (!state.archive) {
+      return '<div class="head" style="padding-top:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><h1>Рецепты</h1><p>Идеи, шаги и ингредиенты</p></div><div style="display:flex;gap:8px"><button class="iconbtn" data-act="searchOpen" aria-label="Поиск">' + icon('search') + '</button><button class="iconbtn" data-act="demo" aria-label="Демо-режим">' + icon('spark') + '</button></div></div></div>' +
+        '<div class="scroll">' +
+          '<div class="notice">' + icon('alert') + '<div><b>Медиа-архив временно недоступен</b>Рецепты скрыты, но покупки работают: показываем товары даркстора. Попробуйте позже.</div></div>' +
+          '<div class="section"><div class="section-h"><h2>Товары</h2><span style="font-size:10px;color:var(--muted)">' + esc(currentStore().addr) + '</span></div>' +
+            '<div class="product-list">' + PRODUCTS.map(function (p) { return productRow(p, 'p:' + p.id); }).join('') + '</div>' +
+          '</div>' +
+        '</div>' + cartBar() + tabs('hub');
+    }
+    let content;
+    if (state.tag !== 'Все') {
+      const list = hubFiltered(state.tag);
+      content = '<div class="section"><div class="section-h"><h2>' + esc(state.tag) + '</h2><span style="font-size:10.5px;color:var(--muted)">' + list.length + ' рецепта</span></div>' +
+        (list.length ? '<div class="grid2">' + list.map(rCard).join('') + '</div>' : '<div class="empty"><span class="em">🍽️</span><b>Пока пусто</b><p>В этой подборке ещё нет рецептов.</p><button class="btn sec" data-act="tagFilter" data-tag="Все">Показать все</button></div>') +
+        '</div>';
+    } else {
+      const groups = [
+        { title: 'На завтрак', tag: 'Завтрак' },
+        { title: 'На ужин', tag: 'На ужин' },
+        { title: 'ПП и лёгкое', tag: 'ПП' }
+      ];
+      content = groups.map(function (g) {
+        const list = hubFiltered(g.tag);
+        if (!list.length) return '';
+        return '<div class="section"><div class="section-h"><h2>' + g.title + '</h2><button class="link" data-act="tagFilter" data-tag="' + g.tag + '">Все</button></div>' +
+          '<div class="hscroll">' + list.map(recipeCard).join('') + '</div></div>';
+      }).join('') +
+      '<div class="section"><div class="section-h"><h2>Все рецепты</h2></div><div class="grid2">' + RECIPES.map(rCard).join('') + '</div></div>';
+    }
+    return '<div class="head" style="padding-top:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><h1>Рецепты</h1><p>Идеи на каждый день</p></div><div style="display:flex;gap:8px"><button class="iconbtn" data-act="searchOpen" aria-label="Поиск">' + icon('search') + '</button><button class="iconbtn" data-act="demo" aria-label="Демо-режим">' + icon('spark') + '</button></div></div></div>' +
+      '<div class="scroll">' +
+        '<div class="hub-hero"><span class="em">🧺</span><div><b>Соберём всё для блюда</b><span>Выберите рецепт — мы покажем ингредиенты, цены и наличие в вашем дарксторе.</span></div></div>' +
+        '<div class="tags">' +
+          ['Все', 'Завтрак', 'Паста', 'На ужин', 'ПП', 'Быстро'].map(function (t) {
+            return '<button class="tag ' + (state.tag === t ? 'active' : '') + '" data-act="tagFilter" data-tag="' + t + '">' + t + '</button>';
+          }).join('') +
+        '</div>' +
+        content +
+      '</div>' + cartBar() + tabs('hub');
+  }
+
+  /* ---------- search ---------- */
+  function norm(s) { return String(s).toLowerCase().replace(/ё/g, 'е'); }
+  function tokensOf(q) { return norm(q).split(/\s+/).filter(Boolean); }
+  function recipeMatches(r, tokens) {
+    const hay = norm(r.title + ' ' + r.tags.join(' ') + ' ' +
+      r.cats.map(function (c) { return c.name + ' ' + c.items.map(function (i) { return i.brand + ' ' + i.name; }).join(' '); }).join(' '));
+    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+  function productMatches(f, tokens) {
+    const o = f.obj;
+    const hay = norm([o.brand, o.name, f.cat ? f.cat.name : '', f.recipe ? f.recipe.title : ''].join(' '));
+    return tokens.every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+  function recTile(r) {
+    return '<button class="rec-tile" data-act="openRecipe" data-id="' + r.id + '">' +
+      '<div class="img" style="background:' + r.grad + '"><span class="badge">Рецепт</span>' + r.emoji + '</div>' +
+      '<div class="body"><b>' + esc(r.title) + '</b><p>' + esc(r.short) + '</p>' +
+        '<div class="meta">' + icon('clock') + r.time + ' мин <span style="color:#d9bcc4">•</span> ' + r.portions + ' порции <span style="color:#d9bcc4">•</span> ' + r.kcal + ' ккал</div>' +
+        '<div class="go">Открыть рецепт ' + icon('chev') + '</div>' +
+      '</div>' +
+    '</button>';
+  }
+  function searchScreen() {
+    return '<div class="search-top">' +
+        '<div class="searchbar">' + icon('search') + '<input id="searchInput" type="text" autocomplete="off" placeholder="Что приготовим?" aria-label="Поиск"></div>' +
+        '<button class="cancel" data-act="back">Отмена</button>' +
+      '</div>' +
+      '<div class="scroll"><div id="searchBody"></div></div>';
+  }
+  function searchBodyHTML() {
+    const q = state.q.trim();
+    let head = '';
+    if (!state.archive) {
+      head = '<div class="notice">' + icon('alert') + '<div><b>Рецепты временно недоступны</b>Медиа-архив не отвечает, но поиск и покупка товаров работают. Это fallback по NFR-4.</div></div>';
+    }
+    if (state.searchLoading) {
+      return head + '<div class="section"><div class="skeleton sk-card"></div>' +
+        '<div class="skeleton" style="height:58px;margin-bottom:9px"></div>'.repeat(4) + '</div>';
+    }
+    if (!q) {
+      return head +
+        '<div class="search-sug"><h3>Популярные запросы</h3><div class="sug-chips">' +
+          ['паста', 'курица', 'сырники', 'салат', 'авокадо', 'завтрак'].map(function (s) {
+            return '<button class="sug" data-act="query" data-q="' + s + '">' + s + '</button>';
+          }).join('') +
+        '</div></div>' +
+        (state.archive ?
+          '<div class="section"><div class="section-h"><h2>Популярные рецепты</h2></div><div class="grid2">' + RECIPES.slice(0, 4).map(rCard).join('') + '</div></div>' :
+          '<div class="section"><div class="section-h"><h2>Товары</h2></div><div class="product-list">' + PRODUCTS.slice(0, 5).map(function (p) { return productRow(p, 'p:' + p.id); }).join('') + '</div></div>');
+    }
+    const tokens = tokensOf(q);
+    const recs = state.archive ? RECIPES.filter(function (r) { return recipeMatches(r, tokens); }) : [];
+    const seen = {};
+    const prods = FLAT.filter(function (f) {
+      if (!productMatches(f, tokens)) return false;
+      const k = f.obj.brand + '|' + f.obj.name;
+      if (seen[k]) return false;
+      seen[k] = 1;
+      return true;
+    }).slice(0, 12);
+    if (!recs.length && !prods.length) {
+      return head + '<div class="empty"><span class="em">🔎</span><b>Ничего не нашли</b><p>Попробуйте «паста», «курица» или «сырники» — или загляните в подборку рецептов.</p><button class="btn" data-act="nav" data-screen="hub">Открыть рецепты</button></div>';
+    }
+    let out = head;
+    if (recs.length) {
+      out += '<div class="section" style="padding-top:10px"><div class="section-h"><h2>Рецепты по запросу</h2><span style="font-size:10.5px;color:var(--muted)">' + recs.length + '</span></div></div>';
+      out += recs.slice(0, 3).map(recTile).join('');
+    }
+    if (prods.length) {
+      out += '<div class="section" style="padding-top:' + (recs.length ? '2px' : '12px') + '"><div class="section-h"><h2>' + (recs.length ? 'Товары для блюда' : 'Товары') + '</h2><span style="font-size:10.5px;color:var(--muted)">' + esc(currentStore().addr) + '</span></div>' +
+        '<div class="product-list">' + prods.map(function (f) { return productRow(f.obj, f.key); }).join('') + '</div></div>';
+    }
+    return out;
+  }
+  function renderSearchBody() {
+    const b = $('#searchBody');
+    if (b) b.innerHTML = searchBodyHTML();
+    updateCartUI();
+  }
+  function scheduleResults(delay) {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      state.searchLoading = false;
+      renderSearchBody();
+    }, delay || 420);
+  }
+  function queueSearch(v) {
+    state.q = v;
+    if (!v.trim()) {
+      state.searchLoading = false;
+      clearTimeout(searchTimer);
+      renderSearchBody();
+      return;
+    }
+    state.searchLoading = true;
+    renderSearchBody();
+    scheduleResults(360);
+  }
+  function openSearch(q) {
+    stack.push(snap());
+    state.screen = 'search';
+    state.q = q || '';
+    state.searchLoading = !!q;
+    render();
+  }
+
+  /* ---------- recipe ---------- */
+  const STEP_TINTS = ['#fff3e4', '#ffe9ee', '#edf7e6', '#eaf1fb'];
+  function brandCard(rec, cat, it, ci, ii) {
+    const key = 'r:' + rec.id + ':' + ci + ':' + ii;
+    const on = avail(it);
+    return '<div class="brand ' + (on ? '' : 'out') + '" data-key="' + key + '">' +
+      '<div class="top"><div class="ico" style="background:' + it.tint + '">' + it.emoji + '</div>' +
+        '<div><div class="brandname">' + esc(it.brand) + '</div><div class="pname">' + esc(it.name) + '</div></div>' +
+      '</div>' +
+      '<div class="bottom"><div class="p">' + rub(it.price) + (it.old ? ' <small>' + rub(it.old) + '</small>' : '') + '<small>' + esc(it.weight) + '</small></div>' +
+        (on ? '<button class="plus" data-act="add" data-key="' + key + '" aria-label="Добавить ' + esc(it.name) + '">' + icon('plus') + '</button>' : '') +
+      '</div>' +
+      (on ? '' : '<div class="soldout"><b>Раскупили</b><button data-act="analog" data-id="' + rec.id + '" data-ci="' + ci + '">Аналог</button></div>') +
+    '</div>';
+  }
+  function recipeScreen() {
+    const r = RECIPES.filter(function (x) { return x.id === state.recipeId; })[0] || RECIPES[0];
+    const st = currentStore();
+    const liked = !!state.liked[r.id];
+    const stepsHTML = r.steps.map(function (s, i) {
+      return '<div class="step"><div class="pic" style="background:' + STEP_TINTS[i % 4] + '"><span class="num">' + (i + 1) + '</span>' + s.emoji + '</div>' +
+        '<div class="txt">' + esc(s.text) + '</div></div>';
+    }).join('');
+    const dots = r.steps.map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '"></i>'; }).join('');
+    const kbju = '<div class="kbju">' +
+      '<div><b>' + r.kcal + '</b><span>ккал</span></div>' +
+      '<div><b>' + r.prot + ' г</b><span>белки</span></div>' +
+      '<div><b>' + r.fat + ' г</b><span>жиры</span></div>' +
+      '<div><b>' + r.carb + ' г</b><span>углеводы</span></div>' +
+    '</div>';
+    const catsHTML = r.cats.map(function (c, ci) {
+      return '<div class="cat"><div class="cat-h"><b>' + esc(c.name) + '</b><span>' + esc(c.hint) + '</span></div>' +
+        '<div class="brands">' + c.items.map(function (it, ii) { return brandCard(r, c, it, ci, ii); }).join('') + '</div></div>';
+    }).join('');
+    const stockBlock = state.stockError ?
+      '<div class="stock-error">' + icon('alert') + '<div><b>Не удалось получить остатки</b><p>Цены и наличие временно недоступны. Рецепт и корзина сохранились — повторите запрос.</p><button class="btn" data-act="retry">' + icon('refresh') + ' Повторить</button></div></div>' :
+      catsHTML;
+    return '<div class="recipe-top">' +
+        '<button class="iconbtn ghost" data-act="back" aria-label="Назад">' + icon('back') + '</button>' +
+        '<button class="chip" data-act="stores" style="max-width:190px;box-shadow:0 6px 18px rgba(60,20,30,.10)">' + storeLabel() + '</button>' +
+        '<button class="iconbtn ghost ' + (liked ? 'liked' : '') + '" data-act="like" data-id="' + r.id + '" aria-label="В избранное">' + icon('heart') + '</button>' +
+      '</div>' +
+      '<div class="scroll">' +
+        '<div class="recipe-hero" style="background:' + r.grad + '">' + r.emoji + '</div>' +
+        '<div class="recipe-sheet">' +
+          '<h1 class="recipe-title">' + esc(r.title) + '</h1>' +
+          '<div class="meta-chips">' +
+            '<span class="mchip">' + icon('clock') + r.time + ' мин</span>' +
+            '<span class="mchip">' + icon('users') + r.portions + ' порции</span>' +
+            '<span class="mchip">' + icon('flame') + r.kcal + ' ккал</span>' +
+            '<span class="mchip">' + icon('spark') + 'Легко</span>' +
+          '</div>' +
+          '<div class="steps-wrap"><div class="steps">' + stepsHTML + '</div><div class="dots" id="stepDots">' + dots + '</div></div>' +
+          '<div class="expand" id="expand">' +
+            '<button class="expand-btn" data-act="expand" aria-expanded="false"><span class="left">' + icon('down') + 'Описание и КБЖУ <span class="speed">0,2 с</span></span><span style="font-size:10px;color:var(--muted);font-weight:600">на порцию</span></button>' +
+            '<div class="expand-body"><p>' + esc(r.desc) + '</p>' + kbju + '</div>' +
+          '</div>' +
+          '<div class="ing-head"><h2>Соберите блюдо</h2><span>' + r.cats.length + ' категории</span></div>' +
+          '<p class="hint-line">' + esc(st.name) + ' · ' + esc(st.addr) + '. Цены и наличие обновлены только что.</p>' +
+          stockBlock +
+          '<div style="height:14px"></div>' +
+        '</div>' +
+      '</div>' + cartBar();
+  }
+
+  /* ---------- cart ---------- */
+  function cartScreen() {
+    const keys = Object.keys(state.cart);
+    const st = currentStore();
+    let body;
+    if (!keys.length) {
+      body = '<div class="empty" style="padding-top:64px"><span class="em">🛒</span><b>Корзина пока пуста</b><p>Выберите рецепт — соберём все ингредиенты в один список.</p><button class="btn" data-act="nav" data-screen="hub">Перейти к рецептам</button></div>';
+    } else {
+      body = '<div class="cart-list">' + keys.map(function (k) {
+        const c = state.cart[k];
+        const idx = INDEX[k];
+        const on = idx ? avail(idx.item) : true;
+        return '<div class="cart-item">' +
+          '<div class="ico" style="background:' + (idx ? idx.item.tint : '#f6ecef') + '">' + c.emoji + '</div>' +
+          '<div class="inf"><b>' + esc(c.name) + '</b><span>' + esc(c.brand) + ' · ' + esc(c.weight) + '</span>' +
+            (on ? '' : '<span class="warn">' + icon('alert') + 'Нет в наличии здесь — замените</span>') +
+          '</div>' +
+          '<div class="qty"><button data-act="qtyMinus" data-key="' + k + '" aria-label="Убрать">' + icon('minus') + '</button><b>' + c.qty + '</b><button data-act="qtyPlus" data-key="' + k + '" aria-label="Добавить">' + icon('plus') + '</button></div>' +
+          '<div class="price" style="min-width:58px;text-align:right">' + rub(c.price * c.qty) + '</div>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="promo"><span class="em">🎁</span><div><b>Промокод «ПЕРВЫЙ10»</b><br>Скидка 10% применится на шаге оплаты.</div></div>' +
+      '<div class="sum-card">' +
+        '<div class="sum-row"><span>Товары (' + cartCount() + ')</span><span>' + rub(cartSum()) + '</span></div>' +
+        '<div class="sum-row"><span>Доставка</span><span class="free">Бесплатно</span></div>' +
+        '<div class="sum-row"><span>Даркстор</span><span>' + esc(st.addr) + '</span></div>' +
+        '<div class="sum-row total"><span>Итого</span><span>' + rub(cartSum()) + '</span></div>' +
+      '</div>' +
+      '<div class="cart-foot"><button class="btn" data-act="checkout">Оформить заказ · ' + rub(cartSum()) + '</button>' +
+        '<p class="hint-line" style="text-align:center;margin-top:8px">Оплата и доставка — вне границ прототипа</p></div>';
+    }
+    return '<div class="topbar" style="padding-top:12px"><div><h1>Корзина</h1><div class="sub">' + cartCount() + ' товара · ' + esc(st.name) + '</div></div><div class="spacer"></div><button class="chip" data-act="stores">' + storeLabel() + '</button></div>' +
+      '<div class="scroll">' + body + '</div>' + tabs('cart');
+  }
+
+  /* ---------- render ---------- */
+  function snap() {
+    return { screen: state.screen, recipeId: state.recipeId, q: state.q, tag: state.tag };
+  }
+  function render() {
+    let html = '', tabsFlag = false, barFlag = false;
+    if (state.screen === 'home') { html = homeScreen(); tabsFlag = true; }
+    else if (state.screen === 'hub') { html = hubScreen(); tabsFlag = true; }
+    else if (state.screen === 'search') { html = searchScreen(); }
+    else if (state.screen === 'recipe') { html = recipeScreen(); barFlag = true; }
+    else if (state.screen === 'cart') { html = cartScreen(); tabsFlag = true; }
+    const wrap = document.createElement('div');
+    wrap.className = 'screen' + (tabsFlag ? ' has-nav' : '') + (barFlag ? ' has-bar' : '');
+    wrap.innerHTML = html;
+    screens.replaceChildren(wrap);
+    requestAnimationFrame(function () { wrap.classList.add('active'); });
+    afterRender();
+    updateCartUI();
+  }
+  function afterRender() {
+    if (state.screen === 'home') {
+      const inp = $('#homeSearch');
+      if (inp) {
+        inp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            const q = inp.value.trim();
+            if (q) openSearch(q);
+          }
+        });
+      }
+    }
+    if (state.screen === 'search') {
+      const inp = $('#searchInput');
+      if (inp) {
+        inp.value = state.q;
+        inp.focus({ preventScroll: true });
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+        inp.addEventListener('input', function () { queueSearch(inp.value); });
+      }
+      renderSearchBody();
+      if (state.searchLoading) scheduleResults(460);
+    }
+    if (state.screen === 'recipe') bindSteps();
+  }
+  function bindSteps() {
+    const steps = $('.steps');
+    if (!steps) return;
+    const dots = $$('#stepDots i');
+    function upd() {
+      const step = steps.children[0];
+      if (!step) return;
+      const w = step.getBoundingClientRect().width + 10;
+      let i = Math.round(steps.scrollLeft / w);
+      i = Math.max(0, Math.min(dots.length - 1, i));
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    steps.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  }
+  function updateCartUI() {
+    const n = cartCount(), s = cartSum();
+    $$('[data-cart-count]').forEach(function (e) {
+      e.textContent = n;
+      if (e.classList.contains('cnt')) e.style.display = n ? '' : 'none';
+    });
+    $$('[data-cart-sum]').forEach(function (e) { e.textContent = rub(s); });
+    $$('.cartbar').forEach(function (b) { b.classList.toggle('show', n > 0); });
+  }
+
+  /* ---------- cart ops ---------- */
+  function addKey(key) {
+    const rec = INDEX[key];
+    if (!rec) return;
+    const it = rec.item;
+    if (!avail(it)) { toast('Раскупили — выберите аналог'); return; }
+    const c = state.cart[key] || (state.cart[key] = {
+      key: key, name: it.name, brand: it.brand, price: it.price, emoji: it.emoji, weight: it.weight, qty: 0
+    });
+    c.qty++;
+    toast('Добавлено: ' + it.brand + ' · ' + it.name);
+    updateCartUI();
+  }
+  function setStore(id) {
+    if (state.dark === id) { closeSheet(); return; }
+    state.dark = id;
+    Object.keys(state.cart).forEach(function (k) {
+      if (INDEX[k]) state.cart[k].price = INDEX[k].item.price;
+    });
+    closeSheet();
+    toast('Даркстор: ' + currentStore().addr);
+    render();
+  }
+
+  /* ---------- sheets ---------- */
+  function openSheet(html) {
+    sheet.innerHTML = '<div class="grab"></div>' + html;
+    scrim.classList.add('show');
+    sheet.classList.add('show');
+  }
+  function closeSheet() {
+    scrim.classList.remove('show');
+    sheet.classList.remove('show');
+  }
+  function openStores() {
+    openSheet('<h3>Выберите даркстор</h3><p class="sub">От него зависят цены, остатки и статус «Раскупили».</p>' +
+      STORE_LIST.map(function (s) {
+        return '<button class="store ' + (state.dark === s.id ? 'on' : '') + '" data-act="store" data-id="' + s.id + '">' +
+          '<span class="pin">' + icon('pin') + '</span>' +
+          '<span><b>' + esc(s.name) + '</b><span>' + esc(s.addr) + '</span><span class="eta">' + esc(s.eta) + ' · бесплатно</span></span>' +
+          '<span class="check">' + (state.dark === s.id ? icon('check') : '') + '</span>' +
+        '</button>';
+      }).join(''));
+  }
+  function openCheckout() {
+    openSheet('<div class="order-emoji">🧾</div><h3 style="text-align:center">Корзина собрана</h3>' +
+      '<p class="order-text">Дальше — оформление, оплата и доставка. По ТЗ процесс заканчивается на сформированной корзине, поэтому этот шаг в прототип не входит.</p>' +
+      '<button class="btn" data-act="close">Понятно</button>' +
+      '<button class="btn sec" data-act="close">Вернуться в корзину</button>');
+  }
+
+  /* ---------- demo ---------- */
+  function demoHTML() {
+    return '<h4>Демо-режим</h4>' +
+      '<div class="switch"><div>Медиа-архив доступен<small>Выключите — покажем fallback NFR-4</small></div><button class="toggle ' + (state.archive ? 'on' : '') + '" data-act="toggleArchive" aria-label="Медиа-архив"></button></div>' +
+      '<div class="switch"><div>Ошибка остатков<small>Состояние ошибки в карточке рецепта</small></div><button class="toggle ' + (state.stockError ? 'on' : '') + '" data-act="toggleStockError" aria-label="Ошибка остатков"></button></div>' +
+      '<button class="dbtn" data-act="clearCart">Очистить корзину</button>' +
+      '<button class="dbtn" data-act="resetDemo">Сбросить демо</button>';
+  }
+  function renderDemo() { demoPanel.innerHTML = demoHTML(); }
+  function toggleDemo() {
+    if (!demoPanel.classList.contains('show')) renderDemo();
+    demoPanel.classList.toggle('show');
+  }
+
+  /* ---------- navigation ---------- */
+  function setTab(name) {
+    stack = [];
+    state.screen = name;
+    if (name === 'search') { state.q = ''; state.searchLoading = false; }
+    state.recipeId = null;
+    render();
+  }
+  function openRecipe(id) {
+    stack.push(snap());
+    state.recipeId = id;
+    state.screen = 'recipe';
+    render();
+    scrollTopNow();
+  }
+  function goBack() {
+    closeSheet();
+    const prev = stack.pop();
+    if (prev) {
+      state.screen = prev.screen;
+      state.recipeId = prev.recipeId;
+      state.q = prev.q;
+      state.tag = prev.tag;
+      render();
+    } else {
+      setTab('home');
+    }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    const act = t.getAttribute('data-act');
+    if (act === 'nav') { setTab(t.getAttribute('data-screen')); }
+    else if (act === 'back') { goBack(); }
+    else if (act === 'openRecipe') { openRecipe(t.getAttribute('data-id')); }
+    else if (act === 'stores') { openStores(); }
+    else if (act === 'store') { setStore(t.getAttribute('data-id')); }
+    else if (act === 'demo') { toggleDemo(); }
+    else if (act === 'toggleArchive') { state.archive = !state.archive; renderDemo(); if (state.screen !== 'recipe') render(); toast(state.archive ? 'Медиа-архив включён' : 'Fallback: рецепты скрыты, товары доступны'); }
+    else if (act === 'toggleStockError') { state.stockError = !state.stockError; renderDemo(); if (state.screen === 'recipe') render(); toast(state.stockError ? 'Показываем ошибку остатков' : 'Остатки снова доступны'); }
+    else if (act === 'clearCart') { state.cart = {}; updateCartUI(); if (state.screen === 'cart') render(); toast('Корзина очищена'); }
+    else if (act === 'resetDemo') { state.cart = {}; state.archive = true; state.stockError = false; state.dark = 'lenina'; state.tag = 'Все'; renderDemo(); render(); toast('Демо сброшено'); }
+    else if (act === 'add') { addKey(t.getAttribute('data-key')); }
+    else if (act === 'analog') { pickAnalog(t.getAttribute('data-id'), Number(t.getAttribute('data-ci'))); }
+    else if (act === 'expand') { toggleExpand(t); }
+    else if (act === 'like') { const id = t.getAttribute('data-id'); state.liked[id] = !state.liked[id]; t.classList.toggle('liked', !!state.liked[id]); toast(state.liked[id] ? 'Добавлено в избранное' : 'Удалено из избранного'); }
+    else if (act === 'qtyPlus') { const k = t.getAttribute('data-key'); if (state.cart[k]) { state.cart[k].qty++; render(); } }
+    else if (act === 'qtyMinus') { const k = t.getAttribute('data-key'); if (state.cart[k]) { state.cart[k].qty--; if (state.cart[k].qty <= 0) { delete state.cart[k]; toast('Товар удалён'); } render(); } }
+    else if (act === 'checkout') { openCheckout(); }
+    else if (act === 'close') { closeSheet(); }
+    else if (act === 'retry') { state.stockError = false; toast('Остатки обновлены'); render(); }
+    else if (act === 'tagFilter') { if (state.screen !== 'hub') { stack.push(snap()); state.screen = 'hub'; } state.tag = t.getAttribute('data-tag'); render(); }
+    else if (act === 'searchOpen') { openSearch(''); }
+    else if (act === 'goCart') { setTab('cart'); }
+    else if (act === 'query') {
+      const q = t.getAttribute('data-q');
+      state.q = q; state.searchLoading = true;
+      const inp = $('#searchInput'); if (inp) inp.value = q;
+      renderSearchBody(); scheduleResults(420);
+    }
+  });
+  scrim.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); demoPanel.classList.remove('show'); } });
+
+  function pickAnalog(id, ci) {
+    const r = RECIPES.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    const cat = r.cats[ci];
+    const idx = cat.items.findIndex(function (it) { return avail(it); });
+    if (idx < 0) { toast('В этой категории всё раскупили — загляните позже'); return; }
+    const it = cat.items[idx];
+    const key = 'r:' + id + ':' + ci + ':' + idx;
+    const card = document.querySelector('.brand[data-key="' + key + '"]');
+    if (card) {
+      card.classList.remove('pulse');
+      void card.offsetWidth;
+      card.classList.add('pulse');
+      if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    toast('Аналог: ' + it.brand + ' · ' + it.name);
+  }
+  function toggleExpand(btn) {
+    const box = btn.closest('.expand');
+    if (!box) return;
+    const open = box.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* ---------- start ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
