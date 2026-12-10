@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 03 — Рецепты в приложении «Самокат» · Дилафруз Григорьева</title>
+  <meta name="description" content="Продуктовый кейс: проектирование функциональности «Рецепты» для приложения Самокат — от бизнес-задачи и ТЗ до пользовательских сценариев, прототипа и метрик." />
+  <meta property="og:title" content="Кейс 03 — Рецепты в приложении «Самокат»" />
+  <meta property="og:description" content="Как связать идею блюда с покупкой ингредиентов в одном сценарии: ТЗ, BPMN, прототип и метрики эффекта." />
+  <meta property="og:type" content="article" />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Кейс 03</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Кейс 03 · E-commerce / продукт</p>
+          <h1>Рецепты в приложении «Самокат»</h1>
+          <p class="case-hero__lead">
+            Продуктовый кейс по проектированию новой функциональности: как превратить
+            архив рецептов в рабочий сценарий покупки — от идеи блюда до корзины
+            с ингредиентами в одном приложении.
+          </p>
+
+          <ul class="case-meta">
+            <li>
+              <span>Продукт</span>
+              <strong>Мобильное приложение доставки продуктов «Самокат»</strong>
+            </li>
+            <li>
+              <span>Формат</span>
+              <strong>Проектирование функциональности в кросс-функциональной команде</strong>
+            </li>
+            <li>
+              <span>Стек</span>
+              <strong>ТЗ · BPMN 2.0 · User Stories / Use Cases · прототипирование · KPI</strong>
+            </li>
+          </ul>
+        </header>
+
+        <div class="case-body">
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">01</span>
+              <h2>Контекст и бизнес-задача</h2>
+            </div>
+            <p>
+              В приложении «Самокат» уже был накоплен большой архив рецептов, но он
+              не участвовал в пользовательском сценарии покупки. Рецепты существовали
+              как медиа-контент и были спрятаны в сторис: пользователь мог посмотреть
+              идею блюда, но не мог быстро найти подходящий рецепт и собрать ингредиенты
+              в корзину в одном месте.
+            </p>
+            <p>
+              Бизнес-задача — вернуть архив рецептов в активный торговый контур:
+              сделать путь от идеи блюда до покупки коротким, понятным и полезным
+              для пользователя. Проект охватывает сценарий от открытия приложения
+              до формирования корзины.
+            </p>
+            <ul class="case-list">
+              <li>Архив рецептов не приносил ценности продукту и не влиял на покупки.</li>
+              <li>Пользователь проходил длинный путь: вдохновиться → искать товары вручную → подбирать замену при отсутствии.</li>
+              <li>Нужно было связать контент, поиск, карточку рецепта и корзину в один сквозной сценарий.</li>
+            </ul>
+          </section>
+
+          <section class="case-block case-block--accent" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">02</span>
+              <h2>Моя роль и личный вклад</h2>
+            </div>
+            <div class="role-note">
+              <p class="role-note__label">Зона ответственности</p>
+              <p class="role-note__text">
+                Проект реализован в составе кросс-функциональной команды. Моя личная
+                зона ответственности включала полный цикл системного проектирования:
+                разработку и структурирование технического задания (ТЗ), а также
+                проектирование и сборку интерактивного кликабельного прототипа.
+              </p>
+            </div>
+            <ul class="case-list">
+              <li>Сформулировала бизнес-, функциональные и нефункциональные требования к новой функциональности.</li>
+              <li>Структурировала ТЗ: границы MVP, роли, сценарии, состояния, критерии приёмки и допущения.</li>
+              <li>Спроектировала пользовательский путь и логику экранов в кликабельном прототипе.</li>
+              <li>Подготовила артефакты для передачи решения в команду разработки и продуктового обсуждения.</li>
+            </ul>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">03</span>
+              <h2>Спроектированное решение и пользовательские сценарии</h2>
+            </div>
+
+            <div class="case-steps">
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Две точки входа в рецепты</h3>
+                  <p>
+                    На Главном экране предусмотрена заметная кнопка «Рецепты», ведущая
+                    в хаб с категориями по тегам. Второй вход — через умный поиск:
+                    при кулинарном запросе рецепт показывается первой плиткой в общей
+                    выдаче, а товары остаются ниже в той же ленте.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Карточка рецепта с понятным процессом приготовления</h3>
+                  <p>
+                    Карточка открывается из хаба или поиска. В верхней части — карусель
+                    шагов приготовления с изображениями и подписью шага. Под ней
+                    располагается кнопка «Развернуть»: она раскрывает описание блюда
+                    и плашку КБЖУ, не перегружая экран при первом просмотре.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Матрица ингредиентов и замена отсутствующих товаров</h3>
+                  <p>
+                    Ингредиенты сгруппированы по категориям вертикально, а бренды-аналоги
+                    внутри категории — в горизонтальной карусели. У доступных товаров
+                    показана актуальная цена и кнопка быстрого добавления. Отсутствующие
+                    позиции помечаются статусом «Раскупили» и не блокируют выбор аналога.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Быстрое добавление в корзину и устойчивость сценария</h3>
+                  <p>
+                    Товар добавляется в корзину одним нажатием, счётчик и сумма
+                    обновляются без перезагрузки экрана. В требованиях также заложены
+                    SLA по скорости, кэширование изображений, обновление остатков
+                    по даркстору и fallback-поведение при недоступности сервиса рецептов.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <ul class="tag-list case-block__tags" aria-label="Инструменты и артефакты">
+              <li>Техническое задание</li>
+              <li>BPMN 2.0</li>
+              <li>User Stories</li>
+              <li>Use Cases</li>
+              <li>Прототипирование</li>
+              <li>KPI / метрики</li>
+              <li>Матрица трассировки</li>
+            </ul>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">04</span>
+              <h2>Ожидаемый бизнес-эффект и метрики</h2>
+            </div>
+
+            <div class="case-results">
+              <div class="case-result">
+                <strong>−40%</strong>
+                <span>Time-to-Action: с 90 до 54 секунд</span>
+              </div>
+              <div class="case-result">
+                <strong>≥ 22%</strong>
+                <span>конверсия карточки рецепта в добавление товара</span>
+              </div>
+              <div class="case-result">
+                <strong>75%</strong>
+                <span>архива рецептов вовлечено в оборот за 3 месяца</span>
+              </div>
+              <div class="case-result">
+                <strong>+8%</strong>
+                <span>R30 в когорте пользователей, взаимодействующих с рецептами</span>
+              </div>
+            </div>
+
+            <ul class="case-list case-list--check">
+              <li>Пользователь получает короткий путь от вдохновения до покупки без ручного поиска каждого ингредиента.</li>
+              <li>Архив рецептов становится активным продуктовым активом, а не скрытым контентом.</li>
+              <li>Матрица брендов-аналогов снижает риск отказа при отсутствии конкретного товара в дарксторе.</li>
+              <li>Для команды разработки подготовлен понятный пакет требований, сценариев и прототипа, который можно брать в реализацию.</li>
+            </ul>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">05</span>
+              <h2>Артефакты проекта</h2>
+            </div>
+            <p class="case-block__lead">
+              Ниже — рабочие материалы по проекту: интерактивный прототип, презентация решения,
+              схема процесса TO BE и техническое задание. Их можно открыть в браузере или скачать.
+            </p>
+
+            <div class="artifact-grid">
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                      <path d="M8 20h8"></path>
+                      <path d="m10 9 5 3-5 3Z"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">HTML · прототип</span>
+                </div>
+                <h3>Кликабельный прототип</h3>
+                <p>Интерактивный прототип ключевых экранов: хаб рецептов, поиск, карточка рецепта, матрица ингредиентов и корзина.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="artifacts/samokat/prototype.html" target="_blank" rel="noopener noreferrer">Открыть и посмотреть</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5h16v11H4z"></path>
+                      <path d="m8 20 4-4 4 4"></path>
+                      <path d="M9 9h6"></path>
+                      <path d="M9 12h4"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">HTML · презентация</span>
+                </div>
+                <h3>Презентация решения</h3>
+                <p>Структурированная презентация проекта: проблема, решение, пользовательский путь, метрики и ожидаемый эффект.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="artifacts/samokat/presentation.html" target="_blank" rel="noopener noreferrer">Открыть и посмотреть</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6" cy="6" r="2"></circle>
+                      <circle cx="18" cy="6" r="2"></circle>
+                      <circle cx="12" cy="18" r="2"></circle>
+                      <path d="M8 7h8"></path>
+                      <path d="M7 8l4 8"></path>
+                      <path d="M17 8l-4 8"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">BPMN 2.0</span>
+                </div>
+                <h3>Схема процесса TO BE</h3>
+                <p>Модель целевого процесса в нотации BPMN 2.0: действия клиента, работа приложения и ключевые точки взаимодействия.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="artifacts/samokat/bpmn_viewer.html" target="_blank" rel="noopener noreferrer">Ознакомиться</a>
+                  <a class="button button--ghost artifact-button" href="artifacts/samokat/TO_BE_Recipes.bpmn" download>Скачать</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"></path>
+                      <path d="M14 2v5h5"></path>
+                      <path d="M9 13h6"></path>
+                      <path d="M9 17h6"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">DOCX · ТЗ</span>
+                </div>
+                <h3>Техническое задание</h3>
+                <p>Документ с бизнес-требованиями, функциональными требованиями, ограничениями, критериями приёмки и границами MVP.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="artifacts/samokat/Техническое_задание_Самокат.docx" target="_blank" rel="noopener noreferrer">Ознакомиться</a>
+                  <a class="button button--ghost artifact-button" href="artifacts/samokat/Техническое_задание_Самокат.docx" download>Скачать</a>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="case-footer">
+          <a class="button button--primary" href="index.html#cases"><span aria-hidden="true">←</span> Назад к портфолио</a>
+          <a class="case-footer__next" href="project-2.html">Предыдущий кейс <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
