@@ -226,4 +226,74 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (node) {
     node.textContent = String(new Date().getFullYear());
   });
+  var tabs = document.querySelectorAll("[data-tabs]");
+  tabs.forEach(function (root) {
+    var buttons = root.querySelectorAll("[data-tab]");
+    var panels = root.querySelectorAll("[data-panel]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var id = button.getAttribute("data-tab");
+        buttons.forEach(function (b) {
+          var active = b === button;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.getAttribute("data-panel") === id);
+        });
+        if (history.replaceState) history.replaceState(null, "", "#" + id);
+      });
+    });
+  });
+
+  var initialTab = window.location.hash.replace("#", "");
+  if (initialTab) {
+    var initialButton = document.querySelector('[data-tab="' + initialTab + '"]');
+    if (initialButton) initialButton.click();
+  }
+
+  var lightbox = document.querySelector("[data-lightbox-root]");
+  if (lightbox) {
+    var image = lightbox.querySelector("img");
+    document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        event.preventDefault();
+        image.src = trigger.getAttribute("data-lightbox") || trigger.getAttribute("src");
+        image.alt = trigger.getAttribute("alt") || "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    var close = function () {
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      image.removeAttribute("src");
+    };
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox || event.target.closest("[data-lightbox-close]")) close();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && lightbox.classList.contains("is-open")) close();
+    });
+  }
+
+  var filters = document.querySelectorAll("[data-filter-group]");
+  filters.forEach(function (group) {
+    var buttons = group.querySelectorAll("[data-filter]");
+    var targetSelector = group.getAttribute("data-filter-group");
+    var items = document.querySelectorAll(targetSelector + " [data-iter]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var value = button.getAttribute("data-filter");
+        buttons.forEach(function (b) { b.classList.toggle("is-active", b === button); });
+        items.forEach(function (item) {
+          var show = value === "all" || item.getAttribute("data-iter") === value;
+          item.hidden = !show;
+        });
+      });
+    });
+  });
+
 })();

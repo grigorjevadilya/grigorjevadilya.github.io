@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Кейс 05 — Скоро в портфолио · Дилафруз Григорьева</title>
-  <meta name="description" content="Пятый кейс портфолио готовится: скоро здесь появятся бизнес-контекст, аналитические артефакты и измеримый результат." />
-  <meta property="og:title" content="Кейс 05 — Скоро в портфолио" />
-  <meta property="og:description" content="Ещё один проект уже на подходе. Материалы собираются и оформляются." />
+  <title>Кейс 05 — Модернизация интернет-магазина «Переделкино» · Дилафруз Григорьева</title>
+  <meta name="description" content="Кейс бизнес-аналитика: обследование AS IS, требования, CJM, User Story Map, BPMN и прототип для интернет-магазина стройматериалов и товаров для дома «Переделкино»." />
+  <meta property="og:title" content="Кейс 05 — Модернизация интернет-магазина «Переделкино»" />
+  <meta property="og:description" content="От ручных звонков и сбоя оплаты — к сквозному пути покупки: оплата, данные, SMS, авторезерв, трекинг и возврат." />
   <meta property="og:type" content="article" />
   <meta name="theme-color" content="#f4f6f4" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -28,9 +29,7 @@
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
@@ -52,26 +51,26 @@
         </nav>
 
         <header class="case-hero" data-reveal>
-          <p class="eyebrow"><span class="status-dot status-dot--muted" aria-hidden="true"></span> Кейс 05 · В разработке</p>
-          <h1>Ещё один проект на подходе</h1>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Кейс 05 · E-commerce / бизнес-анализ</p>
+          <h1>Модернизация интернет-магазина «Переделкино»</h1>
           <p class="case-hero__lead">
-            Этот слот зарезервирован под следующий кейс: бизнес-контекст,
-            аналитические артефакты и результат будут добавлены после оформления.
-            А пока можно вернуться к готовым проектам портфолио.
+            Как собрать разрозненные процессы розничной покупки в один сквозной путь:
+            от обследования AS IS и требований до BPMN, пользовательских историй,
+            карты пути и кликабельного прототипа.
           </p>
 
           <ul class="case-meta">
             <li>
-              <span>Статус</span>
-              <strong>В разработке / скоро в портфолио</strong>
+              <span>Продукт</span>
+              <strong>Интернет-магазин стройматериалов и товаров для дома</strong>
             </li>
             <li>
-              <span>Формат</span>
-              <strong>Продуктовый кейс: от задачи до результата</strong>
+              <span>Роль</span>
+              <strong>Бизнес-аналитик: обследование, требования, процессы, прототип</strong>
             </li>
             <li>
-              <span>Материалы</span>
-              <strong>Требования · процессы · прототип · метрики</strong>
+              <span>Стек</span>
+              <strong>CJM · User Story Map · Use Cases · BPMN 2.0 · UML · Acceptance Criteria</strong>
             </li>
           </ul>
         </header>
@@ -80,46 +79,424 @@
           <section class="case-block" data-reveal>
             <div class="case-block__head">
               <span class="case-block__num">01</span>
-              <h2>Что будет в кейсе</h2>
+              <h2>Контекст и бизнес-задача</h2>
             </div>
             <p>
-              Структура кейса будет привычной: бизнес-задача, роль аналитика,
-              спроектированное решение и измеримый эффект для продукта.
+              «Переделкино» продаёт мебель и товары для дома через сайт.
+              Заказы принимались, но почти каждый шаг после нажатия «Оформить» уходил
+              в ручную работу: администраторы обзванивали покупателей, проверяли склад
+              по телефону, а возврат денег проводился через личный кабинет эквайринга. Сайт при этом не был связан со складской ERP и не удерживал
+              покупателя в понятном сценарии.
+            </p>
+            <p>
+              Задача проекта — не перерисовать витрину, а перестроить процесс розничной
+              покупки: восстановить онлайн-оплату, защитить контакты от опечаток,
+              автоматизировать проверку остатков и резерв, дать покупателю прозрачный
+              статус заказа и снять с администраторов ручные возвраты.
             </p>
             <ul class="case-list">
-              <li>Контекст продукта и бизнес-задача.</li>
-              <li>Роль и личный вклад в проектирование решения.</li>
-              <li>Требования, сценарии и схема процесса.</li>
-              <li>Артефакты и метрики результата.</li>
+              <li>Онлайн-оплата картой падала с ошибкой сервера — покупатели уходили или выбирали наличные.</li>
+              <li>Телефон и адрес принимались без масок и проверок — база заполнялась дублями и фейковыми контактами.</li>
+              <li>Склад проверялся звонком кладовщику: до 15 минут на заказ вместо секунд.</li>
+              <li>Статус доставки нельзя было увидеть на сайте, а возврат денег оставался ручным.</li>
+            </ul>
+          </section>
+
+          <section class="case-block case-block--accent" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">02</span>
+              <h2>Моя роль и зона ответственности</h2>
+            </div>
+            <div class="role-note">
+              <p class="role-note__label">Полный цикл анализа</p>
+              <p class="role-note__text">
+                Я провела обследование текущих процессов, собрала требования и довела их
+                до артефактов, по которым можно проектировать и разрабатывать решение:
+                карта клиентского пути, карта пользовательских историй, варианты
+                использования, критерии приёмки, модели AS IS и TO BE, прототип экранов
+                и руководство покупателя.
+              </p>
+            </div>
+            <ul class="case-list">
+              <li>Описала девять процессов AS IS и нашла узкие места в розничном заказе.</li>
+              <li>Сформулировала пять бизнес-требований с измеримыми целями на шесть месяцев.</li>
+              <li>Собрала 13 пользовательских историй, пять вариантов использования и 13 критериев приёмки.</li>
+              <li>Смоделировала процессы AS IS и TO BE в BPMN 2.0 и диаграмму классов и объектов.</li>
+              <li>Спроектировала экраны пути покупателя и написала руководство по оформлению заказа.</li>
+            </ul>
+            <ul class="tag-list case-block__tags" aria-label="Инструменты и артефакты">
+              <li>Обследование AS IS</li>
+              <li>CJM</li>
+              <li>User Story Map</li>
+              <li>User Stories</li>
+              <li>Use Cases</li>
+              <li>Acceptance Criteria</li>
+              <li>BPMN 2.0</li>
+              <li>UML</li>
+              <li>Прототип</li>
             </ul>
           </section>
 
           <section class="case-block" data-reveal>
             <div class="case-block__head">
-              <span class="case-block__num">02</span>
-              <h2>Статус работы</h2>
+              <span class="case-block__num">03</span>
+              <h2>Что показало обследование</h2>
             </div>
+            <p>
+              Девять процессов — от локализации сайта и промокодов до склада и возвратов —
+              показали одну картину: интерфейсные барьеры усиливаются ручной обработкой
+              заказа. Покупатель теряет корзину или не завершает оплату, а бэк-офис
+              компенсирует это звонками и Excel.
+            </p>
+
+            <div class="case-steps">
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Платежи и корзина</h3>
+                  <p>
+                    Онлайн-оплата выдавала критическую ошибку, а яркая кнопка «Удалить всё»
+                    стояла рядом с бледной «Оплатить». Промокод висел на баннере, но поля
+                    для ввода в корзине не было.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Данные и верификация</h3>
+                  <p>
+                    Поля принимали любые символы, заказы падали на почту, администраторы
+                    обзванивали каждого. При недозвоне заказ зависал на три дня
+                    в статусе «Досогласовать».
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Склад и резерв</h3>
+                  <p>
+                    Сайт не знал об остатках. Администратор звонил кладовщику, проверял наличие
+                    вручную и только потом подтверждал заказ. При отсутствии товара деньги
+                    возвращали через эквайринг вручную.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Доставка и поддержка</h3>
+                  <p>
+                    Лимит бесплатной доставки покупатель подтверждал чекбоксом, а чат-бот
+                    «Мария» не был связан со складом: на вопрос о статусе выдавал заглушку
+                    и отправлял звонить.
+                  </p>
+                </div>
+              </article>
+
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">5</span>
+                <div>
+                  <h3>Возвраты</h3>
+                  <p>
+                    Отмена оплаченного заказа запускала ручной возврат через личный кабинет
+                    платёжного сервиса. Покупатель ждал, администратор тратил время,
+                    статус на сайте не менялся.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="compare section-gap">
+              <div class="compare__col compare__col--before">
+                <h3>AS IS <span>как было</span></h3>
+                <ul>
+                  <li>Платёжный шлюз нестабилен, часть заказов уходит в наличные.</li>
+                  <li>Контакты и адреса без масок, проверок и подтверждения.</li>
+                  <li>Наличие товара проверяется звонком, резерв — вручную.</li>
+                  <li>Статус доставки известен только администратору.</li>
+                  <li>Возврат денег — ручная операция в эквайринге.</li>
+                </ul>
+              </div>
+              <div class="compare__col compare__col--after">
+                <h3>TO BE <span>как спроектировано</span></h3>
+                <ul>
+                  <li>Стабильная онлайн-оплата картой и СБП внутри сайта.</li>
+                  <li>Маска +7, подсказки DaData с проверкой по ФИАС, SMS-код.</li>
+                  <li>API-проверка остатков и авторезерв за 2 секунды.</li>
+                  <li>Таймлайн сборки и доставки в личном кабинете.</li>
+                  <li>Автоматический возврат по API за 1 минуту.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">04</span>
+              <h2>Спроектированный путь заказа</h2>
+            </div>
+            <p>
+              В основе решения — единая последовательность, которая связывает покупателя,
+              сайт, платёжный шлюз, ERP и CRM бэк-офиса. Способ оплаты выбирается до ввода
+              данных, SMS подтверждает номер, склад резервирует товар, и только после этого
+              подтверждается платёж и присваивается номер заказа.
+            </p>
+
+            <div class="order-flow" aria-label="Путь оформления заказа">
+              <div class="flow-step">
+                <span class="flow-step__num">1</span>
+                <strong>Корзина</strong>
+                <span>Состав, количество, промокод, автоматический расчёт доставки</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step__num">2</span>
+                <strong>Способ оплаты</strong>
+                <span>Карта, СБП или наличные при получении</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step__num">3</span>
+                <strong>Данные</strong>
+                <span>ФИО, телефон по маске, адрес с DaData и ФИАС</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step__num">4</span>
+                <strong>SMS</strong>
+                <span>4-значный код подтверждает номер телефона</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step__num">5</span>
+                <strong>Авторезерв</strong>
+                <span>ERP проверяет остатки и резервирует товар за 2 секунды</span>
+              </div>
+              <div class="flow-step flow-step--accent">
+                <span class="flow-step__num">6</span>
+                <strong>Оплата</strong>
+                <span>Шлюз подтверждает транзакцию после успешного резерва</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step__num">7</span>
+                <strong>Заказ и трекинг</strong>
+                <span>Номер в CRM, таймлайн в личном кабинете, ответы бота</span>
+              </div>
+            </div>
+            <p class="flow-note">
+              Наличные при получении проходят ту же цепочку, кроме шага подтверждения
+              онлайн-платежа: оплата фиксируется в момент передачи заказа.
+            </p>
+
+            <div class="systems section-gap" aria-label="Информационные системы решения">
+              <div class="system-card">
+                <span class="system-card__tag">Канал продаж</span>
+                <strong>Сайт «Переделкино»</strong>
+                <span>Витрина, корзина, личный кабинет, формы данных и статусы заказа.</span>
+              </div>
+              <div class="system-card">
+                <span class="system-card__tag">Учёт</span>
+                <strong>Складская ERP</strong>
+                <span>Остатки, номенклатура, цены, резерв товара под заказ.</span>
+              </div>
+              <div class="system-card">
+                <span class="system-card__tag">Платежи</span>
+                <strong>Внешний платёжный шлюз</strong>
+                <span>Онлайн-оплата картой и СБП, подтверждение и возврат средств.</span>
+              </div>
+              <div class="system-card">
+                <span class="system-card__tag">Бэк-офис</span>
+                <strong>CRM бэк-офиса</strong>
+                <span>Карточки заказов, статусы, задачи администратора и отмена заказа.</span>
+              </div>
+            </div>
+
+            <div class="callout section-gap">
+              <strong>Ключевые проектные решения.</strong> Бесплатная доставка — от 1000 ₽ включительно,
+              без ручных чекбоксов. Телефон уникален для нового профиля, повторные покупки
+              и семейные номера поддерживаются через привязку профилей после SMS.
+              Возврат при отмене оплаченного заказа запускается API-командой и занимает
+              до одной минуты.
+            </div>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">05</span>
+              <h2>Требования и артефакты</h2>
+            </div>
+            <p class="case-block__lead">
+              Пакет документов покрывает полный цикл — от бизнес-целей и карты пути
+              до моделей процессов и экранов, поэтому по нему можно разрабатывать
+              и проверять решение. Все артефакты открываются в браузере, исходные файлы
+              доступны для скачивания.
+            </p>
+
+            <div class="artifact-grid">
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5h16v14H4z"></path>
+                      <path d="M4 10h16"></path>
+                      <path d="M9 10v9"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">HTML · исследование</span>
+                </div>
+                <h3>CJM, USM и 13 историй</h3>
+                <p>Карта клиентского пути с эмоциями и барьерами, карта пользовательских историй по двум итерациям, требования к решению.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="peredelkino-artifacts.html#cjm">Открыть артефакты</a>
+                  <a class="button button--ghost artifact-button" href="peredelkino-artifacts.html#stories">13 User Stories</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6" cy="6" r="2"></circle>
+                      <circle cx="18" cy="6" r="2"></circle>
+                      <circle cx="12" cy="18" r="2"></circle>
+                      <path d="M8 7h8"></path>
+                      <path d="M7 8l4 8"></path>
+                      <path d="M17 8l-4 8"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">BPMN 2.0</span>
+                </div>
+                <h3>Процессы AS IS и TO BE</h3>
+                <p>Две модели розничного заказа: текущее состояние с ручными звонками и целевое — с оплатой, SMS, авторезервом и CRM.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="peredelkino-bpmn.html">Открыть схемы</a>
+                  <a class="button button--ghost artifact-button" href="files/original/TO_BE_original.bpmn" download>Скачать BPMN</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="7" height="6" rx="1.5"></rect>
+                      <rect x="14" y="4" width="7" height="6" rx="1.5"></rect>
+                      <rect x="8.5" y="14" width="7" height="6" rx="1.5"></rect>
+                      <path d="M6.5 10v2h11v-2"></path>
+                      <path d="M12 12v2"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">UML · draw.io</span>
+                </div>
+                <h3>Диаграмма классов и объектов</h3>
+                <p>Логическая модель данных: товар, корзина, промокод, заказ, оплата и доставка. Схема с масштабированием и исходный файл.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="peredelkino-drawio.html">Открыть диаграмму</a>
+                  <a class="button button--ghost artifact-button" href="files/original/classes_objects_original.drawio" download>Скачать draw.io</a>
+                </div>
+              </article>
+
+              <article class="artifact-card">
+                <div class="artifact-card__top">
+                  <span class="artifact-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                      <path d="M8 20h8"></path>
+                      <path d="m10 9 5 3-5 3Z"></path>
+                    </svg>
+                  </span>
+                  <span class="artifact-card__type">HTML · прототип</span>
+                </div>
+                <h3>Прототип и инструкция</h3>
+                <p>Семь экранов покупки: главная, каталог, корзина, оплата, данные, SMS, заказ и трекинг. Кликабельный сценарий, пошаговая инструкция и разбор ошибок.</p>
+                <div class="artifact-card__actions">
+                  <a class="button button--primary artifact-button" href="prototype-peredelkino.html">Открыть прототип</a>
+                  <a class="button button--ghost artifact-button" href="peredelkino-artifacts.html#prototype">Инструкция</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">06</span>
+              <h2>Целевой эффект на горизонте шести месяцев</h2>
+            </div>
+            <p class="case-block__lead">
+              Показатели заложены в бизнес-требования и проверяются через критерии приёмки.
+              Это цели проекта, а не фактически достигнутые значения: они задают рамку
+              для приоритизации и приёмки решения.
+            </p>
 
             <div class="case-results">
               <div class="case-result">
-                <strong>Скоро</strong>
-                <span>публикация полной версии кейса</span>
+                <strong>−35%</strong>
+                <span>отмен розничных заказов и невыкупов</span>
               </div>
               <div class="case-result">
-                <strong>В работе</strong>
-                <span>подготовка материалов и структуры</span>
+                <strong>−90%</strong>
+                <span>времени администраторов на ручную верификацию</span>
               </div>
               <div class="case-result">
-                <strong>Обновление</strong>
-                <span>страница изменится без предупреждения — следите за портфолио</span>
+                <strong>15 мин → 2 сек</strong>
+                <span>проверка остатков и резерв на складе</span>
+              </div>
+              <div class="case-result">
+                <strong>−50%</strong>
+                <span>обращений по трекингу в поддержку</span>
+              </div>
+              <div class="case-result">
+                <strong>≤ 1 мин</strong>
+                <span>возврат денег при отмене оплаченного заказа</span>
+              </div>
+              <div class="case-result">
+                <strong>13 / 5 / 13</strong>
+                <span>историй, вариантов использования и критериев приёмки</span>
               </div>
             </div>
+          </section>
+
+          <section class="case-block" data-reveal>
+            <div class="case-block__head">
+              <span class="case-block__num">07</span>
+              <h2>Результат</h2>
+            </div>
+            <p>
+              Проект переводит розничный заказ из набора ручных операций в управляемый
+              процесс: покупатель проходит путь без «слепых зон», администратор получает
+              проверенные данные и автоматический резерв, а поддержка отвечает на типовые
+              вопросы без звонка.
+            </p>
+            <ul class="case-list case-list--check">
+              <li>Единая логика заказа: корзина → способ оплаты → данные → SMS → авторезерв → подтверждение оплаты → номер и трекинг.</li>
+              <li>Требования связаны между собой: истории, варианты использования и критерии приёмки согласованы.</li>
+              <li>Процессы AS IS и TO BE показывают, какие ручные шаги исчезают и какие интеграции появляются.</li>
+              <li>Прототип и инструкция объясняют решение на уровне интерфейса, а не только схем.</li>
+            </ul>
+
+            <div class="callout section-gap">
+              <strong>Что было самым важным.</strong> Не менять процессы по отдельности, а удержать сквозную
+              логику: данные, склад, оплата и поддержка должны опираться на один и тот же
+              заказ. Тогда каждая доработка — маска телефона, SMS, API склада или возврат —
+              работает на общий результат, а не создаёт новый разрыв.
+            </div>
+
+            <ul class="tag-list case-block__tags section-gap" aria-label="Навыки, применённые в кейсе">
+              <li>Бизнес-анализ</li>
+              <li>Обследование процессов</li>
+              <li>Функциональные требования</li>
+              <li>Пользовательские сценарии</li>
+              <li>Моделирование BPMN</li>
+              <li>UML</li>
+              <li>Прототипирование</li>
+              <li>Документирование</li>
+            </ul>
           </section>
         </div>
 
         <div class="case-footer">
           <a class="button button--primary" href="index.html#cases"><span aria-hidden="true">←</span> Назад к портфолио</a>
-          <a class="case-footer__next" href="project-1.html">Ещё один кейс <span aria-hidden="true">→</span></a>
+          <a class="case-footer__next" href="peredelkino-artifacts.html">Смотреть артефакты <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 05 · Диаграмма классов и объектов · Переделкино</title>
+  <meta name="description" content="Диаграмма классов и диаграмма объектов интернет-магазина «Переделкино»: товар, корзина, промокод, заказ, оплата и доставка." />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="project-5.html">Переделкино</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Диаграмма классов и объектов</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UML · логическая модель данных</p>
+          <h1>Диаграмма классов и объектов</h1>
+          <p class="case-hero__lead">
+            Модель сущностей интернет-магазина и пример конкретного заказа: как связаны
+            покупатель, товар, заказ, оплата, доставка и промокод. Схемы можно
+            масштабировать и перетаскивать, исходный файл — скачать.
+          </p>
+          <ul class="case-meta">
+            <li><span>Нотация</span><strong>UML: классы, объекты, ассоциации, агрегация</strong></li>
+            <li><span>Сущности</span><strong>Покупатель · Товар · Заказ · Оплата · Доставка · Промокод</strong></li>
+            <li><span>Формат</span><strong>Интерактивный просмотр + исходный .drawio</strong></li>
+          </ul>
+        </header>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Типы диаграмм">
+            <button class="tab-button is-active" type="button" role="tab" aria-selected="true" data-tab="classes">Диаграмма классов</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="objects">Диаграмма объектов</button>
+          </div>
+
+          <section class="tab-panel is-active" role="tabpanel" data-panel="classes">
+            <div class="viewer-head">
+              <div>
+                <h2>Логическая структура предметной области</h2>
+                <p class="muted small">Шесть классов и связи между ними. Заказ агрегирует оплату и доставку, магазин связан с товаром, покупателем и заказом.</p>
+              </div>
+            </div>
+
+            <div class="viewer-shell section-gap" data-diagram-viewer>
+              <div class="viewer-toolbar">
+                <div class="viewer-toolbar__group">
+                  <button class="zoom-btn" type="button" data-zoom-out aria-label="Уменьшить">−</button>
+                  <button class="zoom-btn" type="button" data-zoom-reset aria-label="Вписать в экран">По размеру</button>
+                  <button class="zoom-btn" type="button" data-zoom-in aria-label="Увеличить">+</button>
+                </div>
+                <span class="viewer-hint" data-zoom-label>100%</span>
+                <div class="viewer-toolbar__spacer"></div>
+                <span class="viewer-hint">Перетаскивайте схему для просмотра</span>
+              </div>
+              <div class="diagram-viewport" data-diagram-viewport>
+                <div class="diagram-stage" data-diagram-stage>
+                  <img src="images/diagram-classes.svg" alt="Диаграмма классов интернет-магазина «Переделкино»" data-diagram-img draggable="false" />
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer-legend">
+              <span><i style="background:#ffffff;border:1px solid #1f2d33"></i> класс</span>
+              <span><i style="background:#eef4f1;border:1px solid #9fb3ac"></i> рамка предметной области</span>
+              <span><i style="background:#405a53"></i> ассоциация</span>
+              <span><i style="background:#ffffff;border:1px solid #1f2d33"></i> агрегация — ромб у целого</span>
+            </div>
+
+            <div class="callout section-gap">
+              <strong>Что показывает модель.</strong> Заказ связывает покупателя, товар, оплату и доставку.
+              Промокод привязан к оплате, а магазин выступает владельцем товаров, заказов и профилей.
+              Такая структура задаёт основу для API между сайтом, ERP и CRM.
+            </div>
+          </section>
+
+          <section class="tab-panel" role="tabpanel" data-panel="objects">
+            <div class="viewer-head">
+              <div>
+                <h2>Пример конкретного заказа</h2>
+                <p class="muted small">Экземпляры классов: покупатель Иванова Анна, товар «Ламинат Дуб», заказ №8439, оплата СБП и промокод FIRST.</p>
+              </div>
+            </div>
+
+            <div class="viewer-shell section-gap" data-diagram-viewer>
+              <div class="viewer-toolbar">
+                <div class="viewer-toolbar__group">
+                  <button class="zoom-btn" type="button" data-zoom-out aria-label="Уменьшить">−</button>
+                  <button class="zoom-btn" type="button" data-zoom-reset aria-label="Вписать в экран">По размеру</button>
+                  <button class="zoom-btn" type="button" data-zoom-in aria-label="Увеличить">+</button>
+                </div>
+                <span class="viewer-hint" data-zoom-label>100%</span>
+                <div class="viewer-toolbar__spacer"></div>
+                <span class="viewer-hint">Перетаскивайте схему для просмотра</span>
+              </div>
+              <div class="diagram-viewport" data-diagram-viewport>
+                <div class="diagram-stage" data-diagram-stage>
+                  <img src="images/diagram-objects.svg" alt="Диаграмма объектов: пример заказа №8439 в интернет-магазине «Переделкино»" data-diagram-img draggable="false" />
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer-legend">
+              <span><i style="background:#ffffff;border:1px solid #1f2d33"></i> объект</span>
+              <span><i style="background:#eef4f1;border:1px solid #9fb3ac"></i> рамка предметной области</span>
+              <span><i style="background:#405a53"></i> связь экземпляров</span>
+            </div>
+
+            <div class="callout section-gap">
+              <strong>Согласованность примера.</strong> Заказ №8439, промокод FIRST на 20% и цена 1250 ₽ дают итог
+              1000 ₽. Доставка бесплатна, потому что сумма достигла порога от 1000 ₽ включительно.
+              Оплата проходит через СБП, статус заказа — «Новый».
+            </div>
+          </section>
+        </div>
+
+        <div class="artifact-card__actions section-gap">
+          <a class="button button--primary artifact-button" href="project-5.html"><span aria-hidden="true">←</span> Вернуться к кейсу</a>
+          <a class="button button--ghost artifact-button" href="files/original/classes_objects_original.drawio" download>Скачать исходный .drawio</a>
+          <a class="button button--ghost artifact-button" href="peredelkino-bpmn.html">Перейти к BPMN</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-diagram-viewer]").forEach(function (root) {
+        var viewport = root.querySelector("[data-diagram-viewport]");
+        var stage = root.querySelector("[data-diagram-stage]");
+        var img = root.querySelector("[data-diagram-img]");
+        var label = root.querySelector("[data-zoom-label]");
+        var zoom = 1;
+        var base = 0;
+
+        function apply() {
+          var width = Math.max(360, Math.round(base * zoom));
+          img.style.width = width + "px";
+          label.textContent = Math.round(zoom * 100) + "%";
+        }
+
+        function fit() {
+          base = Math.max(360, viewport.clientWidth - 48);
+          zoom = 1;
+          apply();
+        }
+
+        function setZoom(next) {
+          zoom = Math.min(3, Math.max(0.4, next));
+          apply();
+        }
+
+        root.querySelector("[data-zoom-in]").addEventListener("click", function () { setZoom(zoom + 0.15); });
+        root.querySelector("[data-zoom-out]").addEventListener("click", function () { setZoom(zoom - 0.15); });
+        root.querySelector("[data-zoom-reset]").addEventListener("click", fit);
+
+        viewport.addEventListener("wheel", function (event) {
+          if (!event.ctrlKey) return;
+          event.preventDefault();
+          setZoom(zoom + (event.deltaY < 0 ? 0.1 : -0.1));
+        }, { passive: false });
+
+        var dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+        viewport.addEventListener("pointerdown", function (event) {
+          if (event.button !== 0) return;
+          dragging = true;
+          startX = event.clientX; startY = event.clientY;
+          startLeft = viewport.scrollLeft; startTop = viewport.scrollTop;
+          viewport.classList.add("is-dragging");
+          viewport.setPointerCapture(event.pointerId);
+        });
+        viewport.addEventListener("pointermove", function (event) {
+          if (!dragging) return;
+          viewport.scrollLeft = startLeft - (event.clientX - startX);
+          viewport.scrollTop = startTop - (event.clientY - startY);
+        });
+        function stop() {
+          dragging = false;
+          viewport.classList.remove("is-dragging");
+        }
+        viewport.addEventListener("pointerup", stop);
+        viewport.addEventListener("pointercancel", stop);
+
+        window.addEventListener("resize", fit);
+        fit();
+      });
+    });
+  </script>
+</body>
+</html>

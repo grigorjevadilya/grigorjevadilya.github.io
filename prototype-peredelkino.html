@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 05 · Переделкино · интерактивный прототип</title>
+  <meta name="description" content="Кликабельный прототип интернет-магазина «Переделкино»: каталог, корзина, оплата и доставка, SMS-подтверждение, заказ и отслеживание." />
+  <meta name="theme-color" content="#102522" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+  <link rel="stylesheet" href="prototype-peredelkino.css" />
+</head>
+<body class="proto-page">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="proto-bar">
+    <div class="proto-bar__inner">
+      <a class="proto-back" href="peredelkino-artifacts.html#prototype"><span aria-hidden="true">←</span> Назад к артефактам проекта</a>
+      <div class="proto-title">
+        <strong>Переделкино · интерактивный прототип</strong>
+        <small>Путь покупателя: каталог → корзина → оплата и доставка → заказ</small>
+      </div>
+      <div class="proto-tools">
+        <label class="proto-scenario">Сценарий
+          <select id="scenario" aria-label="Сценарий прототипа">
+            <option value="ok">Успешный заказ</option>
+            <option value="payfail">Сбой онлайн-оплаты</option>
+            <option value="outofstock">Нет товара на складе</option>
+          </select>
+        </label>
+        <button class="proto-reset" type="button" id="resetDemo">Сбросить</button>
+      </div>
+    </div>
+    <nav class="proto-screens" aria-label="Экраны прототипа">
+      <button type="button" data-goto="home" class="is-active">Главная</button>
+      <button type="button" data-goto="catalog">Каталог</button>
+      <span class="proto-screens__sep" aria-hidden="true"></span>
+      <button type="button" data-goto="cart">Корзина</button>
+      <button type="button" data-goto="payment">Оплата</button>
+      <button type="button" data-goto="details">Данные</button>
+      <button type="button" data-goto="sms">SMS</button>
+      <span class="proto-screens__sep" aria-hidden="true"></span>
+      <button type="button" data-goto="success">Заказ</button>
+    </nav>
+  </header>
+
+  <main class="proto-main" id="main">
+    <div class="proto-stage">
+      <div class="browser">
+        <div class="browser__bar">
+          <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="browser__url" id="browserUrl"><strong>peredelkino.ru</strong> / каталог</span>
+          <span class="browser__hint">Кликабельный прототип</span>
+        </div>
+
+        <div class="shop" id="shop">
+          <div class="shop-scroll" id="shopScroll">
+
+            <header class="shop-head">
+              <div class="shop-head__inner">
+                <a class="shop-logo" href="#home" data-goto="home">
+                  <strong>Peredelkino<em>Shop</em>.ru</strong>
+                  <span data-i18n="shop.tagline">Интернет-магазин для обустройства дома</span>
+                </a>
+                <div class="shop-lang">
+                  <span data-i18n="shop.lang">Язык сайта</span>
+                  <button type="button" data-lang="ru" class="is-active" aria-label="Русский язык">RU</button>
+                  <button type="button" data-lang="en" aria-label="English language">EN</button>
+                </div>
+                <div class="shop-head__right">
+                  <a class="shop-phone" href="tel:88000000000">8 (800) 000-00-00</a>
+                  <button class="shop-link" type="button" data-open="contacts" data-i18n="nav.contacts">Контакты</button>
+                  <button class="shop-cart" type="button" data-goto="cart">
+                    <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
+                    <span data-i18n="nav.cart">Корзина</span>
+                    <span class="badge" data-cart-badge>3</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <!-- ==================== ГЛАВНАЯ ==================== -->
+            <section class="screen is-active" data-screen="home" aria-label="Главная страница">
+              <div class="s-wrap">
+                <div class="hero">
+                  <div>
+                    <span class="hero__eyebrow" data-i18n="hero.eyebrow">Первый заказ</span>
+                    <h1><span data-i18n="hero.title">Скидка 20%</span> <em data-i18n="hero.title2">на первый заказ</em></h1>
+                    <p data-i18n="hero.text">Промокод действует на весь каталог: мебель, сантехника, декор и материалы для ремонта. Доставка бесплатна от 1000 ₽ включительно.</p>
+                    <div class="promo-ticket">
+                      <span data-i18n="hero.promo">Промокод</span>
+                      <strong>FIRST</strong>
+                      <button type="button" id="copyPromo" data-i18n="hero.copy">Скопировать</button>
+                    </div>
+                  </div>
+                  <div class="hero__visual" aria-hidden="true">
+                    <div>
+                      <b>−20%</b>
+                      <small data-i18n="hero.visual">на первый заказ</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sale-strip">
+                  <span class="sale-strip__badge" aria-hidden="true">%</span>
+                  <div>
+                    <strong data-i18n="sale.title">Распродажа</strong>
+                    <small data-i18n="sale.text">Сегодня со скидками: унитазы, полотенцесушители, смесители</small>
+                  </div>
+                  <button class="s-btn s-btn--ghost" type="button" data-goto="catalog" data-filter-cat="sale" data-i18n="sale.cta">Смотреть каталог</button>
+                </div>
+
+                <div class="section-head">
+                  <div>
+                    <h2 data-i18n="cats.title">Категории</h2>
+                    <p data-i18n="cats.sub">Всё для ремонта и обустройства дома</p>
+                  </div>
+                  <button class="s-link" type="button" data-goto="catalog" data-i18n="cats.all">Весь каталог</button>
+                </div>
+
+                <div class="cat-grid">
+                  <button class="cat-card" type="button" data-goto="catalog" data-filter-cat="decor">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-vase"></use></svg></span>
+                    <span><strong data-i18n="cat.decor">Декор</strong><span data-i18n="cat.decor.count">Вазы, зеркала, текстиль</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="cat-card" type="button" data-goto="catalog" data-filter-cat="furniture">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sofa"></use></svg></span>
+                    <span><strong data-i18n="cat.furniture">Мебель</strong><span data-i18n="cat.furniture.count">Диваны, кровати, кухни</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="cat-card" type="button" data-goto="catalog" data-filter-cat="plumbing">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-faucet"></use></svg></span>
+                    <span><strong data-i18n="cat.plumbing">Сантехника</strong><span data-i18n="cat.plumbing.count">Смесители, унитазы</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="cat-card" type="button" data-goto="catalog" data-filter-cat="doors">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-window"></use></svg></span>
+                    <span><strong data-i18n="cat.doors">Окна и двери</strong><span data-i18n="cat.doors.count">Окна, двери, фурнитура</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="cat-card" type="button" data-goto="catalog" data-filter-cat="building">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-brick"></use></svg></span>
+                    <span><strong data-i18n="cat.building">Стройматериалы</strong><span data-i18n="cat.building.count">Плитка, краска, теплоизоляция</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                  <button class="cat-card cat-card--sale" type="button" data-goto="catalog" data-filter-cat="sale">
+                    <span class="cat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg></span>
+                    <span><strong data-i18n="cat.sale">Распродажа</strong><span data-i18n="cat.sale.count">Скидки до 40%</span></span>
+                    <span class="cat-card__arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div class="section-head">
+                  <div>
+                    <h2 data-i18n="pop.title">Популярное</h2>
+                    <p data-i18n="pop.sub">Товары, которые выбирают чаще всего</p>
+                  </div>
+                  <button class="s-link" type="button" data-goto="catalog" data-i18n="pop.all">Смотреть все</button>
+                </div>
+
+                <div class="product-grid" id="homeProducts"></div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== КАТАЛОГ ==================== -->
+            <section class="screen" data-screen="catalog" aria-label="Каталог">
+              <div class="s-wrap">
+                <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                  <button type="button" data-goto="home" data-i18n="nav.home">Главная</button>
+                  <span aria-hidden="true">/</span>
+                  <span id="catalogCrumb">Мебель</span>
+                </nav>
+
+                <div class="catalog-head">
+                  <div>
+                    <h1 id="catalogTitle">Мебель</h1>
+                    <p id="catalogSub">Диваны, кровати, кухни и предметы хранения</p>
+                  </div>
+                  <button class="s-link" type="button" id="catalogReset" data-i18n="catalog.reset">Сбросить фильтры</button>
+                </div>
+
+                <div class="filters">
+                  <div class="filters__group" id="catFilters" role="group" aria-label="Категории">
+                    <span class="filters__label" data-i18n="filters.cat">Раздел</span>
+                    <button class="chip is-active" type="button" data-cat="all" data-i18n="cat.all">Все</button>
+                    <button class="chip" type="button" data-cat="furniture" data-i18n="cat.furniture">Мебель</button>
+                    <button class="chip" type="button" data-cat="decor" data-i18n="cat.decor">Декор</button>
+                    <button class="chip" type="button" data-cat="plumbing" data-i18n="cat.plumbing">Сантехника</button>
+                    <button class="chip" type="button" data-cat="doors" data-i18n="cat.doors">Окна и двери</button>
+                    <button class="chip" type="button" data-cat="building" data-i18n="cat.building">Стройматериалы</button>
+                  </div>
+                  <span class="filters__sep" aria-hidden="true"></span>
+                  <div class="filters__group" id="priceFilters" role="group" aria-label="Цена">
+                    <span class="filters__label" data-i18n="filters.price">Цена</span>
+                    <button class="chip is-active" type="button" data-price="all" data-i18n="price.all">Любая</button>
+                    <button class="chip" type="button" data-price="low" data-i18n="price.low">до 20 000 ₽</button>
+                    <button class="chip" type="button" data-price="mid" data-i18n="price.mid">20 000–70 000 ₽</button>
+                    <button class="chip" type="button" data-price="high" data-i18n="price.high">от 70 000 ₽</button>
+                  </div>
+                  <label class="filters__sort">
+                    <span data-i18n="sort.label">Сортировка</span>
+                    <select id="sortSelect" aria-label="Сортировка товаров">
+                      <option value="popular" data-i18n="sort.popular">По популярности</option>
+                      <option value="cheap" data-i18n="sort.cheap">Сначала дешёвые</option>
+                      <option value="expensive" data-i18n="sort.expensive">Сначала дорогие</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="catalog-count" id="catalogCount">15 товаров</div>
+                <div class="product-grid product-grid--catalog" id="catalogGrid"></div>
+
+                <div class="empty-state" id="catalogEmpty">
+                  <strong data-i18n="empty.catalog.title">Ничего не нашлось</strong>
+                  <p data-i18n="empty.catalog.text">Попробуйте изменить раздел или диапазон цены.</p>
+                  <button class="s-btn s-btn--ghost" type="button" id="emptyReset" data-i18n="empty.catalog.cta">Сбросить фильтры</button>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== КОРЗИНА ==================== -->
+            <section class="screen" data-screen="cart" aria-label="Корзина">
+              <div class="s-wrap">
+                <ol class="steps" aria-label="Шаги оформления">
+                  <li class="is-active"><b>1</b><span data-i18n="step.cart">Корзина</span></li>
+                  <li><b>2</b><span data-i18n="step.pay">Оплата и доставка</span></li>
+                  <li><b>3</b><span data-i18n="step.done">Подтверждение</span></li>
+                </ol>
+
+                <div id="cartFilled">
+                  <div class="cart-layout">
+                    <div>
+                      <div class="cart-list" id="cartItems"></div>
+                      <div class="cart-tools">
+                        <button class="s-link s-link--danger" type="button" id="clearCart" data-i18n="cart.clear">Удалить все</button>
+                        <button class="s-link" type="button" data-goto="catalog" data-i18n="cart.back">Вернуться в каталог</button>
+                      </div>
+                    </div>
+
+                    <aside class="summary" aria-label="Итого по заказу">
+                      <h2 data-i18n="cart.summary">Ваш заказ</h2>
+                      <div class="summary__row"><span data-i18n="cart.goods">Товары</span><strong id="sumGoods">100 300 ₽</strong></div>
+                      <div class="summary__row summary__row--discount" id="discountRow" hidden><span data-i18n="cart.discount">Скидка FIRST</span><strong id="sumDiscount">−20 060 ₽</strong></div>
+                      <div class="summary__row"><span data-i18n="cart.delivery">Доставка</span><strong id="sumDelivery">Бесплатно</strong></div>
+
+                      <div class="promo-box" id="promoBox">
+                        <input type="text" id="promoInput" placeholder="Промокод" aria-label="Промокод" />
+                        <button type="button" id="promoApply" data-i18n="cart.apply">Применить</button>
+                      </div>
+                      <div class="promo-applied" id="promoApplied" hidden>
+                        <span data-i18n="cart.promoOn">Промокод FIRST · −20%</span>
+                        <button type="button" id="promoRemove" aria-label="Убрать промокод">×</button>
+                      </div>
+                      <div class="promo-error" id="promoError" role="alert">Промокод не найден. Проверьте код и попробуйте снова.</div>
+
+                      <div class="summary__row summary__row--total"><span data-i18n="cart.total">Итого</span><strong id="sumTotal">80 240 ₽</strong></div>
+                      <p class="summary__note" id="deliveryNote">Доставка бесплатна: сумма заказа больше 1000 ₽.</p>
+                      <button class="s-btn s-btn--primary" type="button" id="toPayment" data-i18n="cart.checkout">Перейти к оплате</button>
+                    </aside>
+                  </div>
+                </div>
+
+                <div class="cart-empty" id="cartEmpty" hidden>
+                  <div class="cart-empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg></div>
+                  <h2 data-i18n="empty.cart.title">В корзине пусто</h2>
+                  <p data-i18n="empty.cart.text">Выберите товары из каталога — доставка бесплатна от 1000 ₽ включительно.</p>
+                  <button class="s-btn s-btn--primary" type="button" data-goto="catalog" data-i18n="empty.cart.cta">Перейти в каталог</button>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== ОПЛАТА ==================== -->
+            <section class="screen" data-screen="payment" aria-label="Оплата и доставка">
+              <div class="s-wrap">
+                <ol class="steps" aria-label="Шаги оформления">
+                  <li class="is-done"><b>1</b><span data-i18n="step.cart">Корзина</span></li>
+                  <li class="is-active"><b>2</b><span data-i18n="step.pay">Оплата и доставка</span></li>
+                  <li><b>3</b><span data-i18n="step.done">Подтверждение</span></li>
+                </ol>
+
+                <div class="pay-layout">
+                  <div>
+                    <div class="pay-block">
+                      <h2 data-i18n="pay.title">Способ оплаты</h2>
+                      <p class="pay-block__sub" data-i18n="pay.sub">Выберите, как удобно оплатить заказ</p>
+
+                      <label class="method is-selected" data-method="online">
+                        <input type="radio" name="payment" value="online" checked />
+                        <span class="method__radio" aria-hidden="true"></span>
+                        <span class="method__icon"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg></span>
+                        <span class="method__body">
+                          <strong data-i18n="pay.online">Онлайн-оплата картой или СБП</strong>
+                          <span data-i18n="pay.online.sub">Защищённый платёжный шлюз, подтверждение сразу после резерва</span>
+                        </span>
+                        <span class="method__badge" data-i18n="pay.online.badge">Выгодно</span>
+                      </label>
+
+                      <label class="method" data-method="cash">
+                        <input type="radio" name="payment" value="cash" />
+                        <span class="method__radio" aria-hidden="true"></span>
+                        <span class="method__icon"><svg class="icon" aria-hidden="true"><use href="#i-cash"></use></svg></span>
+                        <span class="method__body">
+                          <strong data-i18n="pay.cash">Наличными при получении</strong>
+                          <span data-i18n="pay.cash.sub">Оплата курьеру после осмотра и приёмки заказа</span>
+                        </span>
+                      </label>
+
+                      <div class="delivery-callout" id="deliveryCallout">
+                        <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+                        <div id="deliveryCalloutText"><b>Доставка бесплатно</b> — заказ от 1000 ₽ включительно. Стоимость доставки уже учтена в итоговой сумме.</div>
+                      </div>
+
+                      <div class="pay-block__sub" id="payError" hidden style="margin:14px 0 0;padding:10px 12px;border-radius:9px;background:#fcf0ee;color:#a83f31;font-size:11.5px;"></div>
+
+                      <div class="form-actions">
+                        <button class="s-btn s-btn--ghost" type="button" data-goto="cart" data-i18n="common.back">Назад</button>
+                        <button class="s-btn s-btn--primary" type="button" id="toDetails" data-i18n="pay.continue">Перейти к данным</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside class="order-mini" aria-label="Состав заказа">
+                    <h2 data-i18n="cart.summary">Ваш заказ</h2>
+                    <div id="miniItems"></div>
+                    <div class="order-mini__total"><span data-i18n="cart.total">Итого</span><strong id="miniTotal">80 240 ₽</strong></div>
+                    <div class="order-mini__secure">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                      <span data-i18n="pay.secure">Данные защищены. Оплата проходит на стороне банка.</span>
+                    </div>
+                  </aside>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== ДАННЫЕ ==================== -->
+            <section class="screen" data-screen="details" aria-label="Данные получателя">
+              <div class="s-wrap">
+                <ol class="steps" aria-label="Шаги оформления">
+                  <li class="is-done"><b>1</b><span data-i18n="step.cart">Корзина</span></li>
+                  <li class="is-active"><b>2</b><span data-i18n="step.pay">Оплата и доставка</span></li>
+                  <li><b>3</b><span data-i18n="step.done">Подтверждение</span></li>
+                </ol>
+
+                <div class="pay-layout">
+                  <div>
+                    <div class="pay-block">
+                      <h2 data-i18n="details.title">Данные получателя</h2>
+                      <p class="pay-block__sub" data-i18n="details.sub">Куда и кому доставить заказ</p>
+
+                      <form id="detailsForm" novalidate>
+                        <div class="form-grid">
+                          <div class="field field--full">
+                            <label for="fio" data-i18n="details.fio">ФИО получателя <em>*</em></label>
+                            <input type="text" id="fio" name="fio" autocomplete="name" placeholder="Иванова Мария Сергеевна" />
+                            <span class="field__error" data-error-for="fio">Укажите имя и фамилию получателя.</span>
+                          </div>
+
+                          <div class="field">
+                            <label for="phone" data-i18n="details.phone">Телефон для связи <em>*</em></label>
+                            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" />
+                            <span class="field__hint" id="phoneHint" data-i18n="details.phone.hint">На этот номер придёт SMS с кодом</span>
+                            <span class="field__error" data-error-for="phone">Введите телефон в формате +7 (XXX) XXX-XX-XX.</span>
+                          </div>
+
+                          <div class="field">
+                            <label for="email" data-i18n="details.email">Электронная почта</label>
+                            <input type="email" id="email" name="email" autocomplete="email" placeholder="mail@example.ru" />
+                            <span class="field__hint" data-i18n="details.email.hint">Пришлём чек и трек-номер</span>
+                            <span class="field__error" data-error-for="email">Проверьте адрес электронной почты.</span>
+                          </div>
+
+                          <div class="field field--full">
+                            <label for="address" data-i18n="details.address">Адрес доставки <em>*</em></label>
+                            <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Город, улица, дом" aria-autocomplete="list" aria-controls="addressSuggest" />
+                            <div class="suggest" id="addressSuggest" role="listbox" hidden></div>
+                            <span class="field__hint" id="addressHint" data-i18n="details.address.hint">Начните вводить город — подскажем адрес</span>
+                            <span class="field__error" data-error-for="address">Укажите город, улицу и номер дома.</span>
+                          </div>
+
+                          <div class="field">
+                            <label for="flat" data-i18n="details.flat">Квартира или офис</label>
+                            <input type="text" id="flat" name="flat" inputmode="numeric" placeholder="—" />
+                          </div>
+
+                          <div class="field">
+                            <label for="comment" data-i18n="details.comment">Комментарий курьеру</label>
+                            <input type="text" id="comment" name="comment" placeholder="Код домофона, этаж" />
+                          </div>
+                        </div>
+
+                        <label class="agree">
+                          <input type="checkbox" id="agree" />
+                          <span data-i18n="details.agree">Согласен на обработку персональных данных и получение SMS с кодом подтверждения. <a href="#" tabindex="-1">Условия</a></span>
+                        </label>
+
+                        <div class="form-actions">
+                          <button class="s-btn s-btn--ghost" type="button" data-goto="payment" data-i18n="common.back">Назад</button>
+                          <button class="s-btn s-btn--primary" type="submit" id="submitOrder" data-i18n="details.submit">Оформить заказ</button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div class="delivery-callout">
+                      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+                      <div data-i18n="details.call">После оформления позвоним, чтобы согласовать дату и время доставки. Обычно это занимает до 15 минут.</div>
+                    </div>
+                  </div>
+
+                  <aside class="order-mini" aria-label="Состав заказа">
+                    <h2 data-i18n="cart.summary">Ваш заказ</h2>
+                    <div id="miniItemsDetails"></div>
+                    <div class="order-mini__total"><span data-i18n="cart.total">Итого</span><strong id="miniTotalDetails">80 240 ₽</strong></div>
+                    <div class="order-mini__secure">
+                      <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                      <span id="chosenMethodText">Онлайн-оплата картой или СБП</span>
+                    </div>
+                  </aside>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== SMS ==================== -->
+            <section class="screen" data-screen="sms" aria-label="Подтверждение телефона">
+              <div class="s-wrap">
+                <ol class="steps" aria-label="Шаги оформления">
+                  <li class="is-done"><b>1</b><span data-i18n="step.cart">Корзина</span></li>
+                  <li class="is-done"><b>2</b><span data-i18n="step.pay">Оплата и доставка</span></li>
+                  <li class="is-active"><b>3</b><span data-i18n="step.done">Подтверждение</span></li>
+                </ol>
+
+                <div class="sms-wrap">
+                  <div class="sms-wrap__icon"><svg class="icon" aria-hidden="true"><use href="#i-sms"></use></svg></div>
+                  <h1 data-i18n="sms.title">Подтвердите номер</h1>
+                  <p><span data-i18n="sms.text">Код из 4 цифр отправлен на номер</span> <b id="smsPhone">+7 (999) 123-45-67</b></p>
+
+                  <div class="sms-code" id="smsCode">
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 1" />
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 2" />
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 3" />
+                    <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 4" />
+                  </div>
+                  <div class="sms-error" id="smsError" role="alert">Неверный код. Проверьте SMS и попробуйте снова.</div>
+
+                  <div class="sms-timer" id="smsTimer"><button type="button" id="smsResend" disabled>Отправить код повторно</button></div>
+                  <div class="demo-code"><span data-i18n="sms.demo">Код из SMS</span> <b>8439</b></div>
+
+                  <button class="s-btn s-btn--primary" type="button" id="smsConfirm" data-i18n="sms.confirm">Подтвердить заказ</button>
+                  <button class="s-link" type="button" data-goto="details" data-i18n="sms.change">Изменить данные</button>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- ==================== ЗАКАЗ ==================== -->
+            <section class="screen" data-screen="success" aria-label="Заказ оформлен">
+              <div class="s-wrap">
+                <div class="success-hero">
+                  <div class="success-hero__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+                  <div>
+                    <h1 data-i18n="success.title">Заказ оформлен</h1>
+                    <p id="successSub">Оплата подтверждена, товар зарезервирован на складе. SMS с номером заказа уже отправлено.</p>
+                  </div>
+                  <div class="success-hero__num">
+                    <span data-i18n="success.number">Номер заказа</span>
+                    <strong id="orderNumber">№ 8439</strong>
+                  </div>
+                </div>
+
+                <div class="order-layout">
+                  <div>
+                    <div class="order-card">
+                      <h2 data-i18n="success.track">Отслеживание заказа</h2>
+                      <ol class="timeline" id="orderTimeline">
+                        <li class="is-done">
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.created">Заказ создан</strong><span id="trackCreatedDate">15 января, 14:32</span></div>
+                        </li>
+                        <li class="is-done">
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.reserved">Товар зарезервирован</strong><span data-i18n="track.reserved.sub">Резерв на складе оформлен автоматически</span></div>
+                        </li>
+                        <li class="is-done">
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.paid">Оплата подтверждена</strong><span id="trackPaidText">Онлайн-оплата картой</span></div>
+                        </li>
+                        <li class="is-current">
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.assembly">Сборка и комплектация</strong><span data-i18n="track.assembly.sub">Собираем заказ на складе</span></div>
+                          <span class="timeline__date" data-i18n="track.today">сегодня</span>
+                        </li>
+                        <li>
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.delivery">Доставка</strong><span data-i18n="track.delivery.sub">Курьер согласует время по телефону</span></div>
+                          <span class="timeline__date">15–17 января</span>
+                        </li>
+                        <li>
+                          <span class="timeline__dot" aria-hidden="true"></span>
+                          <div class="timeline__body"><strong data-i18n="track.received">Получение заказа</strong><span data-i18n="track.received.sub">Осмотрите товар и подпишите накладную</span></div>
+                        </li>
+                      </ol>
+
+                      <div class="track-box">
+                        <span data-i18n="success.trackNo">Трек-номер</span>
+                        <strong id="trackNumber">RU843900127</strong>
+                        <button type="button" id="copyTrack" data-i18n="success.copyTrack">Копировать</button>
+                      </div>
+                    </div>
+
+                    <div class="order-card">
+                      <h2 data-i18n="success.info">Детали заказа</h2>
+                      <div class="order-meta">
+                        <div><span data-i18n="success.recipient">Получатель</span><strong id="orderRecipient">—</strong></div>
+                        <div><span data-i18n="success.phone">Телефон</span><strong id="orderPhone">—</strong></div>
+                        <div><span data-i18n="success.address">Адрес</span><strong id="orderAddress">—</strong></div>
+                        <div><span data-i18n="success.payment">Оплата</span><strong id="orderPayment">Онлайн-оплата картой</strong></div>
+                        <div><span data-i18n="success.total">Сумма заказа</span><strong id="orderTotal">80 240 ₽</strong></div>
+                        <div><span data-i18n="success.deliveryLabel">Доставка</span><strong id="orderDelivery">Бесплатно</strong></div>
+                      </div>
+                      <div class="order-actions">
+                        <button class="s-btn s-btn--primary" type="button" id="successChat" data-i18n="success.ask">Спросить Марию</button>
+                        <button class="s-btn s-btn--ghost" type="button" data-goto="catalog" data-i18n="success.more">Вернуться в каталог</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside>
+                    <div class="support-card">
+                      <h2 data-i18n="success.support">Поддержка</h2>
+                      <p data-i18n="success.supportText">Мария отвечает по статусу заказа круглосуточно. Возврат оформляется в чате за пару минут.</p>
+                      <button class="s-btn s-btn--ghost" type="button" id="refundStart" data-i18n="success.refund">Оформить возврат</button>
+                      <button class="s-link" type="button" data-open="contacts" data-i18n="success.call">Позвонить в поддержку</button>
+                    </div>
+                  </aside>
+                </div>
+                <div class="section-head" aria-hidden="true"></div>
+              </div>
+            </section>
+          </div>
+
+          <button class="chat-launcher" type="button" id="chatLauncher" aria-expanded="false" aria-controls="chat">
+            <span class="chat-launcher__ava" aria-hidden="true">М</span>
+            <span class="chat-launcher__text"><b data-i18n="chat.name">Мария</b><span data-i18n="chat.status">чат-бот</span></span>
+          </button>
+
+          <section class="chat" id="chat" aria-label="Чат с Марией" aria-hidden="true">
+            <div class="chat__head">
+              <span class="chat__ava" aria-hidden="true">М</span>
+              <div>
+                <b data-i18n="chat.title">Мария · чат-бот</b>
+                <span data-i18n="chat.role">отвечает сразу</span>
+              </div>
+              <button class="chat__close" type="button" id="chatClose" aria-label="Закрыть чат">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+            <div class="chat__body" id="chatBody" aria-live="polite"></div>
+            <div class="chat__quick" id="chatQuick">
+              <button type="button" data-quick="status" data-i18n="chat.quick.status">Статус заказа</button>
+              <button type="button" data-quick="delivery" data-i18n="chat.quick.delivery">Доставка</button>
+              <button type="button" data-quick="refund" data-i18n="chat.quick.refund">Возврат</button>
+              <button type="button" data-quick="operator" data-i18n="chat.quick.operator">Оператор</button>
+            </div>
+            <div class="chat__foot">
+              <input type="text" id="chatInput" placeholder="Введите свой вопрос" aria-label="Сообщение для Марии" data-i18n-ph="chat.placeholder" />
+              <button type="button" id="chatSend" aria-label="Отправить сообщение">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+              </button>
+            </div>
+          </section>
+
+          <div class="modal" id="modal" aria-hidden="true">
+            <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalCard"></div>
+          </div>
+
+          <div class="processing" id="processing" aria-hidden="true">
+            <div class="processing__card" role="status" aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <h2 id="processingTitle">Проверяем остатки на складе</h2>
+              <p id="processingText">Это займёт пару секунд</p>
+              <div class="processing__steps" aria-hidden="true"><i class="is-done"></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L20 8H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17.5" cy="19.5" r="1.3"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 4 0v5H1v-5a2 2 0 0 1 2-2Z"/><path d="M5 19v2M19 19v2"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 7v12M3 16h18v3M21 16v-4a3 3 0 0 0-3-3H10v7"/><path d="M6 12h4M3 19v2M21 19v2"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 10h16M9 6h2M9 14h2M9 18h6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 8h18M5 8l-1 12M19 8l1 12M7 12h10"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2-2"/><path d="M12 6v2.2L3 15h18Z"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M7 3h10v9H7zM5 12h14v3H5zM7 15v6M17 15v6"/></symbol>
+    <symbol id="i-wardrobe" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM12 3v18M9 8v3M15 8v3"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 24 24"><path d="M10 3h4v2c2 1.4 3 3.4 3 5.6 0 3.4-2.6 6.4-5 10.4-2.4-4-5-7-5-10.4C7 8.4 8 6.4 10 5Z"/><path d="M9 10h6"/></symbol>
+    <symbol id="i-faucet" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-6h12v6M12 14V8h7M16 8V5h3"/><path d="M6 17h2"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM12 3v18M4 12h16"/><path d="M15 15h2"/></symbol>
+    <symbol id="i-brick" viewBox="0 0 24 24"><path d="M3 6h18v5H3zM3 13h18v6H3z"/><path d="M9 6v5M15 6v5M6 13v6M12 13v6M18 13v6"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v0M18 15v0"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v11H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.6 7 10 4-2.4 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l1 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1v3a2 2 0 0 1-2 2A15 15 0 0 1 5 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4Z"/><path d="M8 8h8M8 11h5"/></symbol>
+  </svg>
+
+  <script src="prototype-peredelkino.js"></script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 05 · Переделкино · Артефакты исследования и проектирования</title>
+  <meta name="description" content="CJM, User Story Map, 13 пользовательских историй, требования и доски проекта модернизации интернет-магазина «Переделкино»." />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="project-5.html">Переделкино</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Артефакты</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> E-commerce · исследование и требования</p>
+          <h1>Артефакты проекта «Переделкино»</h1>
+          <p class="case-hero__lead">
+            Клиентский путь, карта пользовательских историй, 13 требований и доски проекта —
+            в одном месте. Пять этапов CJM, три активности USM, две итерации и полный пакет
+            требований к решению.
+          </p>
+          <ul class="case-meta">
+            <li><span>Метод</span><strong>CJM · User Story Map · Use Cases · Acceptance Criteria</strong></li>
+            <li><span>Покрытие</span><strong>13 историй · 5 вариантов использования · 13 критериев приёмки</strong></li>
+            <li><span>Релизы</span><strong>Итерация №1 — MVP · Итерация №2 — развитие</strong></li>
+          </ul>
+        </header>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Разделы артефактов">
+            <button class="tab-button is-active" type="button" role="tab" aria-selected="true" data-tab="cjm">CJM</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="usm">User Story Map</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="stories">13 User Stories</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="requirements">Требования</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="research">Исследование</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="boards">Доски проекта</button>
+            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="prototype">Прототип</button>
+          </div>
+
+          <!-- ======================= CJM ======================= -->
+          <section class="tab-panel is-active" role="tabpanel" data-panel="cjm">
+            <div class="case-block__head">
+              <span class="case-block__num">01</span>
+              <h2>Customer Journey Map</h2>
+            </div>
+            <p class="lead">
+              Путь покупателя от входа на сайт до получения заказа. Пять этапов, на каждом —
+              цель, действия, точка контакта, эмоция, барьер и точка роста.
+            </p>
+
+            <div class="board-scroll section-gap">
+              <div class="cjm-board">
+                <div class="cjm-corner">Этап пути</div>
+                <div class="cjm-stage cjm-stage--1">
+                  <span class="cjm-stage__num">Этап 1</span>
+                  <span class="cjm-stage__name">Осознание потребности и вход на сайт</span>
+                </div>
+                <div class="cjm-stage cjm-stage--2">
+                  <span class="cjm-stage__num">Этап 2</span>
+                  <span class="cjm-stage__name">Поиск товаров и выбор категорий</span>
+                </div>
+                <div class="cjm-stage cjm-stage--3">
+                  <span class="cjm-stage__num">Этап 3</span>
+                  <span class="cjm-stage__name">Корзина и управление заказом</span>
+                </div>
+                <div class="cjm-stage cjm-stage--4">
+                  <span class="cjm-stage__num">Этап 4</span>
+                  <span class="cjm-stage__name">Выбор оплаты и условий доставки</span>
+                </div>
+                <div class="cjm-stage cjm-stage--5">
+                  <span class="cjm-stage__num">Этап 5</span>
+                  <span class="cjm-stage__name">Финал и попытка отслеживания</span>
+                </div>
+
+                <div class="cjm-label">Цель</div>
+                <div class="cjm-cell cjm-cell--goal">Зайти на сайт для покупки мебели.</div>
+                <div class="cjm-cell cjm-cell--goal">Быстро найти нужную категорию товара и изучить ассортимент.</div>
+                <div class="cjm-cell cjm-cell--goal">Проверить состав заказа, изменить количество и применить промокод.</div>
+                <div class="cjm-cell cjm-cell--goal">Выбрать удобный способ оплаты и внести данные для доставки.</div>
+                <div class="cjm-cell cjm-cell--goal">Убедиться в успешности заказа и узнать, когда его привезут.</div>
+
+                <div class="cjm-label">Действия</div>
+                <div class="cjm-cell">
+                  <ul>
+                    <li>Открывает сайт магазина.</li>
+                    <li>Видит поле смены языка.</li>
+                    <li>Пытается переключить интерфейс.</li>
+                  </ul>
+                </div>
+                <div class="cjm-cell">
+                  <ul>
+                    <li>Изучает каталог.</li>
+                    <li>Сталкивается с раскрытым окном чата.</li>
+                    <li>Переходит в категорию «Мебель» и рассматривает карточки.</li>
+                    <li>Добавляет товар в корзину.</li>
+                  </ul>
+                </div>
+                <div class="cjm-cell">
+                  <ul>
+                    <li>Переходит на Шаг 1 Корзины.</li>
+                    <li>Пытается ввести промокод.</li>
+                    <li>Редактирует количество товаров.</li>
+                  </ul>
+                </div>
+                <div class="cjm-cell">
+                  <ul>
+                    <li>Выбирает пункт «Онлайн-оплата».</li>
+                    <li>Получает ошибку шлюза.</li>
+                    <li>Переключается на «Наличные».</li>
+                    <li>Заполняет ФИО, телефон и адрес.</li>
+                  </ul>
+                </div>
+                <div class="cjm-cell">
+                  <ul>
+                    <li>Видит экран с номером заказа.</li>
+                    <li>Пытается узнать статус заказа.</li>
+                    <li>Пишет в чат «Марии».</li>
+                    <li>При отмене оплаченного заказа ожидает возврат средств.</li>
+                  </ul>
+                </div>
+
+                <div class="cjm-label">Точка контакта</div>
+                <div class="cjm-cell">Главная страница сайта, шапка профиля, поле ввода языка.</div>
+                <div class="cjm-cell">Главная страница, карточки категорий каталога, виджет онлайн-консультанта.</div>
+                <div class="cjm-cell">Страница Корзины (Шаг 1), кнопки изменения количества, баннер со скидкой.</div>
+                <div class="cjm-cell">Шаг 2 Корзины (страница оплаты), форма ввода ФИО, адреса и телефона.</div>
+                <div class="cjm-cell">Страница успешного оформления, чат-бот «Мария», раздел «Контакты».</div>
+
+                <div class="cjm-label">Эмоции</div>
+                <div class="cjm-cell cjm-emotions-cell">
+                  <img class="cjm-emoji" src="images/cjm-emotions/emotion-1.png" alt="Нейтральное состояние, лёгкое замешательство" />
+                  <p class="cjm-emotion"><strong>Нейтральное состояние</strong>Клиент готов сделать покупку, но испытывает лёгкое замешательство от структуры шапки сайта.</p>
+                  <div class="emotion-meter" aria-hidden="true"><span style="width: 62%"></span></div>
+                </div>
+                <div class="cjm-cell cjm-emotions-cell">
+                  <img class="cjm-emoji" src="images/cjm-emotions/emotion-2.png" alt="Раздражение и фрустрация" />
+                  <p class="cjm-emotion"><strong>Раздражение и фрустрация</strong>Пользователь утомлён необходимостью продираться сквозь визуальный мусор, перекрывающий товары.</p>
+                  <div class="emotion-meter" aria-hidden="true"><span style="width: 30%"></span></div>
+                </div>
+                <div class="cjm-cell cjm-emotions-cell">
+                  <img class="cjm-emoji" src="images/cjm-emotions/emotion-3.png" alt="Возмущение и паника" />
+                  <p class="cjm-emotion"><strong>Возмущение и паника</strong>Настроение резко портится из-за риска полностью потерять собранный заказ.</p>
+                  <div class="emotion-meter" aria-hidden="true"><span style="width: 14%"></span></div>
+                </div>
+                <div class="cjm-cell cjm-emotions-cell">
+                  <img class="cjm-emoji" src="images/cjm-emotions/emotion-4.png" alt="Сомнение, недоверие и страх" />
+                  <p class="cjm-emotion"><strong>Сомнение и недоверие</strong>Страх совершать онлайн-взаимодействие: интерфейс пугает техническими сбоями.</p>
+                  <div class="emotion-meter" aria-hidden="true"><span style="width: 38%"></span></div>
+                </div>
+                <div class="cjm-cell cjm-emotions-cell">
+                  <img class="cjm-emoji" src="images/cjm-emotions/emotion-5.png" alt="Полная дезориентация" />
+                  <p class="cjm-emotion"><strong>Полная дезориентация</strong>Непонимание дальнейших шагов и ощущение «слепой зоны» после покупки.</p>
+                  <div class="emotion-meter" aria-hidden="true"><span style="width: 24%"></span></div>
+                </div>
+
+                <div class="cjm-label">Барьеры</div>
+                <div class="cjm-cell cjm-cell--barrier">
+                  <p><strong>UX-ловушка в шапке.</strong> Чтобы сменить язык, система требует вручную вводить слово «English» на клавиатуре вместо привычного клика по чекбоксу.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--barrier">
+                  <p><strong>Интерфейсный мусор.</strong> Половину экрана занимает статичный календарь, а чат-бот «Мария» перекрывает товары.</p>
+                  <p><strong>Проблема карточки.</strong> Из-за сужения центральной области карточки деформированы: название, характеристики и цена смещены, кнопка «В корзину» расположена неудобно.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--barrier">
+                  <p><strong>Ловушка кнопок.</strong> Кнопка «Оплатить» бледная, а «Удалить все» — ярко-оранжевая. Клиенты машинально стирают корзину.</p>
+                  <p><strong>Слепой промокод.</strong> Баннер FIRST висит, но поля для ввода промокода в корзине нет.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--barrier">
+                  <p><strong>Сломанный шлюз.</strong> При выборе карты вылезает красная ошибка сервера, интерфейс принуждает к наличным.</p>
+                  <p><strong>Ручной чекбокс.</strong> Клиента заставляют руками ставить галочку «мой заказ от 1000 ₽».</p>
+                  <p><strong>Отсутствие масок.</strong> Поле телефона принимает любые символы — в базу попадают фейки.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--barrier">
+                  <p><strong>Тупиковый бот.</strong> Чат не связан со складской системой: на вопрос об отслеживании выдаёт заглушку и отправляет звонить.</p>
+                  <p><strong>Ручной возврат.</strong> Деньги за отменённый оплаченный заказ возвращаются только через личный кабинет эквайринга.</p>
+                </div>
+
+                <div class="cjm-label">Точки роста</div>
+                <div class="cjm-cell cjm-cell--growth">Заменить ручное поле ввода языка на стандартный выпадающий список или кликабельные иконки флагов.</div>
+                <div class="cjm-cell cjm-cell--growth">Удалить календарь, свернуть чат, переработать UI/UX карточки: расширить рабочую область, сделать шрифт названия и цены читабельным, выровнять кнопку «В корзину».</div>
+                <div class="cjm-cell cjm-cell--growth">
+                  <p>1. Изменить визуальную иерархию кнопок: «Оформить заказ» — яркая и крупная, «Очистить корзину» — бледная текстовая ссылка.</p>
+                  <p>2. Добавить в корзину активное поле ввода промокода.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--growth">
+                  <p>1. Интегрировать стабильный интернет-эквайринг (СБП, Яндекс Пэй).</p>
+                  <p>2. Сделать автоматический пересчёт доставки: бесплатно от 1000 ₽ включительно.</p>
+                  <p>3. Внедрить жёсткую маску телефона и SMS-верификацию.</p>
+                </div>
+                <div class="cjm-cell cjm-cell--growth">
+                  <p>1. Настроить интеграцию сайта с ERP и складом, запустить автоматический трекинг в Личном кабинете, перевести чат-бота на автоматические ответы по статусу.</p>
+                  <p>2. Внедрить автоматический API-возврат средств за 1 минуту.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cjm-legend" aria-label="Легенда CJM">
+              <span><i style="background:#efeafe"></i> Этап 1 · вход</span>
+              <span><i style="background:#e2f2fb"></i> Этап 2 · поиск</span>
+              <span><i style="background:#fde6ef"></i> Этап 3 · корзина</span>
+              <span><i style="background:#fff4d8"></i> Этап 4 · оплата</span>
+              <span><i style="background:#e4f4ec"></i> Этап 5 · финал</span>
+              <span>Эмоции покупателя на каждом этапе</span>
+            </div>
+
+            <div class="callout section-gap">
+              <strong>Главный вывод.</strong> Критические барьеры сосредоточены в трёх местах: шапка и каталог
+              (поиск), корзина (иерархия кнопок и промокод) и оплата (шлюз, маска телефона, ручной чекбокс доставки).
+              После оформления добавляется «слепая зона»: покупатель не видит статус и не понимает, как вернуть деньги.
+            </div>
+
+            <details class="doc section-gap">
+              <summary>Открыть доску CJM</summary>
+              <div class="doc__body">
+                <figure class="board-preview">
+                  <img src="images/miro-02-cjm-as-is.png" alt="Доска CJM проекта «Переделкино»" data-lightbox="images/miro-02-cjm-as-is.png" />
+                  <figcaption>Нажмите на изображение, чтобы открыть его на весь экран.</figcaption>
+                </figure>
+              </div>
+            </details>
+          </section>
+
+          <!-- ======================= USM ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="usm">
+            <div class="case-block__head">
+              <span class="case-block__num">02</span>
+              <h2>User Story Map</h2>
+            </div>
+            <p class="lead">
+              Сквозной путь покупателя разложен на три активности и шесть задач. Истории
+              распределены по двум итерациям: MVP и развитие. На доске видно, какая задача
+              покупателя какой историей закрывается и в какой релиз входит.
+            </p>
+
+            <div class="board-scroll section-gap">
+              <div class="usm-board">
+                <div class="usm-corner">Активности</div>
+                <div class="usm-activity usm-activity--1">Подобрать материалы</div>
+                <div class="usm-activity usm-activity--2">Оформить заказ</div>
+                <div class="usm-activity usm-activity--3">Получить заказ</div>
+
+                <div class="usm-corner">Задачи пользователя</div>
+                <div class="usm-task">Найти товар в каталоге</div>
+                <div class="usm-task">Проверить состав корзины</div>
+                <div class="usm-task">Применить промокод</div>
+                <div class="usm-task">Выбрать способ оплаты</div>
+                <div class="usm-task">Отслеживать этапы доставки</div>
+                <div class="usm-task">Взаимодействовать с поддержкой</div>
+
+                <div class="usm-label usm-iter-label"><b>Итерация №1</b><span>MVP · 9 историй</span></div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a1"><span class="usm-card__id">US-02</span>Видеть корректную информацию в карточке товара, чтобы безошибочно воспринимать стоимость и характеристики.</article>
+                </div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-03</span>Интуитивно определять кнопку подтверждения в корзине, чтобы исключить случайное удаление товаров.</article>
+                </div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-04</span>Применять скидочные промокоды при оформлении, чтобы снизить итоговую стоимость покупки.</article>
+                </div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-05</span>Оплачивать покупку онлайн банковской картой или СБП, чтобы быстро завершить покупку.</article>
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-06</span>Вводить телефон в понятном и защищённом от опечаток формате, чтобы магазин получил корректные контакты.</article>
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-07</span>Чтобы выбранные товары гарантированно закреплялись за заказом в момент оформления.</article>
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-08</span>Отправлять проверенные и подтверждённые контактные данные, чтобы менеджеры не отвлекали лишними звонками.</article>
+                </div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a3"><span class="usm-card__id">US-09</span>Самостоятельно отслеживать этап сборки и доставки, чтобы контролировать заказ без звонков в магазин.</article>
+                </div>
+                <div class="usm-cell">
+                  <article class="usm-card usm-card--a3"><span class="usm-card__id">US-01</span>Вызывать чат поддержки по необходимости, чтобы он не мешал выбору товаров.</article>
+                </div>
+
+                <div class="usm-label usm-iter-label"><b>Итерация №2</b><span>Развитие · 4 истории</span></div>
+                <div class="usm-cell usm-cell--iter2">
+                  <article class="usm-card usm-card--a1"><span class="usm-card__id">US-10</span>Переключать язык интерфейса в один клик, чтобы комфортно изучать каталог.</article>
+                </div>
+                <div class="usm-cell usm-cell--iter2">
+                  <article class="usm-card usm-card--a2"><span class="usm-card__id">US-11</span>Получать прозрачный расчёт стоимости доставки в зависимости от суммы корзины.</article>
+                </div>
+                <div class="usm-cell usm-cell--iter2"></div>
+                <div class="usm-cell usm-cell--iter2"></div>
+                <div class="usm-cell usm-cell--iter2"></div>
+                <div class="usm-cell usm-cell--iter2">
+                  <article class="usm-card usm-card--a3"><span class="usm-card__id">US-12</span>Получать мгновенные ответы на типовые вопросы о заказе, не ожидая оператора.</article>
+                  <article class="usm-card usm-card--a3"><span class="usm-card__id">US-13</span>Оперативно получать деньги обратно при отмене оплаченного заказа, без ручных переводов.</article>
+                </div>
+              </div>
+            </div>
+
+            <div class="usm-legend" aria-label="Легенда USM">
+              <span><i style="background:#dcebff"></i> Подобрать материалы</span>
+              <span><i style="background:#fff5bf"></i> Оформить заказ</span>
+              <span><i style="background:#fbe1f3"></i> Получить заказ</span>
+              <span><i style="background:#e8f6fd"></i> Задача пользователя</span>
+            </div>
+
+            <div class="callout section-gap">
+              <strong>Логика релизов.</strong> В MVP входят девять историй, которые закрывают основной путь покупки:
+              карточка, корзина, промокод, оплата, данные, резерв, трекинг и поддержка. Во вторую итерацию
+              вынесены локализация, прозрачный расчёт доставки, мгновенные ответы бота и автоматический возврат.
+            </div>
+
+            <details class="doc section-gap">
+              <summary>Открыть доску User Story Map</summary>
+              <div class="doc__body">
+                <figure class="board-preview">
+                  <img src="images/miro-03-user-story-map.png" alt="Доска User Story Map проекта «Переделкино»" data-lightbox="images/miro-03-user-story-map.png" />
+                  <figcaption>Нажмите на изображение, чтобы открыть его на весь экран.</figcaption>
+                </figure>
+              </div>
+            </details>
+          </section>
+
+          <!-- ======================= STORIES ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="stories">
+            <div class="case-block__head">
+              <span class="case-block__num">03</span>
+              <h2>13 пользовательских историй</h2>
+            </div>
+            <p class="lead">
+              Требования к решению. Каждая история связана с вариантом использования,
+              критерием приёмки, задачей на USM и итерацией.
+            </p>
+
+            <div class="story-toolbar section-gap" data-filter-group="#story-grid">
+              <button class="filter-button is-active" type="button" data-filter="all">Все 13</button>
+              <button class="filter-button" type="button" data-filter="1">Итерация №1 · MVP</button>
+              <button class="filter-button" type="button" data-filter="2">Итерация №2 · развитие</button>
+            </div>
+
+            <div class="story-grid" id="story-grid">
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-01</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу вызывать чат поддержки по необходимости, чтобы он не мешал выбору товаров из каталога.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-01</span><span class="badge badge--ac">AC-01</span><span class="badge">Взаимодействовать с поддержкой</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-02</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу видеть корректно отображаемую информацию в карточке товара, чтобы безошибочно воспринимать стоимость и характеристики товара.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-01</span><span class="badge badge--ac">AC-02</span><span class="badge">Найти товар в каталоге</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-03</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу интуитивно определять кнопку подтверждения в корзине, чтобы исключить случайное и ошибочное удаление добавленных товаров.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-01</span><span class="badge badge--ac">AC-03</span><span class="badge">Проверить состав корзины</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-04</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу применять скидочные промокоды при оформлении, чтобы снизить итоговую стоимость покупки.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-01</span><span class="badge badge--ac">AC-04</span><span class="badge">Применить промокод</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-05</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу оплачивать покупку онлайн банковской картой или СБП, чтобы быстро завершить покупку.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-02</span><span class="badge badge--ac">AC-05</span><span class="badge">Выбрать способ оплаты</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-06</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу вводить номер телефона в понятном и защищённом от случайных опечаток формате, чтобы магазин получил мои корректные контакты.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-02</span><span class="badge badge--ac">AC-06</span><span class="badge">Выбрать способ оплаты</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-07</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу, чтобы выбранные мной товары гарантированно закреплялись за моим заказом в момент оформления, чтобы избежать ситуаций покупки отсутствующего на складе товара.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-03</span><span class="badge badge--ac">AC-07</span><span class="badge">Выбрать способ оплаты</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-08</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу отправлять в систему проверенные и подтверждённые контактные данные, чтобы менеджеры магазина не отвлекали меня лишними звонками.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-03</span><span class="badge badge--ac">AC-08</span><span class="badge">Выбрать способ оплаты</span></div>
+              </article>
+
+              <article class="story-card" data-iter="1">
+                <div class="story-card__top"><span class="story-card__id">US-09</span><span class="badge badge--iter1">Итерация №1</span></div>
+                <p>Как Покупатель, я хочу самостоятельно отслеживать текущий этап сборки и доставки товаров, чтобы контролировать исполнение заказа без телефонных звонков в магазин.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-04</span><span class="badge badge--ac">AC-09</span><span class="badge">Отслеживать этапы доставки</span></div>
+              </article>
+
+              <article class="story-card" data-iter="2">
+                <div class="story-card__top"><span class="story-card__id">US-10</span><span class="badge badge--iter2">Итерация №2</span></div>
+                <p>Как Покупатель, я хочу переключать язык интерфейса сайта в один клик, чтобы комфортно изучать каталог на удобном мне языке.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-01</span><span class="badge badge--ac">AC-10</span><span class="badge">Найти товар в каталоге</span></div>
+              </article>
+
+              <article class="story-card" data-iter="2">
+                <div class="story-card__top"><span class="story-card__id">US-11</span><span class="badge badge--iter2">Итерация №2</span></div>
+                <p>Как Покупатель, я хочу получать прозрачный расчёт стоимости доставки в зависимости от суммы моей корзины, чтобы заранее планировать полные расходы на покупку.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-02</span><span class="badge badge--ac">AC-11</span><span class="badge">Проверить состав корзины</span></div>
+              </article>
+
+              <article class="story-card" data-iter="2">
+                <div class="story-card__top"><span class="story-card__id">US-12</span><span class="badge badge--iter2">Итерация №2</span></div>
+                <p>Как Покупатель, я хочу получать мгновенные автоматические ответы на типовые вопросы о своём заказе, чтобы не тратить время на ожидание свободного оператора.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-04</span><span class="badge badge--ac">AC-12</span><span class="badge">Взаимодействовать с поддержкой</span></div>
+              </article>
+
+              <article class="story-card" data-iter="2">
+                <div class="story-card__top"><span class="story-card__id">US-13</span><span class="badge badge--iter2">Итерация №2</span></div>
+                <p>Как Покупатель, я хочу оперативно получать обратно денежные средства в случае отмены оплаченного заказа, чтобы не ожидать ручных банковских переводов от администратора магазина.</p>
+                <div class="story-card__meta"><span class="badge badge--uc">UC-05</span><span class="badge badge--ac">AC-13</span><span class="badge">Взаимодействовать с поддержкой</span></div>
+              </article>
+            </div>
+
+            <div class="table-wrap section-gap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>История</th>
+                    <th>Вариант использования</th>
+                    <th>Критерий приёмки</th>
+                    <th>Задача на USM</th>
+                    <th>Итерация</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>US-01</strong></td><td>UC-01</td><td>AC-01</td><td>Взаимодействовать с поддержкой</td><td>№1</td></tr>
+                  <tr><td><strong>US-02</strong></td><td>UC-01</td><td>AC-02</td><td>Найти товар в каталоге</td><td>№1</td></tr>
+                  <tr><td><strong>US-03</strong></td><td>UC-01</td><td>AC-03</td><td>Проверить состав корзины</td><td>№1</td></tr>
+                  <tr><td><strong>US-04</strong></td><td>UC-01</td><td>AC-04</td><td>Применить промокод</td><td>№1</td></tr>
+                  <tr><td><strong>US-05</strong></td><td>UC-02</td><td>AC-05</td><td>Выбрать способ оплаты</td><td>№1</td></tr>
+                  <tr><td><strong>US-06</strong></td><td>UC-02</td><td>AC-06</td><td>Выбрать способ оплаты</td><td>№1</td></tr>
+                  <tr><td><strong>US-07</strong></td><td>UC-03</td><td>AC-07</td><td>Выбрать способ оплаты</td><td>№1</td></tr>
+                  <tr><td><strong>US-08</strong></td><td>UC-03</td><td>AC-08</td><td>Выбрать способ оплаты</td><td>№1</td></tr>
+                  <tr><td><strong>US-09</strong></td><td>UC-04</td><td>AC-09</td><td>Отслеживать этапы доставки</td><td>№1</td></tr>
+                  <tr><td><strong>US-10</strong></td><td>UC-01</td><td>AC-10</td><td>Найти товар в каталоге</td><td>№2</td></tr>
+                  <tr><td><strong>US-11</strong></td><td>UC-02</td><td>AC-11</td><td>Проверить состав корзины</td><td>№2</td></tr>
+                  <tr><td><strong>US-12</strong></td><td>UC-04</td><td>AC-12</td><td>Взаимодействовать с поддержкой</td><td>№2</td></tr>
+                  <tr><td><strong>US-13</strong></td><td>UC-05</td><td>AC-13</td><td>Взаимодействовать с поддержкой</td><td>№2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ======================= REQUIREMENTS ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="requirements">
+            <div class="case-block__head">
+              <span class="case-block__num">04</span>
+              <h2>Требования к решению</h2>
+            </div>
+            <p class="lead">
+              Бизнес-требования, варианты использования, критерии приёмки, риски и глоссарий.
+              Сквозная логика заказа: способ оплаты → данные → SMS → авторезерв → подтверждение оплаты → номер заказа.
+            </p>
+
+            <div class="callout section-gap">
+              <strong>Архитектура решения.</strong> Четыре информационные системы: интернет-сайт «Переделкино»
+              (фронтенд, личный кабинет, корзина), складская ERP, внешняя платёжная платформа и CRM бэк-офиса.
+              Сайт связан с ERP и платежным шлюзом через API, с CRM — через карточки заказов и статусы.
+            </div>
+
+            <div class="doc-list section-gap">
+              <details class="doc" open>
+                <summary>Бизнес-требования · БТ-1 — БТ-5</summary>
+                <div class="doc__body">
+                  <ul>
+                    <li><strong>БТ-1.</strong> Снизить объём отмен розничных заказов и невыкупов на 35% за 6 месяцев за счёт восстановления онлайн-оплаты и редизайна кнопок в корзине.</li>
+                    <li><strong>БТ-2.</strong> Сократить время администраторов на ручные верификационные созвоны на 90% за 6 месяцев: маска +7, подсказки DaData, SMS-авторизация.</li>
+                    <li><strong>БТ-3.</strong> Сократить проверку наличия и резерв на складе с 15 минут до 2 секунд за счёт API между сайтом и ERP.</li>
+                    <li><strong>БТ-4.</strong> Снизить поток однотипных звонков и обращений в поддержку по трекингу на 50% за счёт чат-бота «Мария» и статуса в личном кабинете.</li>
+                    <li><strong>БТ-5.</strong> Сократить время возврата денег покупателю до 1 минуты после фиксации отмены за счёт API-команды возврата.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="doc">
+                <summary>Варианты использования · UC-01 — UC-05</summary>
+                <div class="doc__body">
+                  <h3>UC-01. Подбор товаров и управление корзиной</h3>
+                  <p><strong>Покрывает:</strong> US-01, US-02, US-03, US-04, US-10. <strong>Актор:</strong> розничный покупатель.</p>
+                  <ol>
+                    <li>Покупатель просматривает листинг категории «Мебель» с сеткой карточек.</li>
+                    <li>Кликает по иконке флага в шапке и меняет язык интерфейса без перезагрузки.</li>
+                    <li>Добавляет товары в корзину и переходит на Шаг 1.</li>
+                    <li>Вводит промокод FIRST или BLOGGER и нажимает «Применить».</li>
+                    <li>Система проверяет код и уменьшает итоговую сумму.</li>
+                    <li>Покупатель нажимает контрастную оранжевую кнопку «Перейти к оформлению».</li>
+                  </ol>
+                  <p><strong>Расширения:</strong> невалидный промокод — сообщение «Промокод недействителен», сумма не меняется; нажатие «Очистить корзину» — товары удаляются, покупатель возвращается в каталог.</p>
+
+                  <h3>UC-02. Оформление розничного заказа</h3>
+                  <p><strong>Покрывает:</strong> US-05, US-06, US-11. <strong>Актор:</strong> розничный покупатель.</p>
+                  <ol>
+                    <li>Покупатель выбирает способ оплаты: онлайн-оплата картой / СБП или наличные при получении.</li>
+                    <li>При онлайн-оплате открывается защищённый платёжный шлюз; покупатель вводит реквизиты карты, подтверждение транзакции выполняется после SMS-верификации и авторезерва.</li>
+                    <li>Покупатель заполняет ФИО.</li>
+                    <li>Вводит телефон: система применяет маску +7 (XXX) XXX-XX-XX.</li>
+                    <li>Вводит адрес: система выводит подсказки DaData с проверкой по ФИАС.</li>
+                    <li>Система рассчитывает доставку: при сумме товаров от 1000 ₽ включительно стоимость доставки обнуляется.</li>
+                    <li>Покупатель нажимает «Оформить заказ»; система блокирует экран и отправляет SMS-код.</li>
+                  </ol>
+                  <p><strong>Расширения:</strong> буква в поле телефона блокируется; при недоступности онлайн-шлюза предлагаются наличные; при сумме товаров менее 1000 ₽ доставка рассчитывается по тарифу, заказ не блокируется; если SMS не пришло за 60 секунд — Flash Call или PUSH.</p>
+
+                  <h3>UC-03. Верификация данных и автоматический резерв</h3>
+                  <p><strong>Покрывает:</strong> US-07, US-08. <strong>Актор:</strong> информационная система.</p>
+                  <ol>
+                    <li>Покупатель вводит 4-значный код из SMS.</li>
+                    <li>Система подтверждает номер телефона.</li>
+                    <li>Система отправляет API-запрос в ERP для проверки остатков.</li>
+                    <li>ERP подтверждает наличие и за 2 секунды устанавливает авторезерв.</li>
+                    <li>Для онлайн-оплаты система подтверждает транзакцию в платёжном шлюзе; для наличных оплата фиксируется при получении.</li>
+                    <li>Система присваивает заказу номер в CRM и фиксирует статус.</li>
+                  </ol>
+                  <p><strong>Расширения:</strong> неверный код — сообщение и блокировка отправки в CRM; дефицит — процесс прерывается, деньги не списываются, а при уже проведённом платеже инициируется автоматический возврат; наличные — шаг платёжного шлюза пропускается.</p>
+
+                  <h3>UC-04. Мониторинг и автоматический трекинг доставки</h3>
+                  <p><strong>Покрывает:</strong> US-09, US-12. <strong>Актор:</strong> розничный покупатель.</p>
+                  <ol>
+                    <li>Покупатель открывает личный кабинет.</li>
+                    <li>Система показывает интерактивный таймлайн статуса в реальном времени.</li>
+                    <li>Статус обновляется при действиях персонала: «Сборка на складе», «Передан курьеру».</li>
+                    <li>Покупатель пишет в чат «Где мой заказ?».</li>
+                    <li>Чат-бот «Мария» считывает номер телефона, запрашивает статус в CRM и отвечает.</li>
+                  </ol>
+                  <p><strong>Расширение:</strong> сложный нестандартный вопрос — перевод на свободного администратора.</p>
+
+                  <h3>UC-05. Отмена заказа и автоматический возврат денег</h3>
+                  <p><strong>Покрывает:</strong> US-13. <strong>Актор:</strong> администратор.</p>
+                  <ol>
+                    <li>Администратор открывает карточку заказа в CRM и нажимает «Отменить заказ».</li>
+                    <li>Система подтверждает факт онлайн-предоплаты.</li>
+                    <li>Система отправляет API-запрос в ERP для снятия резерва.</li>
+                    <li>Система формирует API-запрос на возврат и за 1 минуту отправляет его в эквайринг.</li>
+                    <li>Платёжный шлюз возвращает деньги на карту без ручного участия администратора.</li>
+                    <li>Статус заказа меняется на «Отменён. Деньги возвращены покупателю».</li>
+                  </ol>
+                  <p><strong>Расширение:</strong> заказ был оплачен наличными — шаги возврата пропускаются, выполняется только снятие резерва.</p>
+                </div>
+              </details>
+
+              <details class="doc">
+                <summary>Критерии приёмки · AC-01 — AC-13</summary>
+                <div class="doc__body">
+                  <div class="table-wrap">
+                    <table class="data-table data-table--compact">
+                      <thead><tr><th>Код</th><th>Связь</th><th>Критерий</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>AC-01</strong></td><td>UC-01</td><td>Виджет чат-бота «Мария» по умолчанию свёрнут в круглую иконку и не перекрывает интерфейс.</td></tr>
+                        <tr><td><strong>AC-02</strong></td><td>UC-01</td><td>Карточки категории «Мебель» зафиксированы по единой сетке; наложение названий, цен и кнопок исключено.</td></tr>
+                        <tr><td><strong>AC-03</strong></td><td>UC-01</td><td>Кнопка «Перейти к оформлению» — главная визуальная доминанта; удаление оформлено бледной ссылкой «Очистить корзину».</td></tr>
+                        <tr><td><strong>AC-04</strong></td><td>UC-01</td><td>Валидный промокод FIRST или BLOGGER уменьшает итоговую сумму на заданный процент.</td></tr>
+                        <tr><td><strong>AC-05</strong></td><td>UC-02</td><td>При выборе онлайн-оплаты шлюз открывается без ошибок связи с сервером платежей.</td></tr>
+                        <tr><td><strong>AC-06</strong></td><td>UC-02</td><td>Телефон содержит маску +7 (XXX) XXX-XX-XX, блокирующую буквы, спецзнаки и лишние цифры.</td></tr>
+                        <tr><td><strong>AC-07</strong></td><td>UC-03</td><td>В секунду успешной SMS-верификации система отправляет API-запрос в ERP и за 2 секунды устанавливает авторезерв.</td></tr>
+                        <tr><td><strong>AC-08</strong></td><td>UC-02 / UC-03</td><td>Отправка данных в CRM заблокирована до ввода корректного 4-значного кода из SMS.</td></tr>
+                        <tr><td><strong>AC-09</strong></td><td>UC-04</td><td>В личном кабинете отображается таймлайн, который в реальном времени меняет статусы сборки и логистики.</td></tr>
+                        <tr><td><strong>AC-10</strong></td><td>UC-01</td><td>Клик по иконке флага RU / EN мгновенно меняет локализацию без перезагрузки страницы.</td></tr>
+                        <tr><td><strong>AC-11</strong></td><td>UC-02</td><td>Стоимость доставки обнуляется при сумме товаров от 1000 рублей включительно, без ручных чекбоксов.</td></tr>
+                        <tr><td><strong>AC-12</strong></td><td>UC-04</td><td>На вопрос «Где мой заказ?» чат-бот считывает телефон, запрашивает статус в CRM и отвечает без оператора.</td></tr>
+                        <tr><td><strong>AC-13</strong></td><td>UC-05</td><td>При отмене оплаченного заказа система автоматически возвращает деньги на карту за 1 минуту.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="doc">
+                <summary>Риски и ограничения · R-1 — R-5</summary>
+                <div class="doc__body">
+                  <ul>
+                    <li><strong>R-1. Отказ SMS-шлюза.</strong> Если SMS не доставлено за 60 секунд, система предлагает Flash Call или PUSH-подтверждение.</li>
+                    <li><strong>R-2. Сбой API-соединения с ERP.</strong> Кэширование остатков и PUSH-уведомление администратору о переходе в аварийный режим.</li>
+                    <li><strong>R-3. Уникальность телефона.</strong> Уникальность проверяется для нового профиля; повторные покупки и семейные номера поддерживаются через привязку нескольких профилей после SMS-подтверждения.</li>
+                    <li><strong>R-4. Дефицит товара.</strong> Переход к оплате блокируется, если ERP вернула нулевой остаток.</li>
+                    <li><strong>R-5. Лимит бесплатной доставки.</strong> Доставка не обнуляется, если сумма товаров меньше 1000 ₽; от 1000 ₽ включительно — бесплатно.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="doc">
+                <summary>Глоссарий</summary>
+                <div class="doc__body">
+                  <div class="table-wrap">
+                    <table class="data-table data-table--compact">
+                      <thead><tr><th>Термин</th><th>Определение</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>TO BE</strong></td><td>Целевое состояние бизнес-процессов и ИТ-систем после внедрения изменений.</td></tr>
+                        <tr><td><strong>API</strong></td><td>Программный интерфейс для автоматического обмена данными между сайтом и ERP.</td></tr>
+                        <tr><td><strong>ERP</strong></td><td>Внутреннее ПО магазина для учёта складских остатков, номенклатуры, цен и себестоимости.</td></tr>
+                        <tr><td><strong>CRM бэк-офиса</strong></td><td>Система для карточек заказов, статусов и задач администратора.</td></tr>
+                        <tr><td><strong>Интернет-эквайринг</strong></td><td>Модуль приёма безналичных платежей картой, СБП и Яндекс Пэй через сайт.</td></tr>
+                        <tr><td><strong>СБП</strong></td><td>Система быстрых платежей: оплата по QR-коду или кнопке без ввода реквизитов карты.</td></tr>
+                        <tr><td><strong>ФИАС</strong></td><td>Государственный реестр адресов РФ, используемый для проверки и стандартизации адреса доставки.</td></tr>
+                        <tr><td><strong>DaData</strong></td><td>Сервис подсказок при вводе адреса: раскладывает адрес по полям и снижает число ошибок.</td></tr>
+                        <tr><td><strong>Маска ввода</strong></td><td>Шаблон написания символов в поле, например +7 (XXX) XXX-XX-XX для телефона.</td></tr>
+                        <tr><td><strong>SMS-шлюз</strong></td><td>Сервис автоматической отправки SMS с кодами верификации.</td></tr>
+                        <tr><td><strong>Авторезерв</strong></td><td>Алгоритм, который блокирует товар на складе под заказ после подтверждения.</td></tr>
+                        <tr><td><strong>User Story</strong></td><td>Краткое требование в формате «Я, как роль, хочу действие, чтобы получить ценность».</td></tr>
+                        <tr><td><strong>Use Case</strong></td><td>Пошаговый сценарий взаимодействия пользователя с системой для достижения цели.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ======================= RESEARCH ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="research">
+            <div class="case-block__head">
+              <span class="case-block__num">05</span>
+              <h2>Обследование AS IS</h2>
+            </div>
+            <p class="lead">
+              Девять процессов розничного заказа: от локализации сайта и промокодов до проверки склада
+              и возврата денег. В текущем состоянии почти всё держится на ручных звонках и Excel.
+            </p>
+
+            <div class="table-wrap section-gap">
+              <table class="data-table">
+                <thead><tr><th>Процесс</th><th>Автоматизация</th><th>Инструменты</th><th>Краткое описание</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Локализация сайта</strong></td><td>Ручной</td><td>Поле ввода в шапке</td><td>Вместо выпадающего списка нужно вручную ввести слово «English».</td></tr>
+                  <tr><td><strong>Поддержка пользователей</strong></td><td>Автоматический, тупиковый</td><td>Скрипт чат-бота «Мария»</td><td>Чат не интегрирован: на вопрос о статусе выдаёт заглушку и отправляет в «Контакты».</td></tr>
+                  <tr><td><strong>Промокоды</strong></td><td>Ручной</td><td>Сайт, Excel / бумага</td><td>Коды есть на баннерах, но поля ввода в корзине нет.</td></tr>
+                  <tr><td><strong>Управление корзиной</strong></td><td>Ручной</td><td>Кнопки корзины</td><td>«Оплатить» бледная, «Удалить все» ярко-оранжевая: клиенты случайно очищают корзину.</td></tr>
+                  <tr><td><strong>Онлайн-платежи</strong></td><td>Автоматический, сбоящий</td><td>Интерфейс оплаты</td><td>При выборе карты — критическая ошибка сервера, клиенты уходят или выбирают наличные.</td></tr>
+                  <tr><td><strong>Тарификация доставки</strong></td><td>Частично ручной</td><td>Чекбоксы, накладные</td><td>Клиент вручную подтверждает «заказ от 1000 ₽», система не пересчитывает лимит.</td></tr>
+                  <tr><td><strong>Контактные данные</strong></td><td>Ручной</td><td>Формы сайта, база заказов</td><td>Поля принимают любые символы, в базу попадают дубли и фейки.</td></tr>
+                  <tr><td><strong>Верификация заказов</strong></td><td>Ручной</td><td>Email, телефон</td><td>Заказы падают на почту, администраторы обзванивают клиентов; недозвон — статус «Досогласовать» на 3 дня.</td></tr>
+                  <tr><td><strong>Складские остатки</strong></td><td>Ручной</td><td>Телефон, локальное ПО склада</td><td>Администраторы звонят кладовщику; при отсутствии товара — ручной возврат через личный кабинет эквайринга.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout--sand section-gap">
+              <strong>Что показало обследование.</strong> Сайт не связан со складом, онлайн-оплата нестабильна,
+              контакты не валидируются, а возврат денег полностью ручной. Отсюда пять направлений модернизации:
+              платежи, корзина, ввод данных, API склада и поддержка.
+            </div>
+
+            <div class="case-steps section-gap">
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">1</span>
+                <div><h3>Платежи и корзина</h3><p>Восстановить шлюз, сделать «Оформить заказ» доминантой, убрать случайное удаление, добавить промокод.</p></div>
+              </article>
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">2</span>
+                <div><h3>Данные и верификация</h3><p>Маска +7, SMS-код, подсказки DaData с проверкой по ФИАС, отказ от ручных созвонов.</p></div>
+              </article>
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">3</span>
+                <div><h3>Склад и резерв</h3><p>API между сайтом и ERP: проверка остатков и авторезерв за 2 секунды вместо 15 минут.</p></div>
+              </article>
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">4</span>
+                <div><h3>Трекинг и поддержка</h3><p>Статус в личном кабинете, чат-бот «Мария» с доступом к CRM, ответы 24/7.</p></div>
+              </article>
+              <article class="case-step">
+                <span class="case-step__num" aria-hidden="true">5</span>
+                <div><h3>Возвраты</h3><p>Автоматический API-возврат за 1 минуту при отмене оплаченного заказа.</p></div>
+              </article>
+            </div>
+
+            <div class="artifact-card__actions section-gap">
+              <a class="button button--primary artifact-button" href="peredelkino-bpmn.html">Открыть BPMN AS IS и TO BE</a>
+              <a class="button button--ghost artifact-button" href="peredelkino-drawio.html">Открыть диаграмму классов</a>
+            </div>
+          </section>
+
+          <!-- ======================= BOARDS ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="boards">
+            <div class="case-block__head">
+              <span class="case-block__num">06</span>
+              <h2>Доски проекта</h2>
+            </div>
+            <p class="lead">
+              Персоны, CJM и User Story Map проекта.
+              Нажмите на изображение, чтобы открыть его на весь экран.
+            </p>
+
+            <div class="gallery section-gap">
+              <figure>
+                <img src="images/miro-01-personas.png" alt="Персоны проекта «Переделкино»" data-lightbox="images/miro-01-personas.png" />
+                <figcaption><strong>Персоны</strong>Портрет покупателя и его контекст: розничный клиент, которому важны понятный каталог, прозрачная цена и статус заказа.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/miro-02-cjm-as-is.png" alt="CJM проекта «Переделкино»" data-lightbox="images/miro-02-cjm-as-is.png" />
+                <figcaption><strong>CJM · AS IS</strong>Пять этапов пути, эмоции и барьеры. Текстовая версия — во вкладке CJM.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/miro-03-user-story-map.png" alt="User Story Map проекта «Переделкино»" data-lightbox="images/miro-03-user-story-map.png" />
+                <figcaption><strong>User Story Map</strong>Три активности, шесть задач, 13 историй и две итерации. Текстовая версия — во вкладке USM.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-01-home.png" alt="Главная страница прототипа" data-lightbox="images/prototype-01-home.png" />
+                <figcaption><strong>Прототип · главная</strong>Витрина, переключение языка и вход в каталог. Все экраны — во вкладке «Прототип».</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- ======================= PROTOTYPE ======================= -->
+          <section class="tab-panel" role="tabpanel" data-panel="prototype">
+            <div class="case-block__head">
+              <span class="case-block__num">07</span>
+              <h2>Прототип: путь покупателя</h2>
+            </div>
+            <p class="lead">
+              Путь покупателя в интерфейсе: способ оплаты → данные → SMS → номер заказа → трекинг.
+              В интерфейсе — оранжевая CTA и нейтральные контакты.
+            </p>
+
+            <div class="artifact-card__actions section-gap">
+              <a class="button button--primary artifact-button" href="prototype-peredelkino.html">Открыть интерактивный прототип</a>
+              <a class="button button--ghost artifact-button" href="prototype-peredelkino.html#success">Посмотреть экран заказа</a>
+            </div>
+
+            <div class="gallery section-gap">
+              <figure>
+                <img src="images/prototype-01-home.png" alt="Главная страница" data-lightbox="images/prototype-01-home.png" />
+                <figcaption><strong>Экран 1 · Главная</strong>Переключение RU / EN, плитка категорий, вход в каталог.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-02-catalog.png" alt="Каталог" data-lightbox="images/prototype-02-catalog.png" />
+                <figcaption><strong>Экран 2 · Каталог</strong>Ровная сетка карточек, цена, характеристики, кнопка «В корзину».</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-03-cart.png" alt="Корзина" data-lightbox="images/prototype-03-cart.png" />
+                <figcaption><strong>Экран 3 · Корзина</strong>Количество, промокод, автоматический расчёт доставки от 1000 ₽ включительно.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-04-payment.png" alt="Способ оплаты" data-lightbox="images/prototype-04-payment.png" />
+                <figcaption><strong>Экран 4 · Оплата</strong>Онлайн-оплата картой / СБП или наличные при получении.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-05-checkout-sms.png" alt="Данные и SMS" data-lightbox="images/prototype-05-checkout-sms.png" />
+                <figcaption><strong>Экраны 5–6 · Данные и SMS</strong>Маска телефона, подсказки адреса, 4-значный код.</figcaption>
+              </figure>
+              <figure>
+                <img src="images/prototype-06-account.png" alt="Заказ и трекинг" data-lightbox="images/prototype-06-account.png" />
+                <figcaption><strong>Экран 7 · Заказ и трекинг</strong>Номер заказа, таймлайн сборки и доставки, чат-бот «Мария».</figcaption>
+              </figure>
+            </div>
+
+            <div class="timeline section-gap">
+              <div class="timeline__item"><h3>1. Выбор способа оплаты</h3><p>Онлайн-оплата картой / СБП или наличные при получении. Для онлайн-оплаты открывается защищённый шлюз.</p></div>
+              <div class="timeline__item"><h3>2. Данные покупателя</h3><p>ФИО, телефон с маской +7, адрес с подсказками DaData и проверкой по ФИАС. Доставка считается автоматически: от 1000 ₽ включительно — бесплатно.</p></div>
+              <div class="timeline__item"><h3>3. SMS-верификация</h3><p>4-значный код подтверждает номер. Без кода заказ не уходит в CRM.</p></div>
+              <div class="timeline__item"><h3>4. Авторезерв на складе</h3><p>API-запрос в ERP: проверка остатков и резерв за 2 секунды. При дефиците деньги не списываются, а при уже проведённом платеже запускается автоматический возврат.</p></div>
+              <div class="timeline__item"><h3>5. Подтверждение оплаты и номер заказа</h3><p>После успешного резерва платёжный шлюз подтверждает транзакцию. Заказ получает номер, статус фиксируется в CRM, покупатель видит подтверждение на экране.</p></div>
+              <div class="timeline__item"><h3>6. Трекинг и поддержка</h3><p>Таймлайн заказа обновляется автоматически. Чат-бот «Мария» отвечает по статусу без оператора.</p></div>
+            </div>
+
+            <details class="doc section-gap">
+              <summary>Инструкция покупателя · шесть шагов</summary>
+              <div class="doc__body">
+                <ol>
+                  <li><strong>Язык и категория.</strong> В шапке сайта нажмите иконку RU или EN — интерфейс переключится мгновенно. В центральной области выберите плитку каталога, например «Мебель».</li>
+                  <li><strong>Подбор и корзина.</strong> На странице категории карточки выстроены в ровную сетку: фото, цена и характеристики зафиксированы. Нажмите «В корзину»; счётчик корзины обновится автоматически. Перейдите в корзину по оранжевой кнопке.</li>
+                  <li><strong>Состав заказа и промокод.</strong> Измените количество кнопками «−» и «+». В плашке «Итого» введите код, например FIRST, и нажмите стрелку — сумма уменьшится на 20%. Доставка рассчитывается автоматически: при сумме товаров от 1000 ₽ включительно она бесплатна, чекбоксы не нужны. Перейдите к оформлению крупной оранжевой кнопкой.</li>
+                  <li><strong>Способ оплаты.</strong> Выберите онлайн-оплату картой или СБП либо наличные при получении. Для онлайн-оплаты откроется защищённый платёжный шлюз: введите номер карты, срок действия и CVC/CVV. Подтверждение платежа произойдёт после проверки данных и резерва товара.</li>
+                  <li><strong>Данные и SMS.</strong> Укажите ФИО. Телефон вводится по маске +7 (XXX) XXX-XX-XX, лишние символы блокируются. Адрес подставляется из подсказок DaData с проверкой по ФИАС. Нажмите «Оформить заказ», введите 4-значный код из SMS и подтвердите.</li>
+                  <li><strong>Резерв, оплата и трекинг.</strong> Система проверяет остатки в ERP, за 2 секунды ставит авторезерв и подтверждает оплату. Заказ получает номер, например №8439. На экране заказа открывается таймлайн сборки и доставки; чат-бот «Мария» отвечает на вопрос «Где мой заказ?» без оператора.</li>
+                </ol>
+
+                <h3>Если что-то пошло не так</h3>
+                <div class="table-wrap">
+                  <table class="data-table data-table--compact">
+                    <thead><tr><th>Проблема</th><th>Причина</th><th>Решение</th></tr></thead>
+                    <tbody>
+                      <tr><td>Не нажимается «Подтвердить заказ»</td><td>Введён неполный или неверный код из SMS</td><td>Сотрите символы, дождитесь окончания таймера 60 секунд, запросите код повторно и введите новые цифры.</td></tr>
+                      <tr><td>Не открываются подсказки адреса</td><td>Опечатка в названии города или нет соединения</td><td>Проверьте интернет, очистите поле и начните ввод заново с города, например «г. Москва, ул…».</td></tr>
+                      <tr><td>Элементы сайта смещены или накладываются</td><td>Браузер показывает устаревшую версию из кэша</td><td>Обновите страницу с очисткой кэша: Ctrl + F5 или Cmd + R на Mac.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p><strong>Безопасность.</strong> Сотрудники поддержки и бэк-офиса не запрашивают пароль от личного кабинета и трёхзначный код CVC/CVV с обратной стороны карты. Не сообщайте эти данные никому.</p>
+              </div>
+            </details>
+
+            <div class="callout section-gap">
+              <strong>Поддержка.</strong> Телефон горячей линии: 8 (800) 000-00-00. Электронная почта: support@peredelkino.ru.
+            </div>
+          </section>
+        </div>
+
+        <div class="case-footer">
+          <a class="button button--primary" href="project-5.html"><span aria-hidden="true">←</span> Вернуться к кейсу</a>
+          <a class="case-footer__next" href="peredelkino-drawio.html">Диаграмма классов и объектов <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" data-lightbox-root aria-hidden="true" role="dialog" aria-label="Просмотр изображения">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть">×</button>
+    <img alt="" />
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
