@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40.0 -14.0 1200.0 934.0" role="img" aria-labelledby="diagram-title">
+<defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#14232b" flood-opacity="0.10"/></filter></defs>
+<title id="diagram-title">Диаграмма объектов интернет-магазина «Переделкино»</title>
+<rect x="-40.0" y="-14.0" width="1200.0" height="934.0" fill="#fbfdfc"/>
+<rect x="200.0" y="80.0" width="920.0" height="800.0" fill="none" stroke="#9fb3ac" stroke-width="1.2" stroke-dasharray="7 5" rx="3"/>
+<path d="M200.0 80.0 h92 v26 h-92 z" fill="#eef4f1" stroke="#9fb3ac" stroke-width="1.2"/>
+<text x="210.0" y="98.0" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#45615a">Переделкино</text>
+<path d="M 540.0 195.9 L 460.0 227.1" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M 660.0 198.0 L 660.0 340.0" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M 780.0 197.8 L 860.0 230.2" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M 580.0 609.6 L 660.0 620.0 L 660.0 740.0" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M 460.0 540.0 L 460.0 480.1 L 640.1 480.1 L 657.8 448.0" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="657.8,448.0 651.2,451.8 651.5,459.4 658.2,455.6" fill="#ffffff" stroke="#1f2d33" stroke-width="1.1"/>
+<path d="M 540.0 385.8 L 500.0 380.0 L 500.0 300.0 L 460.0 293.5" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M 780.0 385.8 L 820.0 380.0 L 820.0 299.6 L 860.0 296.7" fill="none" stroke="#405a53" stroke-width="1.25" stroke-linejoin="round"/>
+<rect x="540.0" y="100.0" width="240.0" height="98.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M540.0 126.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="660.0" y="118.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Переделкино_Главный : Магазин</text>
+<text x="547.0" y="137.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ название: Переделкино</text>
+<text x="547.0" y="148.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ адрес: г. Москва, ул. Строителей, д.</text>
+<text x="547.0" y="160.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">25</text>
+<text x="547.0" y="171.8" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ количество_товаров: 15450</text>
+<path d="M540.0 190.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="220.0" y="220.0" width="240.0" height="108.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M220.0 246.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="340.0" y="238.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Ламинат_Дуб : Товар</text>
+<text x="227.0" y="257.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ id_товара: 45091</text>
+<text x="227.0" y="268.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ название: Ламинат Дуб Классик 33</text>
+<text x="227.0" y="280.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">класс</text>
+<text x="227.0" y="291.8" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ категория: Напольные покрытия</text>
+<text x="227.0" y="303.4" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ цена: 1250.0</text>
+<path d="M220.0 320.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="860.0" y="220.0" width="240.0" height="118.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M860.0 246.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="980.0" y="238.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Иванова_Анна : Покупатель</text>
+<text x="867.0" y="257.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ id_покупателя: 7741</text>
+<text x="867.0" y="268.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ фио: Иванова Анна Сергеевна</text>
+<text x="867.0" y="280.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ телефон: +7 (926) 111-22-33</text>
+<text x="867.0" y="291.8" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ email: ivanova@mail.ru</text>
+<path d="M860.0 330.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="540.0" y="340.0" width="240.0" height="108.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M540.0 366.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="660.0" y="358.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Заказ_Ивановой : Заказ</text>
+<text x="547.0" y="377.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ id_заказа: 8439</text>
+<text x="547.0" y="388.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ дата_оформления:14.10.2026</text>
+<text x="547.0" y="400.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ стоимость = 1000.0</text>
+<text x="547.0" y="411.8" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ статус_заказа: Новый</text>
+<path d="M540.0 440.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="340.0" y="540.0" width="240.0" height="108.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M340.0 566.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="460.0" y="558.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Транзакция_9921 : Оплата</text>
+<text x="347.0" y="577.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ id_транзакции: 5543021</text>
+<text x="347.0" y="588.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ способ_оплаты: СБП</text>
+<text x="347.0" y="600.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ статус_оплаты: true</text>
+<path d="M340.0 640.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="740.0" y="540.0" width="240.0" height="108.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M740.0 566.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="860.0" y="558.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Доставка_8439 : Доставка</text>
+<text x="747.0" y="577.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ id_доставки: 3302</text>
+<text x="747.0" y="588.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ адрес_доставки: г. Москва, ул.</text>
+<text x="747.0" y="600.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">Ленина, д. 10, кв. 45</text>
+<text x="747.0" y="611.8" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ стоимость_доставки:0.0</text>
+<text x="747.0" y="623.4" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ статус_логистики: Ожидает сборки</text>
+<path d="M740.0 640.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+<rect x="540.0" y="740.0" width="240.0" height="108.0" rx="4" fill="#ffffff" stroke="#1f2d33" stroke-width="1.3" filter="url(#soft)"/>
+<path d="M540.0 766.0 h240.0" stroke="#1f2d33" stroke-width="1.1"/>
+<text x="660.0" y="758.0" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#14232b" text-decoration="underline">Скидка_Первая : Промокод</text>
+<text x="547.0" y="777.0" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ код: FIRST</text>
+<text x="547.0" y="788.6" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ процент_скидки: 20</text>
+<text x="547.0" y="800.2" font-family="Inter, Arial, sans-serif" font-size="10.2" fill="#23343b">+ дата_окончания: 31.12.2026</text>
+<path d="M540.0 840.0 h240.0" stroke="#1f2d33" stroke-width="1"/>
+</svg>
