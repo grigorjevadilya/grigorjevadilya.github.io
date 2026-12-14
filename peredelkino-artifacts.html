@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <title>Кейс 05 · Переделкино · Артефакты исследования и проектирования</title>
-  <meta name="description" content="CJM, User Story Map, 13 пользовательских историй, требования и доски проекта модернизации интернет-магазина «Переделкино»." />
+  <meta name="description" content="CJM, User Story Map, 13 пользовательских историй, требования и прототипы модернизации интернет-магазина «Переделкино»." />
   <meta name="theme-color" content="#f4f6f4" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,9 +51,9 @@
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> E-commerce · исследование и требования</p>
           <h1>Артефакты проекта «Переделкино»</h1>
           <p class="case-hero__lead">
-            Клиентский путь, карта пользовательских историй, 13 требований и доски проекта —
-            в одном месте. Пять этапов CJM, три активности USM, две итерации и полный пакет
-            требований к решению.
+            Пакет артефактов, по которому можно проектировать и проверять решение:
+            путь покупателя с барьерами, карта историй на две итерации, 13 требований
+            с критериями приёмки и модели процессов.
           </p>
           <ul class="case-meta">
             <li><span>Метод</span><strong>CJM · User Story Map · Use Cases · Acceptance Criteria</strong></li>
@@ -69,7 +69,6 @@
             <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="stories">13 User Stories</button>
             <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="requirements">Требования</button>
             <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="research">Исследование</button>
-            <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="boards">Доски проекта</button>
             <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="prototype">Прототип</button>
           </div>
 
@@ -245,15 +244,9 @@
               После оформления добавляется «слепая зона»: покупатель не видит статус и не понимает, как вернуть деньги.
             </div>
 
-            <details class="doc section-gap">
-              <summary>Открыть доску CJM</summary>
-              <div class="doc__body">
-                <figure class="board-preview">
-                  <img src="images/miro-02-cjm-as-is.png" alt="Доска CJM проекта «Переделкино»" data-lightbox="images/miro-02-cjm-as-is.png" />
-                  <figcaption>Нажмите на изображение, чтобы открыть его на весь экран.</figcaption>
-                </figure>
-              </div>
-            </details>
+            <p class="muted section-gap">
+              Полная доска CJM — в <a href="peredelkino-miro.html">просмотрщике Miro</a>.
+            </p>
           </section>
 
           <!-- ======================= USM ======================= -->
@@ -336,15 +329,9 @@
               вынесены локализация, прозрачный расчёт доставки, мгновенные ответы бота и автоматический возврат.
             </div>
 
-            <details class="doc section-gap">
-              <summary>Открыть доску User Story Map</summary>
-              <div class="doc__body">
-                <figure class="board-preview">
-                  <img src="images/miro-03-user-story-map.png" alt="Доска User Story Map проекта «Переделкино»" data-lightbox="images/miro-03-user-story-map.png" />
-                  <figcaption>Нажмите на изображение, чтобы открыть его на весь экран.</figcaption>
-                </figure>
-              </div>
-            </details>
+            <p class="muted section-gap">
+              Полная доска User Story Map — в <a href="peredelkino-miro.html#usm">просмотрщике Miro</a>.
+            </p>
           </section>
 
           <!-- ======================= STORIES ======================= -->
@@ -354,8 +341,8 @@
               <h2>13 пользовательских историй</h2>
             </div>
             <p class="lead">
-              Требования к решению. Каждая история связана с вариантом использования,
-              критерием приёмки, задачей на USM и итерацией.
+              13 историй с критериями приёмки. Каждая связана с вариантом использования,
+              задачей на карте и релизом: девять входят в MVP, четыре — в развитие.
             </p>
 
             <div class="story-toolbar section-gap" data-filter-group="#story-grid">
@@ -700,79 +687,42 @@
             </div>
           </section>
 
-          <!-- ======================= BOARDS ======================= -->
-          <section class="tab-panel" role="tabpanel" data-panel="boards">
-            <div class="case-block__head">
-              <span class="case-block__num">06</span>
-              <h2>Доски проекта</h2>
-            </div>
-            <p class="lead">
-              Персоны, CJM и User Story Map проекта.
-              Нажмите на изображение, чтобы открыть его на весь экран.
-            </p>
-
-            <div class="gallery section-gap">
-              <figure>
-                <img src="images/miro-01-personas.png" alt="Персоны проекта «Переделкино»" data-lightbox="images/miro-01-personas.png" />
-                <figcaption><strong>Персоны</strong>Портрет покупателя и его контекст: розничный клиент, которому важны понятный каталог, прозрачная цена и статус заказа.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/miro-02-cjm-as-is.png" alt="CJM проекта «Переделкино»" data-lightbox="images/miro-02-cjm-as-is.png" />
-                <figcaption><strong>CJM · AS IS</strong>Пять этапов пути, эмоции и барьеры. Текстовая версия — во вкладке CJM.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/miro-03-user-story-map.png" alt="User Story Map проекта «Переделкино»" data-lightbox="images/miro-03-user-story-map.png" />
-                <figcaption><strong>User Story Map</strong>Три активности, шесть задач, 13 историй и две итерации. Текстовая версия — во вкладке USM.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-01-home.png" alt="Главная страница прототипа" data-lightbox="images/prototype-01-home.png" />
-                <figcaption><strong>Прототип · главная</strong>Витрина, переключение языка и вход в каталог. Все экраны — во вкладке «Прототип».</figcaption>
-              </figure>
-            </div>
-          </section>
-
-          <!-- ======================= PROTOTYPE ======================= -->
+                    <!-- ======================= PROTOTYPE ======================= -->
           <section class="tab-panel" role="tabpanel" data-panel="prototype">
             <div class="case-block__head">
-              <span class="case-block__num">07</span>
+              <span class="case-block__num">06</span>
               <h2>Прототип: путь покупателя</h2>
             </div>
             <p class="lead">
-              Путь покупателя в интерфейсе: способ оплаты → данные → SMS → номер заказа → трекинг.
-              В интерфейсе — оранжевая CTA и нейтральные контакты.
+              Два взгляда на один сценарий: кликабельный HTML-прототип и ручная
+              Lo-Fi доска Miro. В интерфейсе — оранжевая CTA и нейтральные контакты.
             </p>
 
-            <div class="artifact-card__actions section-gap">
-              <a class="button button--primary artifact-button" href="prototype-peredelkino.html">Открыть интерактивный прототип</a>
-              <a class="button button--ghost artifact-button" href="prototype-peredelkino.html#success">Посмотреть экран заказа</a>
+            <div class="prototype-switcher section-gap">
+              <a class="prototype-switcher__card" href="prototype-peredelkino.html">
+                <span class="prototype-switcher__type">HTML · кликабельная версия</span>
+                <strong>Динамичный интерактивный прототип</strong>
+                <span class="prototype-switcher__text">
+                  Семь экранов покупки: главная, каталог, корзина, оплата, данные,
+                  SMS, заказ и трекинг.
+                </span>
+                <span class="prototype-switcher__link">Открыть прототип <span aria-hidden="true">→</span></span>
+              </a>
+
+              <a class="prototype-switcher__card" href="peredelkino-lofi.html">
+                <span class="prototype-switcher__type">Miro · ручная доска</span>
+                <strong>Lo-Fi прототип на доске Miro</strong>
+                <span class="prototype-switcher__text">
+                  Шесть ручных экранов: от главной и каталога до оплаты, данных
+                  и трекинга. Просмотр с масштабированием и на весь экран.
+                </span>
+                <span class="prototype-switcher__link">Открыть доску <span aria-hidden="true">→</span></span>
+              </a>
             </div>
 
-            <div class="gallery section-gap">
-              <figure>
-                <img src="images/prototype-01-home.png" alt="Главная страница" data-lightbox="images/prototype-01-home.png" />
-                <figcaption><strong>Экран 1 · Главная</strong>Переключение RU / EN, плитка категорий, вход в каталог.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-02-catalog.png" alt="Каталог" data-lightbox="images/prototype-02-catalog.png" />
-                <figcaption><strong>Экран 2 · Каталог</strong>Ровная сетка карточек, цена, характеристики, кнопка «В корзину».</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-03-cart.png" alt="Корзина" data-lightbox="images/prototype-03-cart.png" />
-                <figcaption><strong>Экран 3 · Корзина</strong>Количество, промокод, автоматический расчёт доставки от 1000 ₽ включительно.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-04-payment.png" alt="Способ оплаты" data-lightbox="images/prototype-04-payment.png" />
-                <figcaption><strong>Экран 4 · Оплата</strong>Онлайн-оплата картой / СБП или наличные при получении.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-05-checkout-sms.png" alt="Данные и SMS" data-lightbox="images/prototype-05-checkout-sms.png" />
-                <figcaption><strong>Экраны 5–6 · Данные и SMS</strong>Маска телефона, подсказки адреса, 4-значный код.</figcaption>
-              </figure>
-              <figure>
-                <img src="images/prototype-06-account.png" alt="Заказ и трекинг" data-lightbox="images/prototype-06-account.png" />
-                <figcaption><strong>Экран 7 · Заказ и трекинг</strong>Номер заказа, таймлайн сборки и доставки, чат-бот «Мария».</figcaption>
-              </figure>
-            </div>
+            <p class="muted section-gap">
+              Все шесть Lo-Fi экранов — в <a href="peredelkino-lofi.html">просмотрщике доски Miro</a>.
+            </p>
 
             <div class="timeline section-gap">
               <div class="timeline__item"><h3>1. Выбор способа оплаты</h3><p>Онлайн-оплата картой / СБП или наличные при получении. Для онлайн-оплаты открывается защищённый шлюз.</p></div>
@@ -811,9 +761,6 @@
               </div>
             </details>
 
-            <div class="callout section-gap">
-              <strong>Поддержка.</strong> Телефон горячей линии: 8 (800) 000-00-00. Электронная почта: support@peredelkino.ru.
-            </div>
           </section>
         </div>
 
@@ -834,7 +781,7 @@
 
   <div class="lightbox" data-lightbox-root aria-hidden="true" role="dialog" aria-label="Просмотр изображения">
     <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть">×</button>
-    <img alt="" />
+    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
   </div>
 
   <script src="script.js" defer></script>

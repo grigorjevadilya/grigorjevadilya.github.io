@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 05 · Доски Miro · Переделкино</title>
+  <meta name="description" content="CJM AS IS и User Story Map проекта «Переделкино»: полноэкранный просмотр досок Miro с масштабированием и переключением между досками." />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="project-5.html">Переделкино</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="peredelkino-artifacts.html">Артефакты</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Доски Miro</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Miro · исследование и структура</p>
+          <h1>Доски проекта «Переделкино»</h1>
+                    <p class="case-hero__lead">
+            Две рабочие доски проекта: карта пути покупателя AS IS и карта
+            пользовательских историй. Открываются в одном окне — с масштабированием
+            и прокруткой.
+          </p>
+          <ul class="case-meta">
+            <li><span>Формат</span><strong>Ручные доски Miro</strong></li>
+            <li><span>Состав</span><strong>CJM AS IS · User Story Map</strong></li>
+            <li><span>Просмотр</span><strong>Масштаб 100–300% · оригинал в новом окне</strong></li>
+          </ul>
+        </header>
+
+        <section class="section-gap" data-miro-viewer>
+          <div class="miro-toolbar" role="tablist" aria-label="Выбор доски">
+
+            <button class="miro-toolbar__button is-active" type="button" role="tab" aria-selected="true"
+              data-miro-board="cjm"
+              data-src="images/miro-02-cjm-as-is.png"
+              data-alt="Доска CJM AS IS проекта «Переделкино»"
+              data-title="CJM · AS IS"
+              data-desc="Пять этапов пути — вход, поиск, корзина, оплата, финал. На доске действия, мысли, эмоции и барьеры покупателя по каждому этапу.">
+              CJM · AS IS
+            </button>
+            <button class="miro-toolbar__button" type="button" role="tab" aria-selected="false"
+              data-miro-board="usm"
+              data-src="images/miro-03-user-story-map.png"
+              data-alt="Доска User Story Map проекта «Переделкино»"
+              data-title="User Story Map"
+              data-desc="Три активности, шесть задач и 13 историй, разложенных по двум итерациям: MVP из девяти историй и развитие из четырёх.">
+              User Story Map
+            </button>
+
+            <span class="miro-toolbar__spacer" aria-hidden="true"></span>
+
+            <div class="miro-zoom" role="group" aria-label="Масштаб доски">
+              <button type="button" data-miro-zoom-out aria-label="Уменьшить масштаб">−</button>
+              <span class="miro-zoom__value" data-miro-zoom-value aria-live="polite">100%</span>
+              <button type="button" data-miro-zoom-in aria-label="Увеличить масштаб">+</button>
+            </div>
+            <a class="miro-toolbar__button" href="images/miro-02-cjm-as-is.png" target="_blank" rel="noopener" data-miro-original>
+              Оригинал ↗
+            </a>
+          </div>
+
+          <div class="miro-stage" data-miro-stage>
+            <img src="images/miro-02-cjm-as-is.png" alt="Доска CJM AS IS проекта «Переделкино»" data-miro-image />
+          </div>
+
+          <p class="miro-caption">
+            <strong data-miro-title>CJM · AS IS</strong>
+            <span data-miro-desc">Пять этапов пути — вход, поиск, корзина, оплата, финал. На доске действия, мысли, эмоции и барьеры покупателя по каждому этапу.</span>
+          </p>
+
+          <div class="miro-thumbs" aria-label="Все доски проекта">
+
+            <button class="is-active" type="button" data-miro-board="cjm" aria-label="Открыть доску «CJM AS IS»">
+              <img src="images/miro-02-cjm-as-is.png" alt="" />
+              <span>CJM · AS IS</span>
+            </button>
+            <button type="button" data-miro-board="usm" aria-label="Открыть доску «User Story Map»">
+              <img src="images/miro-03-user-story-map.png" alt="" />
+              <span>User Story Map</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="case-footer">
+          <a class="button button--primary" href="peredelkino-artifacts.html"><span aria-hidden="true">←</span> К артефактам</a>
+          <a class="case-footer__next" href="project-5.html">Вернуться к кейсу <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

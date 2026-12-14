@@ -279,6 +279,113 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     7. Просмотрщик досок Miro: переключение и масштаб
+     ------------------------------------------------------------------------ */
+  var miroViewer = document.querySelector("[data-miro-viewer]");
+  if (miroViewer) {
+    var miroImage = miroViewer.querySelector("[data-miro-image]");
+    var miroStage = miroViewer.querySelector("[data-miro-stage]");
+    var miroTitle = miroViewer.querySelector("[data-miro-title]");
+    var miroDesc = miroViewer.querySelector("[data-miro-desc]");
+    var miroValue = miroViewer.querySelector("[data-miro-zoom-value]");
+    var miroOriginal = miroViewer.querySelector("[data-miro-original]");
+    var miroButtons = Array.prototype.slice.call(miroViewer.querySelectorAll("[data-miro-board]"));
+    var miroSources = {};
+    var zoomSteps = [100, 125, 150, 200, 250, 300];
+    var zoomIndex = 0;
+
+    miroButtons.forEach(function (button) {
+      var id = button.getAttribute("data-miro-board");
+      if (id && button.getAttribute("data-src")) miroSources[id] = button;
+    });
+
+    function setMiroZoom(index) {
+      zoomIndex = Math.max(0, Math.min(zoomSteps.length - 1, index));
+      if (miroImage) miroImage.style.width = zoomSteps[zoomIndex] + "%";
+      if (miroValue) miroValue.textContent = zoomSteps[zoomIndex] + "%";
+      if (miroStage) {
+        miroStage.scrollTop = 0;
+        miroStage.scrollLeft = 0;
+      }
+    }
+
+    function setMiroBoard(id) {
+      var source = miroSources[id];
+      if (!source || !miroImage) return;
+
+      miroImage.src = source.getAttribute("data-src");
+      miroImage.alt = source.getAttribute("data-alt") || "";
+      if (miroTitle) miroTitle.textContent = source.getAttribute("data-title") || "";
+      if (miroDesc) miroDesc.textContent = source.getAttribute("data-desc") || "";
+      if (miroOriginal) miroOriginal.href = source.getAttribute("data-src");
+
+      miroButtons.forEach(function (button) {
+        var active = button.getAttribute("data-miro-board") === id;
+        button.classList.toggle("is-active", active);
+        if (button.getAttribute("role") === "tab") {
+          button.setAttribute("aria-selected", String(active));
+        }
+      });
+
+      setMiroZoom(0);
+    }
+
+    miroButtons.forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        setMiroBoard(button.getAttribute("data-miro-board"));
+      });
+    });
+
+    var zoomOut = miroViewer.querySelector("[data-miro-zoom-out]");
+    var zoomIn = miroViewer.querySelector("[data-miro-zoom-in]");
+
+    if (zoomOut) zoomOut.addEventListener("click", function () { setMiroZoom(zoomIndex - 1); });
+    if (zoomIn) zoomIn.addEventListener("click", function () { setMiroZoom(zoomIndex + 1); });
+
+    var initialBoard = window.location.hash.replace("#", "");
+    if (initialBoard === "usm" || initialBoard === "cjm") {
+      setMiroBoard(initialBoard);
+    }
+
+    setMiroZoom(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Lo-Fi доска прототипа: масштаб
+     ------------------------------------------------------------------------ */
+
+  var lofiBoard = document.querySelector("[data-lofi-board]");
+  if (lofiBoard) {
+    var lofiStage = document.querySelector("[data-lofi-stage]");
+    var lofiValue = document.querySelector("[data-lofi-zoom-value]");
+    var lofiSteps = [100, 125, 150, 175, 200];
+    var lofiIndex = 0;
+
+    function setLofiZoom(index) {
+      lofiIndex = Math.max(0, Math.min(lofiSteps.length - 1, index));
+      lofiBoard.style.width = lofiSteps[lofiIndex] + "%";
+      if (lofiValue) lofiValue.textContent = lofiSteps[lofiIndex] + "%";
+      if (lofiStage) lofiStage.scrollTop = 0;
+      if (lofiStage) lofiStage.scrollLeft = 0;
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lofi-zoom-in]"), function (button) {
+      button.addEventListener("click", function () { setLofiZoom(lofiIndex + 1); });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lofi-zoom-out]"), function (button) {
+      button.addEventListener("click", function () { setLofiZoom(lofiIndex - 1); });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lofi-zoom-reset]"), function (button) {
+      button.addEventListener("click", function () { setLofiZoom(0); });
+    });
+
+    setLofiZoom(0);
+  }
+
   var filters = document.querySelectorAll("[data-filter-group]");
   filters.forEach(function (group) {
     var buttons = group.querySelectorAll("[data-filter]");

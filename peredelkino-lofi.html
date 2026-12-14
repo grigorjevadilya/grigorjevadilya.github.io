@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Кейс 05 · Lo-Fi прототип · Переделкино</title>
+  <meta name="description" content="Lo-Fi прототип интернет-магазина «Переделкино»: шесть ручных экранов на доске Miro — от главной и каталога до оплаты, данных и трекинга заказа." />
+  <meta name="theme-color" content="#f4f6f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6f63'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="На главную страницу портфолио">
+        <span class="brand__mark" aria-hidden="true">ДГ</span>
+        <span class="brand__text">Дилафруз Григорьева</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#skills">Навыки</a>
+        <a href="index.html#cases">Кейсы</a>
+        <a class="nav-cta" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="case-page">
+      <div class="container case-page__inner">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html#cases"><span aria-hidden="true">←</span> Все кейсы</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="project-5.html">Переделкино</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="peredelkino-artifacts.html#prototype">Артефакты</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Lo-Fi прототип</span>
+        </nav>
+
+        <header class="case-hero" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Miro · Lo-Fi прототип</p>
+          <h1>Lo-Fi прототип «Переделкино»</h1>
+          <p class="case-hero__lead">
+            Шесть ручных экранов на доске Miro: главная, каталог, корзина, оплата,
+            данные с SMS и заказ с трекингом. Доска открывается с масштабированием,
+            а каждый экран — на весь экран.
+          </p>
+          <ul class="case-meta">
+            <li><span>Формат</span><strong>Lo-Fi · ручные экраны на доске Miro</strong></li>
+            <li><span>Состав</span><strong>6 экранов пути покупателя</strong></li>
+            <li><span>Просмотр</span><strong>Масштаб 100–200% · полноэкранный режим</strong></li>
+          </ul>
+        </header>
+
+        <section class="section-gap">
+          <div class="miro-toolbar">
+            <span class="miro-toolbar__label">Доска Miro · 6 экранов</span>
+
+            <span class="miro-toolbar__spacer" aria-hidden="true"></span>
+
+            <button class="miro-toolbar__button" type="button" data-lofi-zoom-reset aria-label="Вернуть масштаб 100%">По ширине</button>
+
+            <div class="miro-zoom" role="group" aria-label="Масштаб доски">
+              <button type="button" data-lofi-zoom-out aria-label="Уменьшить масштаб">−</button>
+              <span class="miro-zoom__value" data-lofi-zoom-value aria-live="polite">100%</span>
+              <button type="button" data-lofi-zoom-in aria-label="Увеличить масштаб">+</button>
+            </div>
+          </div>
+
+          <div class="miro-stage lofi-stage" data-lofi-stage>
+            <div class="lofi-board" data-lofi-board>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">01</span>
+                <img src="images/prototype-01-home.png" alt="Lo-Fi экран «Главная»: логотип, категории и вход в каталог" data-lightbox="images/prototype-01-home.png" />
+                <figcaption><strong>Главная</strong>Логотип, плитка категорий и вход в каталог.</figcaption>
+              </figure>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">02</span>
+                <img src="images/prototype-02-catalog.png" alt="Lo-Fi экран «Каталог»: сетка карточек и кнопка в корзину" data-lightbox="images/prototype-02-catalog.png" />
+                <figcaption><strong>Каталог</strong>Сетка карточек: фото, цена, характеристики.</figcaption>
+              </figure>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">03</span>
+                <img src="images/prototype-03-cart.png" alt="Lo-Fi экран «Корзина»: количество, промокод и итоговая сумма" data-lightbox="images/prototype-03-cart.png" />
+                <figcaption><strong>Корзина</strong>Количество, промокод и итоговая сумма.</figcaption>
+              </figure>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">04</span>
+                <img src="images/prototype-04-payment.png" alt="Lo-Fi экран «Оплата»: выбор способа оплаты" data-lightbox="images/prototype-04-payment.png" />
+                <figcaption><strong>Оплата</strong>Карта, СБП или наличные при получении.</figcaption>
+              </figure>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">05</span>
+                <img src="images/prototype-05-checkout-sms.png" alt="Lo-Fi экран «Данные и SMS»: контакты, адрес и код подтверждения" data-lightbox="images/prototype-05-checkout-sms.png" />
+                <figcaption><strong>Данные и SMS</strong>Контакты, адрес и код подтверждения.</figcaption>
+              </figure>
+              <figure class="lofi-frame">
+                <span class="lofi-frame__num">06</span>
+                <img src="images/prototype-06-account.png" alt="Lo-Fi экран «Заказ и трекинг»: номер заказа и статус доставки" data-lightbox="images/prototype-06-account.png" />
+                <figcaption><strong>Заказ и трекинг</strong>Номер заказа и статус доставки.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="miro-stage__hint">
+            Доска прокручивается внутри рамки: увеличьте масштаб кнопками и двигайте её,
+            чтобы рассмотреть детали. Нажмите на экран, чтобы открыть его на весь экран.
+          </p>
+
+          <div class="artifact-card__actions section-gap">
+            <a class="button button--primary artifact-button" href="prototype-peredelkino.html">Динамичный прототип</a>
+            <a class="button button--ghost artifact-button" href="peredelkino-artifacts.html#prototype">Вернуться к артефактам</a>
+          </div>
+        </section>
+
+        <div class="case-footer">
+          <a class="button button--primary" href="peredelkino-artifacts.html#prototype"><span aria-hidden="true">←</span> К артефактам</a>
+          <a class="case-footer__next" href="prototype-peredelkino.html">Открыть динамичный прототип <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Дилафруз Григорьева</span>
+      <span>Портфолио · бизнес-аналитик</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" data-lightbox-root aria-hidden="true" role="dialog" aria-label="Просмотр изображения">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
