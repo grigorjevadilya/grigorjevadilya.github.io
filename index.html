@@ -293,63 +293,78 @@
             </div>
           </article>
 
-          <article class="case-card" data-reveal>
-            <div class="case-card__visual case-card__visual--3" aria-hidden="true">
-              <span class="case-card__label">Кейс 04</span>
-              <span class="case-card__num">04</span>
-            </div>
-            <div class="case-card__body">
-              <div class="case-card__tags">
-                <span>ТЗ</span>
-                <span>BPMN 2.0</span>
-                <span>Прототипирование</span>
-                <span>User Stories</span>
-              </div>
-              <h3>Рецепты в приложении «Самокат»</h3>
-              <p>
-                В приложении «Самокат» архив рецептов был скрыт в сторис: пользователь
-                не мог быстро найти идею блюда и сразу купить ингредиенты. Спроектировала
-                сквозной сценарий — от точки входа и умного поиска до карточки рецепта
-                с матрицей ингредиентов и добавлением товаров в корзину.
-              </p>
-              <p class="case-card__result">
-                <strong>Time-to-Action −40%</strong> (медиана: с 90 до 54 сек) и конверсия
-                карточки в корзину ≥ 22%.
-              </p>
-              <a class="case-card__link" href="project-4.html" aria-label="Подробнее о кейсе «Рецепты в приложении Самокат»">
-                Подробнее <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+                  <article class="case-card reveal" id="case-samokat">
+          <div class="case-card__top">
+            <p class="case-card__label">Кейс 04 · Продуктовая инициатива</p>
+            <span class="case-card__num" aria-hidden="true">04</span>
+          </div>
 
-          <article class="case-card" data-reveal>
-            <div class="case-card__visual case-card__visual--5" aria-hidden="true">
-              <span class="case-card__label">Кейс 05</span>
-              <span class="case-card__num">05</span>
-            </div>
-            <div class="case-card__body">
-              <div class="case-card__tags">
-                <span>CJM</span>
-                <span>BPMN 2.0</span>
-                <span>User Stories</span>
-                <span>Прототип</span>
-              </div>
-              <h3>Модернизация интернет-магазина «Переделкино»</h3>
-              <p>
-                Онлайн-оплата падала, остатки на складе уточняли по телефону, а возврат
-                денег оставался ручным. Провела обследование AS IS, собрала требования
-                и спроектировала сквозной путь покупки — от корзины и оплаты до авторезерва,
-                трекинга и возврата.
-              </p>
-              <p class="case-card__result">
-                <strong>15 мин → 2 сек</strong> — проверка остатков и авторезерв;
-                возврат денег ≤ 1 мин.
-              </p>
-              <a class="case-card__link" href="project-5.html" aria-label="Подробнее о кейсе «Модернизация интернет-магазина Переделкино»">
-                Подробнее <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
+          <div class="case-card__tags" aria-label="Теги проекта">
+            <span class="tag">BPMN 2.0</span>
+            <span class="tag">ТЗ</span>
+            <span class="tag">User Stories</span>
+            <span class="tag">Прототип</span>
+          </div>
+
+          <div class="case-card__body">
+            <h3>Рецепты в приложении «Самокат»</h3>
+            <p>
+              Архив рецептов в «Самокате» не участвовал в покупке: пользователь видел идею блюда,
+              но собирал ингредиенты вручную. Я проанализировала сценарий и спроектировала сквозной
+              путь «от рецепта до корзины» — с точками входа, карточкой рецепта, матрицей замен
+              и быстрым добавлением товаров.
+            </p>
+          </div>
+
+          <div class="case-card__footer">
+            <p class="case-card__result">
+              <strong>−40% Time-to-Action</strong> (90 → 54 сек), конверсия в добавление ≥ 22%.
+            </p>
+            <a class="case-card__link" href="project-4.html" aria-label="Подробнее о кейсе «Рецепты в приложении Самокат»">
+              Подробнее
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="case-card reveal" id="case-peredelkino">
+          <div class="case-card__top">
+            <p class="case-card__label">Кейс 05 · Pet-проект / продуктовый кейс</p>
+            <span class="case-card__num" aria-hidden="true">05</span>
+          </div>
+
+          <div class="case-card__tags" aria-label="Теги проекта">
+            <span class="tag">CJM</span>
+            <span class="tag">BPMN 2.0</span>
+            <span class="tag">User Stories</span>
+            <span class="tag">Прототип</span>
+          </div>
+
+          <div class="case-card__body">
+            <h3>Модернизация интернет-магазина «Переделкино»</h3>
+            <p>
+              Онлайн-оплата на сайте давала сбой, остатки проверялись звонком на склад, а возврат
+              денег оставался ручным. Я провела обследование AS IS, собрала требования и спроектировала
+              целевой контур заказа: оплата, SMS-подтверждение, авторезерв в ERP, трекинг и автоматический
+              возврат.
+            </p>
+          </div>
+
+          <div class="case-card__footer">
+            <p class="case-card__result">
+              <strong>15 мин → 2 сек</strong> на проверку остатков, возврат ≤ 1 мин; 13 User Stories / 5 Use Cases / 13 критериев приёмки.
+            </p>
+            <a class="case-card__link" href="project-5.html" aria-label="Подробнее о кейсе «Модернизация интернет-магазина Переделкино»">
+              Подробнее
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
         </div>
       </div>
     </section>
