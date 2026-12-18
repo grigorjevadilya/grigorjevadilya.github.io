@@ -782,8 +782,11 @@ svg {
 .case-card__visual {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  height: 190px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 190px;
   padding: 18px;
   overflow: hidden;
 }
@@ -876,16 +879,16 @@ svg {
 
 
 .case-card__label {
-  position: absolute;
-  top: 18px;
-  left: 18px;
+  position: relative;
   z-index: 1;
+  max-width: calc(100% - 72px);
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.68);
   color: var(--ink-soft);
   font-size: 0.68rem;
   font-weight: 600;
+  line-height: 1.45;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   backdrop-filter: blur(6px);
@@ -894,6 +897,8 @@ svg {
 .case-card__num {
   position: relative;
   z-index: 1;
+  margin-top: auto;
+  align-self: flex-end;
   color: rgba(20, 45, 42, 0.32);
   font-family: var(--font-display);
   font-size: 2.7rem;
@@ -2136,7 +2141,7 @@ a.contact-link__value:hover {
   }
 
   .case-card__visual {
-    height: 150px;
+    min-height: 150px;
   }
 
   .case-card__top {
