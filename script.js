@@ -85,6 +85,11 @@
      ------------------------------------------------------------------------ */
 
   var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
+  var quickNav = document.querySelector("[data-quicknav]");
+  var quickNavLinks = quickNav
+    ? Array.prototype.slice.call(quickNav.querySelectorAll('a[href^="#"]'))
+    : [];
+  var allNavLinks = navLinks.concat(quickNavLinks);
   var sections = navLinks
     .map(function (link) {
       var id = link.getAttribute("href");
@@ -93,7 +98,7 @@
     .filter(Boolean);
 
   function setActiveLink(id) {
-    navLinks.forEach(function (link) {
+    allNavLinks.forEach(function (link) {
       var isActive = link.getAttribute("href") === "#" + id;
       link.classList.toggle("is-active", isActive);
       if (isActive) {
@@ -102,6 +107,18 @@
         link.removeAttribute("aria-current");
       }
     });
+
+    if (quickNav) {
+      var activeQuick = quickNav.querySelector(".mobile-quicknav__link.is-active");
+      if (activeQuick && activeQuick.scrollIntoView) {
+        var navRect = quickNav.getBoundingClientRect();
+        var linkRect = activeQuick.getBoundingClientRect();
+        var outside = linkRect.left < navRect.left || linkRect.right > navRect.right;
+        if (outside) {
+          activeQuick.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      }
+    }
   }
 
   if (sections.length && "IntersectionObserver" in window) {
@@ -120,12 +137,25 @@
           setActiveLink(visible[0].target.id);
         }
       },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 1] }
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] }
     );
 
     sections.forEach(function (section) {
       activeObserver.observe(section);
     });
+  } else if (sections.length) {
+    var onScrollActive = function () {
+      var current = sections[0].id;
+      sections.forEach(function (section) {
+        var rect = section.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= window.innerHeight * 0.2) {
+          current = section.id;
+        }
+      });
+      setActiveLink(current);
+    };
+    window.addEventListener("scroll", onScrollActive, { passive: true });
+    onScrollActive();
   }
 
   /* ------------------------------------------------------------------------
@@ -220,7 +250,55 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Текущий год в подвале
+     6. Индикатор прогресса чтения и подсказка скролла (mobile UX)
+     ------------------------------------------------------------------------ */
+
+  var progressBar = document.querySelector("[data-scroll-progress-bar]");
+  var scrollHint = document.querySelector("[data-scroll-hint]");
+  var heroSection = document.querySelector(".hero");
+
+  function updateScrollUi() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressBar) {
+      progressBar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    if (scrollHint) {
+      var hideAt = 80;
+      if (heroSection) {
+        var heroBottom = heroSection.getBoundingClientRect().bottom;
+        hideAt = Math.max(60, window.innerHeight * 0.18);
+        if (heroBottom < window.innerHeight - hideAt || window.scrollY > hideAt) {
+          scrollHint.classList.add("is-hidden");
+        } else {
+          scrollHint.classList.remove("is-hidden");
+        }
+      } else {
+        scrollHint.classList.toggle("is-hidden", window.scrollY > hideAt);
+      }
+    }
+  }
+
+  updateScrollUi();
+  window.addEventListener("scroll", updateScrollUi, { passive: true });
+  window.addEventListener("resize", updateScrollUi);
+  window.addEventListener("load", updateScrollUi);
+
+  if (scrollHint) {
+    scrollHint.addEventListener("click", function (event) {
+      var href = scrollHint.getAttribute("href");
+      var target = href && href.charAt(0) === "#" ? document.querySelector(href) : null;
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Текущий год в подвале
      ------------------------------------------------------------------------ */
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (node) {
@@ -280,7 +358,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Просмотрщик досок Miro: переключение и масштаб
+     8. Просмотрщик досок Miro: переключение и масштаб
      ------------------------------------------------------------------------ */
   var miroViewer = document.querySelector("[data-miro-viewer]");
   if (miroViewer) {
@@ -353,7 +431,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Lo-Fi доска прототипа: масштаб
+     9. Lo-Fi доска прототипа: масштаб
      ------------------------------------------------------------------------ */
 
   var lofiBoard = document.querySelector("[data-lofi-board]");
