@@ -319,7 +319,7 @@ svg {
 }
 
 .section {
-  padding: clamp(64px, 9vw, 110px) 0;
+  padding: clamp(56px, 7vw, 96px) 0;
 }
 
 .section--tinted {
@@ -330,7 +330,7 @@ svg {
 
 .section__head {
   max-width: 720px;
-  margin-bottom: clamp(32px, 5vw, 54px);
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .section__head h2 {
@@ -405,7 +405,7 @@ svg {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 9vw, 104px) 0 clamp(52px, 7vw, 88px);
+  padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 72px);
 }
 
 .hero::before {
@@ -823,6 +823,58 @@ svg {
   background: linear-gradient(135deg, #ebe7e2 0%, #d8d1c8 55%, #bfb5a7 100%);
 }
 
+/* Header for text-only case cards (04, 05) */
+.case-card__top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 140px;
+  padding: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8eeeb 0%, #d4e2db 55%, #b8cec3 100%);
+}
+
+#case-samokat .case-card__top {
+  background: linear-gradient(135deg, #f0ddd1 0%, #d9b89d 55%, #bf9475 100%);
+}
+
+#case-peredelkino .case-card__top {
+  background: linear-gradient(135deg, #e4e0da 0%, #cdc6bc 55%, #b2a89b 100%);
+}
+
+.case-card__top::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30px rgba(255, 255, 255, 0.1),
+    0 0 0 60px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.case-card__top .case-card__label {
+  position: relative;
+  top: auto;
+  left: auto;
+  z-index: 1;
+  max-width: calc(100% - 72px);
+  line-height: 1.45;
+}
+
+.case-card__top .case-card__num {
+  flex: 0 0 auto;
+  margin-left: auto;
+  align-self: flex-end;
+}
+
+
 .case-card__label {
   position: absolute;
   top: 18px;
@@ -855,7 +907,7 @@ svg {
   flex: 1;
   flex-direction: column;
   gap: 12px;
-  padding: 24px;
+  padding: 22px 24px 24px;
 }
 
 .case-card__tags {
@@ -2085,6 +2137,17 @@ a.contact-link__value:hover {
 
   .case-card__visual {
     height: 150px;
+  }
+
+  .case-card__top {
+    min-height: 120px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .case-card__top .case-card__label {
+    max-width: calc(100% - 58px);
+    font-size: 0.62rem;
   }
 
   .mobile-quicknav {
