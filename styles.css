@@ -847,6 +847,10 @@ svg {
   background: linear-gradient(135deg, #e4e0da 0%, #cdc6bc 55%, #b2a89b 100%);
 }
 
+#case-cbr .case-card__top {
+  background: linear-gradient(135deg, #e1e8ef 0%, #bccbd9 55%, #93a9be 100%);
+}
+
 .case-card__top::after {
   content: "";
   position: absolute;
@@ -1656,6 +1660,13 @@ a.contact-link__value:hover {
   gap: 16px;
   padding-top: 26px;
   border-top: 1px solid var(--line);
+}
+
+.case-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
 }
 
 .case-footer__next {
