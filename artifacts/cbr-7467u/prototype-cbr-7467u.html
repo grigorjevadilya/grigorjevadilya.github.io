@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Прототип — Указание ЦБ РФ № 7467-У | АО «ФинТех Банк»</title>
+<meta name="description" content="Интерактивный lo-fi прототип пользовательских и внутренних сценариев по Указанию ЦБ РФ № 7467-У для АО «ФинТех Банк»">
+<style>
+  /* ==========================================================
+     Палитра и токены унаследованы из styles.css портфолио
+     (grigorjevadilya.github.io): спокойный teal, тёплый нейтральный
+     фон, Inter/Manrope, скругления 20/12, мягкие тени.
+     Архитектура каркаса — по эталону artifacts/samokat/prototype.html.
+     ========================================================== */
+  :root{
+    --bg:#f4f6f4; --surface:#ffffff; --surface-2:#eef1ef;
+    --ink:#14232b; --ink-soft:#33454f; --muted:#62727c; --line:#dce3e0;
+    --accent:#2f6f63; --accent-dark:#24574e; --accent-soft:#e3eeea;
+    --dark:#102522; --sand:#b98b5e;
+    --ok:#2f8a5b; --ok-soft:#e7f5ee; --ok-line:#c8e6d6;
+    --danger:#c94b4b; --danger-soft:#fdebec; --danger-line:#f2caca;
+    --warn:#b07a2e; --warn-soft:#fbf3e6; --warn-line:#ecdcbc;
+    --radius:20px; --radius-sm:12px;
+    --shadow:0 24px 60px -32px rgba(16,37,34,.35);
+    --font-body:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    --font-display:"Manrope","Inter","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    margin:0;font-family:var(--font-body);font-size:15px;line-height:1.6;color:var(--ink);
+    background:radial-gradient(900px 500px at 10% 0%,rgba(47,111,99,.09),transparent 62%),
+               radial-gradient(700px 460px at 95% 100%,rgba(185,139,94,.08),transparent 60%),
+               var(--bg);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-width:320px;
+  }
+  h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  input,select{font:inherit;color:inherit;margin:0}
+  svg{display:block}
+  button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+  }
+  .hidden{display:none !important}
+
+  /* ---------- header ---------- */
+  .site-header{
+    background:rgba(244,246,244,.94);border-bottom:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:50;
+  }
+  .header-inner{max-width:1500px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.82rem;letter-spacing:.02em;flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1.2}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:.98rem;color:var(--ink);letter-spacing:-.01em}
+  .brand-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
+  .header-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--accent-soft);color:var(--accent-dark);border:1px solid #cfe0d9;border-radius:999px;font-size:.74rem;font-weight:600;white-space:nowrap}
+  .header-badge .dot{width:7px;height:7px;border-radius:50%;background:#3f9b7d;box-shadow:0 0 0 4px rgba(63,155,125,.14);flex:none}
+
+  /* ---------- page ---------- */
+  .page{max-width:1500px;margin:0 auto;padding:26px 24px 48px}
+  .page-intro{margin-bottom:20px;max-width:980px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:9px}
+  .eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--accent);flex:none}
+  .page-title{font-family:var(--font-display);font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.035em;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .page-title span{color:var(--accent)}
+  .page-lead{color:var(--muted);font-size:.95rem;max-width:880px}
+
+  /* ---------- demo control panel ---------- */
+  .control-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 44px -36px rgba(16,37,34,.35);padding:20px 22px;margin-bottom:24px}
+  .control-panel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .control-panel-title{display:flex;align-items:flex-start;gap:12px}
+  .control-icon{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+  .control-panel-title h2{font-family:var(--font-display);font-size:1.02rem;font-weight:700;letter-spacing:-.01em;margin-bottom:3px}
+  .control-panel-title p{font-size:.8rem;color:var(--muted)}
+  .role-switcher{display:inline-flex;align-items:center;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}
+  .role-btn{padding:10px 18px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted);transition:all .2s ease;white-space:nowrap}
+  .role-btn:hover{color:var(--ink);background:rgba(47,111,99,.06)}
+  .role-btn.is-active{background:var(--accent);color:#fff;box-shadow:0 8px 20px -12px rgba(47,111,99,.8)}
+  .presets-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block}
+  .presets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .preset-btn{display:flex;align-items:flex-start;gap:14px;padding:15px 16px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;text-align:left;transition:all .2s ease;min-width:0}
+  .preset-btn:hover{border-color:#bfd4cd;background:#f6faf8;transform:translateY(-1px)}
+  .preset-btn.is-active{background:var(--accent-soft);border-color:#9fc5b8;box-shadow:inset 0 0 0 1px #9fc5b8}
+  .preset-num{width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.8rem;flex:none;transition:all .2s ease}
+  .preset-btn.is-active .preset-num{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .preset-btn.preset-warm.is-active .preset-num{background:#b86a3a;border-color:#b86a3a}
+  .preset-btn.preset-cool.is-active .preset-num{background:#8a6d2f;border-color:#8a6d2f}
+  .preset-text{min-width:0}
+  .preset-title{display:block;font-family:var(--font-display);font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.3}
+  .preset-desc{display:block;font-size:.75rem;color:var(--muted);line-height:1.45}
+  .preset-btn.is-active .preset-title{color:var(--accent-dark)}
+
+  /* ---------- workspace ---------- */
+  .workspace{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:26px;align-items:start}
+  .workspace.view-crm{grid-template-columns:minmax(0,1fr)}
+  .workspace.view-client #crmPanel{display:none}
+  .workspace.view-crm #clientPanel{display:none}
+  .panel{min-width:0}
+  .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-title-wrap{display:flex;align-items:center;gap:10px}
+  .panel-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--accent);flex:none}
+  .panel-title{font-family:var(--font-display);font-size:.96rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .panel-sub{font-size:.75rem;color:var(--muted)}
+  .panel-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.68rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .panel-tag .dot{width:6px;height:6px;border-radius:50%;background:#8aa39a;flex:none}
+  .panel-tag.live .dot{background:#3f9b7d;box-shadow:0 0 0 3px rgba(63,155,125,.14)}
+  .panel-tag.live{color:var(--accent-dark);background:var(--accent-soft);border-color:#cfe0d9}
+    .workspace.view-client #crmPanel { display: none; }
+    .workspace.view-crm #clientPanel { display: none; }
+
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; }
+    .phone { width: min(100%, 392px); background: #fbfdfc; border: 1px solid #cfdad6; border-radius: 42px; box-shadow: 0 30px 70px -30px rgba(16, 37, 34, 0.45), 0 0 0 6px #e7ecea, 0 0 0 7px #d5dfdb; overflow: hidden; position: relative; }
+    .phone-notch { height: 34px; background: #f7faf9; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; border-bottom: 1px solid #edf1ef; position: relative; }
+    .phone-notch::before { content: ""; width: 90px; height: 6px; border-radius: 999px; background: #d6dfdc; }
+    .phone-status { position: absolute; top: 9px; left: 22px; right: 22px; display: flex; justify-content: space-between; font-size: 0.62rem; font-weight: 700; color: #7a8a84; letter-spacing: 0.02em; }
+    .phone-appbar { padding: 14px 20px 12px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; min-height: 64px; }
+    .appbar-back { width: 30px; height: 30px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); display: grid; place-items: center; flex: none; }
+    .appbar-title { min-width: 0; }
+    .appbar-bank { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); display: block; margin-bottom: 1px; }
+    .appbar-screen { font-family: var(--font-display); font-size: 0.96rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .phone-screen { padding: 20px 20px 18px; min-height: 580px; background: linear-gradient(180deg, #fbfdfc 0%, #f4f7f6 100%); display: flex; flex-direction: column; }
+    .phone-homebar { height: 20px; background: #f7faf9; border-top: 1px solid #edf1ef; display: flex; align-items: center; justify-content: center; }
+    .phone-homebar::before { content: ""; width: 100px; height: 4px; border-radius: 999px; background: #ccd7d3; }
+
+    .screen { display: none; flex-direction: column; gap: 16px; flex: 1; min-height: 100%; }
+    .screen.is-active { display: flex; animation: screenEnter 0.28s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes screenEnter { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+    .screen-intro { margin-bottom: 4px; }
+    .screen-intro h3 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 4px; line-height: 1.2; }
+    .screen-intro p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+    .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); }
+    .field-label .req { color: #c45d4c; }
+    .input { width: 100%; padding: 13px 14px; border: 1px solid #ccd8d3; border-radius: 12px; background: #fbfcfc; font-size: 0.9rem; color: var(--ink); transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; outline: none; min-height: 46px; }
+    .input:hover { border-color: #9fb8ae; }
+    .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(47, 111, 99, 0.08); background: #fff; }
+    .input.input-error { border-color: #e0a5a5; background: #fffafa; box-shadow: 0 0 0 4px rgba(201, 75, 75, 0.06); }
+    .input[readonly] { background: #f5f7f6; color: var(--ink-soft); cursor: default; }
+    .field-hint { font-size: 0.7rem; color: var(--muted); line-height: 1.45; min-height: 1.1em; }
+    .field-hint.error { color: #c44f4f; font-weight: 500; }
+    .select-wrap { position: relative; }
+    .select-wrap::after { content: ""; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; border-right: 2px solid #7a8a84; border-bottom: 2px solid #7a8a84; transform: translateY(-65%) rotate(45deg); pointer-events: none; }
+    select.input { appearance: none; -webkit-appearance: none; padding-right: 38px; cursor: pointer; background-color: #fbfcfc; }
+
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 22px; background: var(--accent); color: #fff; border: 1px solid transparent; border-radius: 999px; font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; transition: all 0.2s ease; box-shadow: 0 14px 30px -18px rgba(47, 111, 99, 0.8); margin-top: auto; min-height: 50px; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.72; cursor: default; transform: none; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 20px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font-size: 0.86rem; font-weight: 600; transition: all 0.2s ease; min-height: 46px; }
+    .btn-secondary:hover { background: var(--surface-2); border-color: #bfd0c9; }
+
+    .secure-note { display: flex; align-items: flex-start; gap: 8px; font-size: 0.68rem; color: var(--muted); line-height: 1.5; padding: 0 4px; }
+    .secure-note svg { flex: none; margin-top: 1px; color: #7a9a8f; }
+
+    /* Processing / loader */
+    .processing-box { background: #f7faf9; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: none; margin-top: 4px; }
+    .processing-box.is-visible { display: block; }
+    .processing-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .spinner { width: 20px; height: 20px; border: 2px solid #d3e2dc; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; flex: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .processing-title { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+    .progress-track { height: 4px; background: #e3ebe8; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, #5aa897 100%); border-radius: 999px; transition: width 0.25s ease; }
+    .process-steps { display: flex; flex-direction: column; gap: 10px; }
+    .process-step { display: flex; align-items: flex-start; gap: 10px; font-size: 0.74rem; color: #8a9894; transition: color 0.2s ease; }
+    .process-step.is-active { color: var(--ink-soft); font-weight: 500; }
+    .process-step.is-done { color: var(--accent-dark); }
+    .step-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccd8d3; background: #fff; display: grid; place-items: center; flex: none; margin-top: 1px; font-size: 0.58rem; font-weight: 700; color: transparent; transition: all 0.2s ease; }
+    .process-step.is-active .step-dot { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 3px rgba(47,111,99,0.08); }
+    .process-step.is-done .step-dot { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .process-step.is-done .step-dot::before { content: "✓"; }
+    .process-step.is-active .step-dot::before { content: "•"; font-size: 0.8rem; line-height: 1; }
+
+    /* Result screens */
+    .status-card { border-radius: 18px; padding: 22px 18px; text-align: center; border: 1px solid transparent; }
+    .status-card.success { background: var(--ok-soft); border-color: var(--ok-line); }
+    .status-card.neutral { background: #f7f8f8; border-color: #dde3e1; }
+    .status-card.pending { background: var(--warn-soft); border-color: #ecdcbc; }
+    .status-icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 14px; }
+    .status-card.success .status-icon { background: #dcede4; color: var(--ok); }
+    .status-card.neutral .status-icon { background: #ecefef; color: #6b7c78; }
+    .status-card.pending .status-icon { background: #f3e8d2; color: #b07a2e; }
+    .status-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--ink); }
+    .status-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; max-width: 300px; margin: 0 auto; }
+
+    /* Virtual card */
+    .virtual-card { background: linear-gradient(145deg, #1b3f3a 0%, #24574e 55%, #2f6f63 100%); color: #fff; border-radius: 18px; padding: 20px; position: relative; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(16, 37, 34, 0.6); min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; }
+    .virtual-card::before { content: ""; position: absolute; top: -60px; right: -40px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 0 0 24px rgba(255,255,255,0.04), 0 0 0 48px rgba(255,255,255,0.03); pointer-events: none; }
+    .virtual-card::after { content: ""; position: absolute; bottom: -50px; left: -30px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.05); pointer-events: none; }
+    .vc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+    .vc-bank { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.78); }
+    .vc-type { font-size: 0.64rem; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.9); white-space: nowrap; }
+    .vc-chip { width: 42px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #e6cf9a 0%, #c9a96a 100%); margin: 18px 0 14px; position: relative; z-index: 1; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+    .vc-chip::before { content: ""; position: absolute; inset: 7px 10px; border: 1px solid rgba(120, 85, 30, 0.35); border-radius: 3px; }
+    .vc-number { font-family: "Manrope", ui-monospace, SFMono-Regular, monospace; font-size: 1.08rem; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 16px; position: relative; z-index: 1; white-space: nowrap; }
+    .vc-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; position: relative; z-index: 1; }
+    .vc-label { display: block; font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 3px; }
+    .vc-value { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; }
+    .vc-cvc-row { display: flex; align-items: flex-end; gap: 8px; }
+    .vc-cvc-btn { font-size: 0.64rem; padding: 5px 8px; border-radius: 7px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; white-space: nowrap; transition: background 0.2s ease; }
+    .vc-cvc-btn:hover { background: rgba(255,255,255,0.18); }
+
+    .meta-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #f3f8f6; border: 1px solid #d6e6df; border-radius: 12px; font-size: 0.72rem; color: var(--ink-soft); line-height: 1.55; }
+    .meta-note svg { flex: none; margin-top: 1px; color: var(--accent); }
+    .meta-note strong { color: var(--accent-dark); font-weight: 600; }
+
+    /* Neutral refusal helper (under phone) */
+    .recruiter-hint { margin-top: 16px; width: min(100%, 392px); }
+    .hint-btn { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: #fffaf3; border: 1px dashed #e6d2ae; border-radius: 14px; text-align: left; transition: all 0.2s ease; }
+    .hint-btn:hover { background: #fff6e8; border-color: #dcbf8a; transform: translateY(-1px); }
+    .hint-btn-icon { width: 30px; height: 30px; border-radius: 9px; background: #f6ead4; color: #a0681f; display: grid; place-items: center; flex: none; }
+    .hint-btn-label { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a0681f; margin-bottom: 3px; }
+    .hint-btn-text { display: block; font-size: 0.8rem; font-weight: 600; color: #6b4c1f; line-height: 1.4; }
+    .hint-btn-arrow { margin-left: auto; color: #b07a2e; font-size: 1rem; flex: none; align-self: center; }
+
+    /* Scenario 3: нейтральная загрузка и чистый регламентный экран клиента */
+    .client-loading { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; flex: 1; min-height: 300px; padding: 40px 16px; text-align: center; }
+    .client-loading.is-visible { display: flex; }
+    .client-loading .spinner { width: 28px; height: 28px; border-width: 3px; }
+    .client-loading-text { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+
+    .pending-result { display: none; flex-direction: column; gap: 16px; flex: 1; }
+    .pending-result.is-visible { display: flex; }
+    .pending-result .status-card { flex: none; }
+
+    /* Внутренний системный лог АБС (только для сотрудника СБ в CRM) */
+    .crm-syslog { margin-top: 16px; padding: 14px 16px; background: #fbf8f2; border: 1px solid #ecdcbc; border-radius: 12px; }
+    .crm-syslog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .crm-syslog-title { font-size: 0.76rem; font-weight: 700; color: #7a5a24; }
+    .crm-syslog-badge { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid #ecdcbc; color: #8a5a18; }
+    .syslog-list { display: flex; flex-direction: column; gap: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; color: #7a6a52; }
+    .syslog-line { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #efe4ca; line-height: 1.45; }
+    .syslog-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .syslog-time { flex: none; color: #a39275; }
+    .syslog-line.is-warn { color: #a0621f; font-weight: 600; }
+    .syslog-empty { font-family: var(--font-body); font-size: 0.72rem; color: var(--muted); }
+
+    /* ---------- CRM Desktop ---------- */
+    .crm-window { background: #f7f9f8; border: 1px solid #cfdad6; border-radius: 20px; box-shadow: 0 26px 64px -34px rgba(16, 37, 34, 0.42), 0 0 0 1px rgba(255,255,255,0.6) inset; overflow: hidden; }
+    .crm-titlebar { background: linear-gradient(180deg, #f3f6f5 0%, #eaeef0 100%); border-bottom: 1px solid #d5ddda; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+    .crm-dots { display: flex; gap: 6px; flex: none; }
+    .crm-dots span { width: 10px; height: 10px; border-radius: 50%; background: #d2d9d7; border: 1px solid #c2ccc9; }
+    .crm-dots span:nth-child(1) { background: #f0cfc9; border-color: #e3b8af; }
+    .crm-dots span:nth-child(2) { background: #f3e3bf; border-color: #e5d09f; }
+    .crm-dots span:nth-child(3) { background: #d5e8d8; border-color: #bdd7c3; }
+    .crm-title { font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); flex: 1; text-align: center; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crm-titlebar-right { font-size: 0.68rem; color: var(--muted); flex: none; }
+
+    .crm-app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 640px; }
+    .crm-sidebar { background: #f0f4f3; border-right: 1px solid var(--line); padding: 18px 14px; }
+    .crm-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 18px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .crm-sidebar-logo { width: 32px; height: 32px; border-radius: 10px; background: var(--dark); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 0.64rem; font-weight: 800; flex: none; }
+    .crm-sidebar-name { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .crm-sidebar-name span { display: block; font-family: var(--font-body); font-size: 0.64rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .crm-nav { display: flex; flex-direction: column; gap: 4px; }
+    .crm-nav-item { padding: 10px 12px; border-radius: 10px; font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .crm-nav-item.is-active { background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 600; box-shadow: 0 6px 16px -14px rgba(16,37,34,0.4); }
+    .crm-nav-icon { width: 16px; height: 16px; color: currentColor; flex: none; }
+
+    .crm-main { padding: 20px 22px; min-width: 0; background: #fbfcfc; }
+    .crm-main-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .crm-main-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 3px; }
+    .crm-main-sub { font-size: 0.76rem; color: var(--muted); }
+    .crm-user { display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+    .crm-avatar { width: 28px; height: 28px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; }
+    .crm-user-name { font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); }
+
+    .crm-filters { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+    .crm-filters-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .crm-filters-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .crm-filters-meta { font-size: 0.72rem; color: var(--muted); }
+    .crm-search-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .crm-search { flex: 1; min-width: 180px; position: relative; }
+    .crm-search input { width: 100%; padding: 11px 14px 11px 38px; border: 1px solid #ccd8d3; border-radius: 10px; font-size: 0.8rem; background: #fbfcfc; color: var(--ink); min-height: 42px; outline: none; transition: all 0.2s ease; }
+    .crm-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(47,111,99,0.07); }
+    .crm-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #859690; pointer-events: none; }
+    .crm-clear-btn { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 0.76rem; font-weight: 600; color: var(--muted); transition: all 0.2s ease; min-height: 42px; }
+    .crm-clear-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .filter-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tag { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid #d6aead; background: #fff; color: #9a4a4a; font-size: 0.74rem; font-weight: 600; transition: all 0.2s ease; }
+    .filter-tag:hover { background: #fff8f8; border-color: #cc9393; }
+    .filter-tag.is-active { background: #c94b4b; color: #fff; border-color: #c94b4b; box-shadow: 0 10px 20px -14px rgba(201, 75, 75, 0.8); }
+    .filter-tag-count { padding: 1px 7px; border-radius: 999px; background: rgba(154,74,74,0.1); font-size: 0.68rem; line-height: 1.4; }
+    .filter-tag.is-active .filter-tag-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .crm-content { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .crm-list { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .crm-list-head { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: #fafbfb; display: flex; justify-content: space-between; gap: 10px; }
+    .client-item { padding: 14px 16px; border-bottom: 1px solid #edf1ef; cursor: pointer; transition: background 0.2s ease; }
+    .client-item:last-child { border-bottom: none; }
+    .client-item:hover { background: #f8faf9; }
+    .client-item.is-selected { background: #f2f8f6; box-shadow: inset 3px 0 0 var(--accent); }
+    .client-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+    .client-name { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .client-inn { font-size: 0.7rem; color: var(--muted); margin-bottom: 8px; }
+    .client-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mini-badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .mini-badge.red { background: #fdebec; color: #b84545; border: 1px solid #f2caca; }
+    .mini-badge.green { background: #e8f5ee; color: #2f7a57; border: 1px solid #cde6d8; }
+    .mini-badge.gray { background: #f2f4f4; color: #6b7a7a; border: 1px solid #dde3e2; }
+    .client-time { font-size: 0.66rem; color: #879592; white-space: nowrap; }
+
+    .crm-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
+    .crm-card-empty { min-height: 260px; display: grid; place-items: center; color: var(--muted); font-size: 0.86rem; text-align: center; padding: 24px; }
+    .client-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px; flex-wrap: wrap; }
+    .client-card-id { display: flex; align-items: flex-start; gap: 14px; }
+    .client-avatar { width: 46px; height: 46px; border-radius: 16px; background: linear-gradient(160deg, #e6efec 0%, #d7e6e0 100%); color: var(--accent-dark); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 0.86rem; flex: none; border: 1px solid #d4e3dd; }
+    .client-card-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 4px; }
+    .client-card-sub { font-size: 0.74rem; color: var(--muted); }
+    .risk-flag { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: #fdebec; border: 1px solid #f2caca; color: #b84545; font-size: 0.74rem; font-weight: 700; }
+    .risk-flag.ok { background: #e8f5ee; border-color: #cde6d8; color: #2f7a57; }
+    .risk-flag.neutral { background: #f5f7f7; border-color: #dde3e2; color: #667676; }
+
+    .card-section { margin-bottom: 20px; }
+    .card-section:last-child { margin-bottom: 0; }
+    .card-section-title { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .card-section-title::after { content: ""; height: 1px; background: #e6ebea; flex: 1; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .info-item { padding: 12px 14px; background: #f8fafa; border: 1px solid #edf1ef; border-radius: 12px; min-width: 0; }
+    .info-label { display: block; font-size: 0.64rem; color: var(--muted); margin-bottom: 4px; }
+    .info-value { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); word-break: break-word; }
+
+    .tag-badges { display: flex; flex-wrap: wrap; gap: 8px; min-height: 32px; align-items: flex-start; }
+    .tag-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-badge.red { background: #fdebec; color: #b84545; border: 1px solid #f2caca; }
+    .tag-badge .tag-time { font-weight: 500; opacity: 0.9; font-size: 0.68rem; }
+    .no-tags { font-size: 0.78rem; color: #8a9694; padding: 6px 0; }
+
+    .log-list { display: flex; flex-direction: column; gap: 0; border: 1px solid #edf1ef; border-radius: 12px; overflow: hidden; background: #fcfdfd; }
+    .log-item { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #edf1ef; font-size: 0.74rem; align-items: start; }
+    .log-item:last-child { border-bottom: none; }
+    .log-time { color: #738381; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.7rem; white-space: nowrap; padding-top: 1px; }
+    .log-event { color: var(--ink-soft); line-height: 1.55; }
+    .log-event strong { color: var(--ink); font-weight: 600; }
+    .log-event.danger strong { color: #b84545; }
+    .log-event.ok strong { color: #2f7a57; }
+    .log-event.warn strong { color: #a0681f; }
+
+    .crm-note { margin-top: 16px; padding: 12px 14px; background: #f8f6f1; border: 1px solid #ece3d2; border-radius: 12px; font-size: 0.72rem; color: #6f644f; line-height: 1.6; }
+    .crm-note strong { color: #5a4f3a; }
+
+    /* ---------- Footer / misc ---------- */
+    .page-footer { margin-top: 26px; padding: 18px 4px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.74rem; color: var(--muted); }
+    .page-footer strong { color: var(--ink-soft); font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1280px) {
+      .crm-app { grid-template-columns: 210px minmax(0, 1fr); }
+      .crm-content { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1080px) {
+      .workspace, .workspace.view-client { grid-template-columns: 1fr; }
+      #crmPanel { display: block !important; }
+      #clientPanel { display: block !important; }
+      .workspace.view-crm #clientPanel { display: block !important; }
+      .workspace.view-client #crmPanel { display: block !important; }
+      .crm-app { grid-template-columns: 1fr; }
+      .crm-sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+      .crm-nav { flex-direction: row; flex-wrap: wrap; }
+      .crm-sidebar-brand { padding-bottom: 12px; margin-bottom: 12px; }
+    }
+    @media (max-width: 860px) {
+      .presets-grid { grid-template-columns: 1fr; }
+      .control-panel-top { flex-direction: column; align-items: stretch; }
+      .role-switcher { width: 100%; }
+      .role-btn { flex: 1; text-align: center; }
+    }
+    @media (max-width: 680px) {
+      .page { padding: 20px 16px 36px; }
+      .header-inner { padding: 12px 16px; }
+      .control-panel { padding: 16px; }
+      .phone { width: 100%; max-width: 392px; border-radius: 34px; }
+      .phone-screen { min-height: 520px; padding: 16px; }
+      .crm-main { padding: 16px; }
+      .crm-main-header { flex-direction: column; align-items: flex-start; }
+      .info-grid { grid-template-columns: 1fr; }
+      .log-item { grid-template-columns: 1fr; gap: 4px; }
+      .client-card-head { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .role-switcher { flex-direction: column; border-radius: 16px; }
+      .role-btn { width: 100%; }
+      .phone-status { font-size: 0.56rem; }
+      .vc-number { font-size: 0.96rem; letter-spacing: 0.08em; }
+      .header-badge { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+</style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="АО ФинТех Банк — прототип">
+        <span class="brand-mark" aria-hidden="true">ФТ</span>
+        <span class="brand-text">
+          <span class="brand-name">АО «ФинТех Банк»</span>
+          <span class="brand-sub">Lo-fi прототип · Указание ЦБ РФ № 7467-У</span>
+        </span>
+      </a>
+      <div class="header-badge" title="Демо-прототип для демонстрации бизнес-логики">
+        <span class="dot" aria-hidden="true"></span>
+        Интерактивный демо-сценарий
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-intro">
+      <p class="eyebrow">Финтех-кейс · выдача дебетовых карт</p>
+      <h1 class="page-title">Проверка лимита карт по ИНН <span>до выпуска</span></h1>
+      <p class="page-lead">
+        Прототип показывает пользовательский и внутренний контуры процесса: клиент подаёт заявку в ДБО,
+        система проверяет лимит по данным ЕСУПК ЦБ РФ, а сотрудник безопасности видит причину отказа и тег в CRM.
+      </p>
+    </div>
+
+    <!-- ===== Control panel ===== -->
+    <section class="control-panel" aria-label="Панель управления демо-сценариями">
+      <div class="control-panel-top">
+        <div class="control-panel-title">
+          <div class="control-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M6 20V10"/><path d="M18 20V4"/><path d="M3 20h18"/></svg>
+          </div>
+          <div>
+            <h2>Панель демо-сценариев для рекрутера</h2>
+            <p>Выберите сценарий и роль. Все переходы интерактивны: можно пройти путь клиента и переключиться в CRM сотрудника СБ.</p>
+          </div>
+        </div>
+
+        <div class="role-switcher" aria-label="Переключатель роли">
+          <button type="button" class="role-btn is-active" data-role="client" id="roleClientBtn" aria-pressed="true">
+            <span aria-hidden="true">📱</span> Интерфейс клиента в ДБО
+          </button>
+          <button type="button" class="role-btn" data-role="crm" id="roleCrmBtn" aria-pressed="false">
+            <span aria-hidden="true">🖥️</span> Интерфейс сотрудника безопасности в CRM
+          </button>
+        </div>
+      </div>
+
+      <span class="presets-label">Быстрый выбор тестового кейса</span>
+      <div class="presets-grid">
+        <button type="button" class="preset-btn is-active" data-preset="1" id="preset1">
+          <span class="preset-num">1</span>
+          <span class="preset-text">
+            <span class="preset-title">Сценарий 1: У клиента 5 карт</span>
+            <span class="preset-desc">Одобрение (меньше 20 карт) — карта выпускается, сведения передаются в ЕСУПК ЦБ РФ</span>
+          </span>
+        </button>
+        <button type="button" class="preset-btn preset-warn" data-preset="2" id="preset2">
+          <span class="preset-num">2</span>
+          <span class="preset-text">
+            <span class="preset-title">Сценарий 2: У клиента 20 карт</span>
+            <span class="preset-desc">Отказ по лимиту ЦБ — клиент видит нейтральный отказ, в CRM фиксируется тег</span>
+          </span>
+        </button>
+        <button type="button" class="preset-btn preset-danger" data-preset="3" id="preset3">
+          <span class="preset-num">3</span>
+          <span class="preset-text">
+            <span class="preset-title">Сценарий 3: Сервер ЕСУПК не отвечает</span>
+            <span class="preset-desc">Таймаут после 3 попыток — заявка уходит в очередь, клиенту показывается регламентный экран</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Workspace ===== -->
+    <div class="workspace view-client" id="workspace">
+
+      <!-- ===== CLIENT PANEL ===== -->
+      <section class="panel" id="clientPanel" aria-label="Интерфейс клиента в ДБО">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+            </div>
+            <div>
+              <div class="panel-title">Мобильное приложение банка (ДБО)</div>
+              <div class="panel-sub">Клиентский путь: заявка на дебетовую карту</div>
+            </div>
+          </div>
+          <span class="panel-tag live"><span class="dot" aria-hidden="true"></span>Сценарий <span id="clientScenarioBadge">1</span></span>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone" aria-label="Экран смартфона">
+            <div class="phone-notch">
+              <div class="phone-status" aria-hidden="true"><span>09:41</span><span>LTE · 100%</span></div>
+            </div>
+            <div class="phone-appbar">
+              <div class="appbar-back" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </div>
+              <div class="appbar-title">
+                <span class="appbar-bank">ФинТех Банк · ДБО</span>
+                <span class="appbar-screen" id="appbarScreenTitle">Заявка на дебетовую карту</span>
+              </div>
+            </div>
+
+            <div class="phone-screen">
+
+              <!-- SCREEN 1: Application -->
+              <div class="screen is-active" id="screen-form">
+                <div class="screen-intro">
+                  <h3>Заявка на дебетовую карту</h3>
+                  <p>Заполните данные для оформления виртуальной дебетовой карты. Проверка занимает несколько секунд.</p>
+                </div>
+
+                <div class="form-card">
+                  <div class="field">
+                    <label class="field-label" for="fioInput">ФИО <span class="req">*</span></label>
+                    <input class="input" id="fioInput" type="text" value="Иванов Иван Иванович" autocomplete="name" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="innInput">ИНН <span class="req">*</span></label>
+                    <input class="input" id="innInput" type="text" inputmode="numeric" placeholder="12 цифр" maxlength="12" value="772345678901" aria-describedby="innHint" />
+                    <div class="field-hint" id="innHint">Введите 12 цифр ИНН физического лица.</div>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="cardTypeInput">Тип карты</label>
+                    <div class="select-wrap">
+                      <select class="input" id="cardTypeInput">
+                        <option value="virtual-debit" selected>Виртуальная дебетовая</option>
+                        <option value="plastic-debit" disabled>Пластиковая дебетовая (недоступно в демо)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="secure-note" aria-label="Примечание о безопасности">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>Данные передаются по защищённому каналу. Банк выполняет проверки в соответствии с требованиями регулятора.</span>
+                </div>
+
+                <!-- Processing block -->
+                <div class="processing-box" id="processingBox" aria-live="polite">
+                  <div class="processing-head">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <div class="processing-title" id="processingTitle">Проверка заявки...</div>
+                  </div>
+                  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+                  <div class="process-steps">
+                    <div class="process-step" id="procStep1">
+                      <span class="step-dot" aria-hidden="true"></span>
+                      <span>Проверка внутренних баз банка</span>
+                    </div>
+                    <div class="process-step" id="procStep2">
+                      <span class="step-dot" aria-hidden="true"></span>
+                      <span>Запрос в ЕСУПК ЦБ РФ по ИНН...</span>
+                    </div>
+                    <div class="process-step" id="procStep3">
+                      <span class="step-dot" aria-hidden="true"></span>
+                      <span>Формирование решения по заявке</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-primary" id="submitBtn">
+                  <span id="submitBtnText">Отправить заявку</span>
+                </button>
+              </div>
+
+              <!-- SCREEN 2: Success -->
+              <div class="screen" id="screen-success">
+                <div class="status-card success">
+                  <div class="status-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </div>
+                  <div class="status-title">Карта выпущена</div>
+                  <p class="status-text">Виртуальная дебетовая карта готова к использованию. Реквизиты доступны в приложении.</p>
+                </div>
+
+                <div class="virtual-card" aria-label="Виртуальная карта">
+                  <div class="vc-top">
+                    <span class="vc-bank">ФинТех Банк</span>
+                    <span class="vc-type">Virtual Debit</span>
+                  </div>
+                  <div class="vc-chip" aria-hidden="true"></div>
+                  <div class="vc-number" id="vcNumber">2200 •••• •••• 4821</div>
+                  <div class="vc-bottom">
+                    <div>
+                      <span class="vc-label">Владелец</span>
+                      <span class="vc-value" id="vcHolder">IVAN IVANOV</span>
+                    </div>
+                    <div>
+                      <span class="vc-label">Срок</span>
+                      <span class="vc-value">09/29</span>
+                    </div>
+                    <div class="vc-cvc-row">
+                      <div>
+                        <span class="vc-label">CVC</span>
+                        <span class="vc-value" id="vcCvc">•••</span>
+                      </div>
+                      <button type="button" class="vc-cvc-btn" id="toggleCvcBtn" aria-pressed="false">Показать CVC</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="meta-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3 8-10V7l-8-4-8 4v5c0 7 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span><strong>Системная отметка (демо):</strong> сведения подписаны УКЭП и переданы в ЕСУПК ЦБ РФ. Выпуск зарегистрирован в реестре карт.</span>
+                </div>
+
+                <button type="button" class="btn-secondary" id="newApplicationBtn1">Оформить ещё одну заявку</button>
+              </div>
+
+              <!-- SCREEN 3: Neutral refusal -->
+              <div class="screen" id="screen-refusal">
+                <div class="status-card neutral">
+                  <div class="status-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+                  </div>
+                  <div class="status-title">Не удалось оформить карту</div>
+                  <p class="status-text">К сожалению, сейчас мы не можем оформить карту. Вы можете ознакомиться с другими продуктами банка или попробовать подать заявку позднее.</p>
+                </div>
+
+                <div class="form-card" style="gap: 10px;">
+                  <div style="font-size: 0.8rem; font-weight: 700; color: var(--ink); font-family: var(--font-display);">Что можно сделать</div>
+                  <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.76rem; color:var(--muted); line-height:1.55;">
+                    <span style="width:20px;height:20px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent);font-size:0.68rem;font-weight:700;">1</span>
+                    <span>Посмотреть другие банковские продукты в каталоге.</span>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:flex-start; font-size:0.76rem; color:var(--muted); line-height:1.55;">
+                    <span style="width:20px;height:20px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent);font-size:0.68rem;font-weight:700;">2</span>
+                    <span>Вернуться к оформлению заявки позднее.</span>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-secondary" id="newApplicationBtn2">Вернуться к заявке</button>
+              </div>
+
+              <!-- SCREEN 4: Регламентный экран клиента (без технических деталей) -->
+              <div class="screen" id="screen-timeout">
+                <div class="client-loading" id="clientLoading" aria-live="polite">
+                  <div class="spinner" aria-hidden="true"></div>
+                  <div class="client-loading-text">Проверяем данные по заявке...</div>
+                </div>
+
+                <div class="pending-result" id="pendingResult">
+                  <div class="status-card pending">
+                    <div class="status-icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    </div>
+                    <div class="status-title">Заявка принята в рассмотрение</div>
+                    <p class="status-text">Нам нужно немного больше времени для проверки данных. Срок рассмотрения — до 3 рабочих дней. Мы пришлём push-уведомление и СМС, как только карта будет готова</p>
+                  </div>
+
+                  <button type="button" class="btn-secondary" id="newApplicationBtn3">Вернуться на главную</button>
+                </div>
+              </div>
+
+            </div>
+            <div class="phone-homebar" aria-hidden="true"></div>
+          </div>
+
+          <!-- Recruiter hint under phone (visible in scenario 2 on refusal) -->
+          <div class="recruiter-hint" id="recruiterHint" style="display:none;">
+            <button type="button" class="hint-btn" id="openCrmFromHint">
+              <span class="hint-btn-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+              </span>
+              <span>
+                <span class="hint-btn-label">Подсказка для рекрутера</span>
+                <span class="hint-btn-text">Посмотреть, что произошло в CRM (для сотрудника СБ) →</span>
+              </span>
+              <span class="hint-btn-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CRM PANEL ===== -->
+      <section class="panel" id="crmPanel" aria-label="Интерфейс сотрудника безопасности в CRM">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <div class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+            </div>
+            <div>
+              <div class="panel-title">CRM-система банка</div>
+              <div class="panel-sub">Рабочее место сотрудника службы безопасности (СБ)</div>
+            </div>
+          </div>
+          <span class="panel-tag"><span class="dot" aria-hidden="true"></span>Внутренний контур</span>
+        </div>
+
+        <div class="crm-window">
+          <div class="crm-titlebar">
+            <div class="crm-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="crm-title">ФинТех Банк CRM — Карточка клиента / Проверки выдачи карт</div>
+            <div class="crm-titlebar-right">СБ · смена 09:00–18:00</div>
+          </div>
+
+          <div class="crm-app">
+            <aside class="crm-sidebar">
+              <div class="crm-sidebar-brand">
+                <div class="crm-sidebar-logo">ФТ</div>
+                <div class="crm-sidebar-name">ФинТех CRM<span>Служба безопасности</span></div>
+              </div>
+              <nav class="crm-nav" aria-label="Разделы CRM">
+                <div class="crm-nav-item">
+                  <svg class="crm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+                  <span>Дашборд</span>
+                </div>
+                <div class="crm-nav-item is-active">
+                  <svg class="crm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Клиенты и проверки</span>
+                </div>
+                <div class="crm-nav-item">
+                  <svg class="crm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  <span>Очередь ЕСУПК</span>
+                </div>
+                <div class="crm-nav-item">
+                  <svg class="crm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+                  <span>Журнал событий</span>
+                </div>
+              </nav>
+            </aside>
+
+            <div class="crm-main">
+              <div class="crm-main-header">
+                <div>
+                  <h2 class="crm-main-title">Карточки клиентов — проверка выдачи карт</h2>
+                  <p class="crm-main-sub">Фильтрация по тегам событий, просмотр причины отказа и лога проверки по ИНН</p>
+                </div>
+                <div class="crm-user">
+                  <span class="crm-avatar" aria-hidden="true">СБ</span>
+                  <span class="crm-user-name">Оператор СБ</span>
+                </div>
+              </div>
+
+              <div class="crm-filters">
+                <div class="crm-filters-top">
+                  <span class="crm-filters-label">Поисковый фильтр по тегам</span>
+                  <span class="crm-filters-meta" id="crmResultsMeta">Показано: 4 клиента</span>
+                </div>
+                <div class="crm-search-row">
+                  <div class="crm-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="text" id="crmSearchInput" placeholder="Поиск по ФИО или ИНН..." aria-label="Поиск по ФИО или ИНН" />
+                  </div>
+                  <button type="button" class="crm-clear-btn" id="crmClearFilter">Сбросить фильтр</button>
+                </div>
+                <div class="filter-tags" aria-label="Фильтр по тегам">
+                  <button type="button" class="filter-tag" id="filterLimitTag" data-filter="limit" aria-pressed="false">
+                    <span>Отказ_Лимит_ЦБ_20</span>
+                    <span class="filter-tag-count" id="limitTagCount">1</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="crm-content">
+                <div class="crm-list" aria-label="Список клиентов">
+                  <div class="crm-list-head">
+                    <span>Клиенты</span>
+                    <span id="crmListCount">4</span>
+                  </div>
+                  <div id="clientList"></div>
+                </div>
+
+                <div class="crm-card" id="clientCard">
+                  <!-- Filled by JS -->
+                </div>
+              </div>
+
+              <div class="crm-syslog" id="crmSyslog">
+                <div class="crm-syslog-head">
+                  <span class="crm-syslog-title">Системный лог АБС (не виден клиенту)</span>
+                  <span class="crm-syslog-badge">Внутренний контур</span>
+                </div>
+                <div class="syslog-list" id="syslogBody">
+                  <div class="syslog-empty">Событий по опросу ЕСУПК пока нет. Запустите Сценарий 3, чтобы увидеть попытки и перевод заявки в фоновую очередь.</div>
+                </div>
+              </div>
+
+              <div class="crm-note">
+                <strong>Примечание для демо:</strong> тег <span style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">Отказ_Лимит_ЦБ_20</span> и системный лог АБС видны только сотруднику СБ в CRM. В клиентском ДБО технические детали и причина отказа не раскрываются.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span><strong>АО «ФинТех Банк»</strong> · прототип пользовательских и внутренних сценариев · Указание ЦБ РФ № 7467-У</span>
+      <span>Lo-fi HTML/CSS/JS · автономный файл</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------
+      // State
+      // -----------------------------
+      var state = {
+        preset: 1,             // 1 | 2 | 3
+        role: 'client',        // 'client' | 'crm'
+        lastResult: null,      // 'approved' | 'refused' | 'timeout'
+        isProcessing: false,
+        timers: [],
+        crmFilter: null,       // 'limit' | null
+        crmSearch: '',
+        selectedClientId: 'ivanov',
+        cvcVisible: false,
+        ivanovHasLimitTag: false,
+        ivanovTagTimestamp: null,
+        ivanovLog: [],
+        syslogEntries: []
+      };
+
+      var CLIENTS = [
+        { id: 'ivanov',   name: 'Иванов Иван Иванович',      inn: '772345678901', product: 'Виртуальная дебетовая', segment: 'Массовый', phone: '+7 (900) 123-45-67' },
+        { id: 'petrova',  name: 'Петрова Анна Сергеевна',    inn: '502938475610', product: 'Дебетовая зарплатная',  segment: 'Зарплатный', phone: '+7 (916) 555-31-09' },
+        { id: 'sidorov',  name: 'Сидоров Павел Андреевич',   inn: '780145679203', product: 'Премиальная дебетовая', segment: 'Премиум', phone: '+7 (921) 700-88-42' },
+        { id: 'kuzmina',  name: 'Кузьмина Елена Олеговна',   inn: '616283945071', product: 'Виртуальная дебетовая', segment: 'Массовый', phone: '+7 (903) 222-14-70' }
+      ];
+
+      // -----------------------------
+      // Utilities
+      // -----------------------------
+      function $(id) { return document.getElementById(id); }
+      function q(sel, ctx) { return (ctx || document).querySelector(sel); }
+      function qa(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+      function clearTimers() {
+        state.timers.forEach(function (t) { clearTimeout(t); });
+        state.timers = [];
+      }
+      function later(fn, ms) {
+        var t = setTimeout(fn, ms);
+        state.timers.push(t);
+        return t;
+      }
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function formatDateTime(d) {
+        return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+      function formatTime(d) {
+        return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+      function nowTs() { return formatDateTime(new Date()); }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '\u003c')
+          .replace(/>/g, '\u003e')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeInn(v) { return (v || '').replace(/\D/g, '').slice(0, 12); }
+
+      function getClientById(id) {
+        for (var i = 0; i < CLIENTS.length; i++) if (CLIENTS[i].id === id) return CLIENTS[i];
+        return CLIENTS[0];
+      }
+
+      function initials(name) {
+        var parts = name.trim().split(/\s+/);
+        return ((parts[0] || '')[0] || '') + ((parts[1] || '')[0] || '');
+      }
+
+      // -----------------------------
+      // DOM refs
+      // -----------------------------
+      var workspace = $('workspace');
+      var roleClientBtn = $('roleClientBtn');
+      var roleCrmBtn = $('roleCrmBtn');
+      var presetBtns = qa('.preset-btn[data-preset]');
+
+      var appbarScreenTitle = $('appbarScreenTitle');
+      var clientScenarioBadge = $('clientScenarioBadge');
+
+      var screenForm = $('screen-form');
+      var screenSuccess = $('screen-success');
+      var screenRefusal = $('screen-refusal');
+      var screenTimeout = $('screen-timeout');
+
+      var fioInput = $('fioInput');
+      var innInput = $('innInput');
+      var innHint = $('innHint');
+      var submitBtn = $('submitBtn');
+      var submitBtnText = $('submitBtnText');
+
+      var processingBox = $('processingBox');
+      var progressBar = $('progressBar');
+      var processingTitle = $('processingTitle');
+      var procStep1 = $('procStep1');
+      var procStep2 = $('procStep2');
+      var procStep3 = $('procStep3');
+
+      var toggleCvcBtn = $('toggleCvcBtn');
+      var vcCvc = $('vcCvc');
+      var vcHolder = $('vcHolder');
+
+      var recruiterHint = $('recruiterHint');
+      var openCrmFromHint = $('openCrmFromHint');
+      var newApplicationBtn1 = $('newApplicationBtn1');
+      var newApplicationBtn2 = $('newApplicationBtn2');
+      var newApplicationBtn3 = $('newApplicationBtn3');
+
+      // Scenario 3 client screen and internal system log
+      var clientLoading = $('clientLoading');
+      var pendingResult = $('pendingResult');
+      var syslogBody = $('syslogBody');
+
+      // CRM
+      var crmSearchInput = $('crmSearchInput');
+      var crmClearFilter = $('crmClearFilter');
+      var filterLimitTag = $('filterLimitTag');
+      var limitTagCount = $('limitTagCount');
+      var crmResultsMeta = $('crmResultsMeta');
+      var crmListCount = $('crmListCount');
+      var clientList = $('clientList');
+      var clientCard = $('clientCard');
+
+      // -----------------------------
+      // Screen / role management
+      // -----------------------------
+      function showScreen(name) {
+        var map = {
+          form: screenForm,
+          success: screenSuccess,
+          refusal: screenRefusal,
+          timeout: screenTimeout
+        };
+        Object.keys(map).forEach(function (k) {
+          map[k].classList.toggle('is-active', k === name);
+        });
+
+        // appbar title
+        var titles = {
+          form: 'Заявка на дебетовую карту',
+          success: 'Карта выпущена',
+          refusal: 'Результат заявки',
+          timeout: 'Статус заявки'
+        };
+        appbarScreenTitle.textContent = titles[name] || titles.form;
+
+        // recruiter hint only on refusal screen
+        recruiterHint.style.display = (name === 'refusal') ? 'block' : 'none';
+      }
+
+      function setRole(role) {
+        state.role = role;
+        workspace.classList.toggle('view-client', role === 'client');
+        workspace.classList.toggle('view-crm', role === 'crm');
+        roleClientBtn.classList.toggle('is-active', role === 'client');
+        roleCrmBtn.classList.toggle('is-active', role === 'crm');
+        roleClientBtn.setAttribute('aria-pressed', role === 'client' ? 'true' : 'false');
+        roleCrmBtn.setAttribute('aria-pressed', role === 'crm' ? 'true' : 'false');
+
+        // On mobile/narrow layouts both are visible; scroll to relevant panel for convenience
+        if (window.innerWidth <= 1080) {
+          var target = role === 'crm' ? $('crmPanel') : $('clientPanel');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function setPreset(preset) {
+        state.preset = preset;
+        presetBtns.forEach(function (btn) {
+          btn.classList.toggle('is-active', Number(btn.getAttribute('data-preset')) === preset);
+        });
+        clientScenarioBadge.textContent = String(preset);
+        resetFlow();
+      }
+
+      function resetProcessingUI() {
+        processingBox.classList.remove('is-visible');
+        progressBar.style.width = '0%';
+        processingTitle.textContent = 'Проверка заявки...';
+        [procStep1, procStep2, procStep3].forEach(function (el) {
+          el.classList.remove('is-active', 'is-done');
+        });
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Отправить заявку';
+        state.isProcessing = false;
+      }
+
+      function resetClientPendingUI() {
+        clientLoading.classList.remove('is-visible');
+        pendingResult.classList.remove('is-visible');
+      }
+
+      function resetFlow() {
+        clearTimers();
+        resetProcessingUI();
+        resetClientPendingUI();
+        clearInnError();
+        state.cvcVisible = false;
+        vcCvc.textContent = '•••';
+        toggleCvcBtn.textContent = 'Показать CVC';
+        toggleCvcBtn.setAttribute('aria-pressed', 'false');
+        showScreen('form');
+        // Keep CRM state as-is (tag appears only when scenario 2 actually happens),
+        // but selection stays.
+        renderCrm();
+      }
+
+      function fullResetToPreset(preset) {
+        // For a clean demo: when switching presets, reset the scenario outcome artifacts.
+        // This keeps the demo predictable for recruiter.
+        state.ivanovHasLimitTag = false;
+        state.ivanovTagTimestamp = null;
+        state.ivanovLog = [];
+        state.syslogEntries = [];
+        state.crmFilter = null;
+        state.crmSearch = '';
+        crmSearchInput.value = '';
+        filterLimitTag.classList.remove('is-active');
+        filterLimitTag.setAttribute('aria-pressed', 'false');
+        setPreset(preset);
+      }
+
+      // -----------------------------
+      // Validation (FT-02 / ФТ-03 guard)
+      // -----------------------------
+      function showInnError(message) {
+        innInput.classList.add('input-error');
+        innHint.textContent = message;
+        innHint.classList.add('error');
+      }
+      function clearInnError() {
+        innInput.classList.remove('input-error');
+        innHint.textContent = 'Введите 12 цифр ИНН физического лица.';
+        innHint.classList.remove('error');
+      }
+      function validateForm() {
+        var inn = normalizeInn(innInput.value);
+        innInput.value = inn;
+        if (!inn) {
+          showInnError('Поле ИНН обязательно. Введите 12 цифр.');
+          innInput.focus();
+          return false;
+        }
+        if (!/^\d{12}$/.test(inn)) {
+          showInnError('ИНН должен содержать ровно 12 цифр. Сейчас введено: ' + inn.length + '.');
+          innInput.focus();
+          return false;
+        }
+        clearInnError();
+        return true;
+      }
+
+      // -----------------------------
+      // Processing animation (0.8s)
+      // -----------------------------
+      function runProcessing(onDone) {
+        clearTimers();
+        state.isProcessing = true;
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Отправка...';
+        processingBox.classList.add('is-visible');
+        progressBar.style.width = '8%';
+        processingTitle.textContent = 'Проверка заявки...';
+
+        procStep1.classList.add('is-active');
+        procStep2.classList.remove('is-active', 'is-done');
+        procStep3.classList.remove('is-active', 'is-done');
+
+        later(function () {
+          progressBar.style.width = '38%';
+        }, 120);
+
+        later(function () {
+          procStep1.classList.remove('is-active');
+          procStep1.classList.add('is-done');
+          procStep2.classList.add('is-active');
+          progressBar.style.width = '68%';
+          processingTitle.textContent = 'Запрос в ЕСУПК ЦБ РФ...';
+        }, 350);
+
+        later(function () {
+          procStep2.classList.remove('is-active');
+          procStep2.classList.add('is-done');
+          procStep3.classList.add('is-active');
+          progressBar.style.width = '100%';
+          processingTitle.textContent = 'Формирование решения...';
+        }, 620);
+
+        later(function () {
+          procStep3.classList.remove('is-active');
+          procStep3.classList.add('is-done');
+          state.isProcessing = false;
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'Отправить заявку';
+          if (typeof onDone === 'function') onDone();
+        }, 850);
+      }
+
+      // -----------------------------
+      // Scenario outcomes
+      // -----------------------------
+      function updateCardHolder() {
+        var fio = (fioInput.value || 'Иванов Иван Иванович').trim();
+        var parts = fio.split(/\s+/);
+        // simple translit-free fallback: show latin-like placeholder if cyrillic; but better keep readable
+        // We'll map common Cyrillic letters for demo; otherwise fallback to IVAN IVANOV.
+        var map = {
+          'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'E','Ё':'E','Ж':'ZH','З':'Z','И':'I','Й':'Y','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U','Ф':'F','Х':'KH','Ц':'TS','Ч':'CH','Ш':'SH','Щ':'SCH','Ъ':'','Ы':'Y','Ь':'','Э':'E','Ю':'YU','Я':'YA',
+          'а':'A','б':'B','в':'V','г':'G','д':'D','е':'E','ё':'E','ж':'ZH','з':'Z','и':'I','й':'Y','к':'K','л':'L','м':'M','н':'N','о':'O','п':'P','р':'R','с':'S','т':'T','у':'U','ф':'F','х':'KH','ц':'TS','ч':'CH','ш':'SH','щ':'SCH','ъ':'','ы':'Y','ь':'','э':'E','ю':'YU','я':'YA'
+        };
+        function translit(s) {
+          return s.split('').map(function (ch) { return Object.prototype.hasOwnProperty.call(map, ch) ? map[ch] : ch; }).join('');
+        }
+        var first = parts[1] || parts[0] || 'Ivan';
+        var last = parts[0] || 'Ivanov';
+        var holder = (translit(first) + ' ' + translit(last)).replace(/[^A-Za-z\s-]/g, '').trim().toUpperCase();
+        if (!holder) holder = 'IVAN IVANOV';
+        vcHolder.textContent = holder;
+      }
+
+      function handleSubmit() {
+        if (state.isProcessing) return;
+        if (!validateForm()) return;
+
+        updateCardHolder();
+
+        // Сценарий 3: клиент видит только нейтральную загрузку без деталей интеграций
+        if (state.preset === 3) {
+          runNeutralSubmission(function () {
+            timeoutScenario();
+          });
+          return;
+        }
+
+        runProcessing(function () {
+          if (state.preset === 1) {
+            approveScenario();
+          } else {
+            refuseScenario();
+          }
+        });
+      }
+
+      function runNeutralSubmission(onDone) {
+        clearTimers();
+        state.isProcessing = true;
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Отправка...';
+        processingBox.classList.remove('is-visible');
+        resetClientPendingUI();
+        showScreen('timeout');
+        clientLoading.classList.add('is-visible');
+
+        later(function () {
+          clientLoading.classList.remove('is-visible');
+          state.isProcessing = false;
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'Отправить заявку';
+          if (typeof onDone === 'function') onDone();
+        }, 1200);
+      }
+
+      function approveScenario() {
+        state.lastResult = 'approved';
+        // Reset the Ivanov tag only if it was from previous run? keep clean: success doesn't add tag
+        // but do not erase previous refusal evidence if it exists; user may want to compare.
+        showScreen('success');
+        // reflect in CRM log for Ivanov as a clean check if he had no refusal
+        renderCrm();
+      }
+
+      function refuseScenario() {
+        state.lastResult = 'refused';
+        // Record CRM tag + log for Ivanov
+        var d = new Date();
+        state.ivanovHasLimitTag = true;
+        state.ivanovTagTimestamp = formatDateTime(d);
+        state.ivanovLog = buildRefusalLog(d);
+        // Ensure Ivanov is visible/selected
+        state.selectedClientId = 'ivanov';
+        showScreen('refusal');
+        renderCrm();
+      }
+
+      function timeoutScenario() {
+        state.lastResult = 'timeout';
+        showScreen('timeout');
+        resetClientPendingUI();
+        pendingResult.classList.add('is-visible');
+        // Техническая информация фиксируется только во внутреннем системном логе CRM
+        state.syslogEntries = buildSyslogEntries(new Date());
+        renderCrm();
+      }
+
+      function buildRefusalLog(d) {
+        var t = function(offsetSec) {
+          var dd = new Date(d.getTime() + offsetSec * 1000);
+          return formatDateTime(dd);
+        };
+        return [
+          { time: t(0),  cls: '',     text: '<strong>Заявка создана</strong> — ДБО, продукт: виртуальная дебетовая карта (ФТ-01).' },
+          { time: t(1),  cls: '',     text: '<strong>Валидация данных пройдена</strong> — ФИО/ИНН проверены, формат корректен (ФТ-02/03).' },
+          { time: t(2),  cls: '',     text: '<strong>Проверка внутренних баз</strong> — дубликатов/блокировок не найдено.' },
+          { time: t(3),  cls: 'warn', text: '<strong>Запрос в ЕСУПК ЦБ РФ по ИНН</strong> — получен ответ: количество действующих карт ≥ 20 (лимит исчерпан).' },
+          { time: t(3),  cls: 'danger', text: '<strong>Решение: отказ по лимиту ЦБ</strong> — выпуск карты заблокирован (ФТ-05, ФТ-12–ФТ-14).' },
+          { time: t(4),  cls: 'danger', text: '<strong>Тег присвоен</strong> — <span style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">Отказ_Лимит_ЦБ_20</span> (ФТ-20, ФТ-21).' },
+          { time: t(4),  cls: '',     text: '<strong>Клиенту показано нейтральное сообщение</strong> — без раскрытия причины/лимита/ЦБ (ФТ-05).' }
+        ];
+      }
+
+      function buildSyslogEntries(d) {
+        var t = function (offsetSec) {
+          return formatDateTime(new Date(d.getTime() + offsetSec * 1000));
+        };
+        return [
+          { time: t(-9), cls: '', text: 'Запрос в ЕСУПК ЦБ РФ по ИНН: попытка 1/3 (3 сек) — нет ответа.' },
+          { time: t(-6), cls: '', text: 'Запрос в ЕСУПК ЦБ РФ по ИНН: попытка 2/3 (3 сек) — нет ответа.' },
+          { time: t(-3), cls: '', text: 'Запрос в ЕСУПК ЦБ РФ по ИНН: попытка 3/3 (3 сек) — нет ответа.' },
+          { time: t(0), cls: 'is-warn', text: 'Все попытки исчерпаны. Перевод заявки в фоновую очередь АБС; повторный запрос по регламенту.' },
+          { time: t(0), cls: '', text: 'Клиентскому ДБО отправлено нейтральное сообщение «Заявка принята в рассмотрение» без раскрытия технических деталей.' }
+        ];
+      }
+
+      function renderSyslog() {
+        if (!state.syslogEntries.length) {
+          syslogBody.innerHTML = '<div class="syslog-empty">Событий по опросу ЕСУПК пока нет. Запустите Сценарий 3, чтобы увидеть попытки и перевод заявки в фоновую очередь.</div>';
+          return;
+        }
+        syslogBody.innerHTML = state.syslogEntries.map(function (item) {
+          return '<div class="syslog-line ' + (item.cls || '') + '">'
+            + '<span class="syslog-time">' + escapeHtml(item.time) + '</span>'
+            + '<span>' + escapeHtml(item.text) + '</span>'
+            + '</div>';
+        }).join('');
+      }
+
+      // -----------------------------
+      // CRM rendering
+      // -----------------------------
+      function getFilteredClients() {
+        var q = (state.crmSearch || '').trim().toLowerCase();
+        return CLIENTS.filter(function (c) {
+          var matchesSearch = !q || c.name.toLowerCase().indexOf(q) !== -1 || c.inn.indexOf(q) !== -1;
+          var hasLimitTag = (c.id === 'ivanov' && state.ivanovHasLimitTag);
+          var matchesTag = !state.crmFilter || (state.crmFilter === 'limit' && hasLimitTag);
+          return matchesSearch && matchesTag;
+        });
+      }
+
+      function renderClientList() {
+        var items = getFilteredClients();
+        crmListCount.textContent = String(items.length);
+        crmResultsMeta.textContent = 'Показано: ' + items.length + ' ' + pluralClients(items.length);
+
+        if (!items.length) {
+          clientList.innerHTML = '<div class="crm-card-empty" style="min-height:120px; padding:20px;">Записи по заданным параметрам фильтра не найдены.</div>';
+          return;
+        }
+
+        // Ensure selected client is visible; if not, select first visible
+        var visibleIds = items.map(function (c) { return c.id; });
+        if (visibleIds.indexOf(state.selectedClientId) === -1) {
+          state.selectedClientId = items[0].id;
+        }
+
+        clientList.innerHTML = items.map(function (c) {
+          var selected = c.id === state.selectedClientId;
+          var hasLimit = (c.id === 'ivanov' && state.ivanovHasLimitTag);
+          var badge = '';
+          var time = '';
+          if (hasLimit) {
+            badge = '<span class="mini-badge red">Отказ_Лимит_ЦБ_20</span>';
+            time = '<span class="client-time">' + escapeHtml(formatShortTs(state.ivanovTagTimestamp)) + '</span>';
+          } else if (c.id === 'petrova') {
+            badge = '<span class="mini-badge green">Активный клиент</span>';
+          } else if (c.id === 'sidorov') {
+            badge = '<span class="mini-badge gray">Премиум</span>';
+          } else {
+            badge = '<span class="mini-badge gray">Без инцидентов</span>';
+          }
+          return ''
+            + '<div class="client-item ' + (selected ? 'is-selected' : '') + '" data-client-id="' + escapeHtml(c.id) + '" role="button" tabindex="0" aria-pressed="' + (selected ? 'true' : 'false') + '">'
+            +   '<div class="client-item-top">'
+            +     '<div class="client-name">' + escapeHtml(c.name) + '</div>'
+            +     time
+            +   '</div>'
+            +   '<div class="client-inn">ИНН ' + escapeHtml(c.inn) + '</div>'
+            +   '<div class="client-meta">' + badge + '</div>'
+            + '</div>';
+        }).join('');
+      }
+
+      function pluralClients(n) {
+        var mod10 = n % 10, mod100 = n % 100;
+        if (mod100 >= 11 && mod100 <= 19) return 'клиентов';
+        if (mod10 === 1) return 'клиент';
+        if (mod10 >= 2 && mod10 <= 4) return 'клиента';
+        return 'клиентов';
+      }
+
+      function formatShortTs(ts) {
+        // ts is "DD.MM.YYYY HH:MM:SS"
+        if (!ts) return '';
+        // show DD.MM.YYYY HH:MM
+        return ts.slice(0, 16);
+      }
+
+      function renderClientCard() {
+        var c = getClientById(state.selectedClientId);
+        if (!c) {
+          clientCard.innerHTML = '<div class="crm-card-empty">Выберите клиента из списка слева.</div>';
+          return;
+        }
+
+        var isIvanov = c.id === 'ivanov';
+        var hasLimit = isIvanov && state.ivanovHasLimitTag;
+
+        var statusFlag = '';
+        if (hasLimit) {
+          statusFlag = '<div class="risk-flag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Есть активный тег отказа</span></div>';
+        } else {
+          statusFlag = '<div class="risk-flag ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Инцидентов по лимиту нет</span></div>';
+        }
+
+        var tagsHtml = '';
+        if (hasLimit) {
+          tagsHtml = '<div class="tag-badges">'
+            + '<span class="tag-badge red">'
+            +   '<span>Отказ_Лимит_ЦБ_20</span>'
+            +   '<span class="tag-time">· ' + escapeHtml(state.ivanovTagTimestamp) + '</span>'
+            + '</span>'
+            + '</div>';
+        } else {
+          tagsHtml = '<div class="no-tags">Теги по проверке лимита карт отсутствуют.</div>';
+        }
+
+        var logHtml = '';
+        if (isIvanov && state.ivanovLog.length) {
+          logHtml = '<div class="log-list">' + state.ivanovLog.map(function (item) {
+            return '<div class="log-item">'
+              + '<div class="log-time">' + escapeHtml(item.time) + '</div>'
+              + '<div class="log-event ' + (item.cls || '') + '">' + item.text + '</div>'
+              + '</div>';
+          }).join('') + '</div>';
+        } else if (isIvanov) {
+          logHtml = '<div class="log-list">'
+            + '<div class="log-item"><div class="log-time">—</div><div class="log-event">Событий по проверке лимита карт пока нет. Запустите <strong>Сценарий 2</strong>, чтобы увидеть отказ и тег.</div></div>'
+            + '</div>';
+        } else {
+          logHtml = '<div class="log-list">'
+            + '<div class="log-item"><div class="log-time">—</div><div class="log-event">Нет событий по отказу по лимиту карт. Карточка показана для демонстрации фильтрации.</div></div>'
+            + '</div>';
+        }
+
+        var extraNote = '';
+        if (hasLimit) {
+          extraNote = '<div class="crm-note" style="margin-top:14px; background:#fff8f8; border-color:#f2dada; color:#7a4a4a;"><strong>Фиксация для СБ (ФТ-20/21):</strong> событие отказа по лимиту карт записано в карточке клиента. Тег используется для фильтрации и контроля повторных попыток. Клиенту причина не раскрывается.</div>';
+        }
+
+        clientCard.innerHTML = ''
+          + '<div class="client-card-head">'
+          +   '<div class="client-card-id">'
+          +     '<div class="client-avatar" aria-hidden="true">' + escapeHtml(initials(c.name)) + '</div>'
+          +     '<div>'
+          +       '<div class="client-card-name">' + escapeHtml(c.name) + '</div>'
+          +       '<div class="client-card-sub">Карточка клиента · проверка выдачи дебетовых карт</div>'
+          +     '</div>'
+          +   '</div>'
+          +   statusFlag
+          + '</div>'
+          + '<div class="card-section">'
+          +   '<div class="card-section-title">Данные клиента</div>'
+          +   '<div class="info-grid">'
+          +     '<div class="info-item"><span class="info-label">ИНН</span><span class="info-value" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">' + escapeHtml(c.inn) + '</span></div>'
+          +     '<div class="info-item"><span class="info-label">Телефон</span><span class="info-value">' + escapeHtml(c.phone) + '</span></div>'
+          +     '<div class="info-item"><span class="info-label">Сегмент</span><span class="info-value">' + escapeHtml(c.segment) + '</span></div>'
+          +     '<div class="info-item"><span class="info-label">Продукт (последняя заявка)</span><span class="info-value">' + escapeHtml(c.product) + '</span></div>'
+          +   '</div>'
+          + '</div>'
+          + '<div class="card-section">'
+          +   '<div class="card-section-title">Теги проверки (CRM)</div>'
+          +   tagsHtml
+          + '</div>'
+          + '<div class="card-section">'
+          +   '<div class="card-section-title">Лог проверки</div>'
+          +   logHtml
+          +   extraNote
+          + '</div>';
+      }
+
+      function updateFilterUI() {
+        var active = state.crmFilter === 'limit';
+        filterLimitTag.classList.toggle('is-active', active);
+        filterLimitTag.setAttribute('aria-pressed', active ? 'true' : 'false');
+        limitTagCount.textContent = state.ivanovHasLimitTag ? '1' : '0';
+      }
+
+      function renderCrm() {
+        updateFilterUI();
+        renderClientList();
+        renderClientCard();
+        renderSyslog();
+      }
+
+      // -----------------------------
+      // Events
+      // -----------------------------
+      function bindEvents() {
+        // Role switch
+        roleClientBtn.addEventListener('click', function () { setRole('client'); });
+        roleCrmBtn.addEventListener('click', function () { setRole('crm'); });
+
+        // Presets
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = Number(btn.getAttribute('data-preset'));
+            fullResetToPreset(p);
+          });
+        });
+
+        // Submit
+        submitBtn.addEventListener('click', handleSubmit);
+
+        // INN input: digits only + clear error on edit
+        innInput.addEventListener('input', function () {
+          var cleaned = normalizeInn(innInput.value);
+          if (innInput.value !== cleaned) innInput.value = cleaned;
+          if (innInput.classList.contains('input-error')) {
+            // live-clear when becomes valid
+            if (/^\d{12}$/.test(cleaned)) clearInnError();
+          }
+        });
+        innInput.addEventListener('blur', function () {
+          // soft validation hint only if user typed something invalid
+          var v = normalizeInn(innInput.value);
+          if (v && !/^\d{12}$/.test(v)) {
+            showInnError('ИНН должен содержать ровно 12 цифр. Сейчас введено: ' + v.length + '.');
+          }
+        });
+
+        // CVC toggle
+        toggleCvcBtn.addEventListener('click', function () {
+          state.cvcVisible = !state.cvcVisible;
+          vcCvc.textContent = state.cvcVisible ? '731' : '•••';
+          toggleCvcBtn.textContent = state.cvcVisible ? 'Скрыть CVC' : 'Показать CVC';
+          toggleCvcBtn.setAttribute('aria-pressed', state.cvcVisible ? 'true' : 'false');
+        });
+
+        // New application buttons
+        [newApplicationBtn1, newApplicationBtn2, newApplicationBtn3].forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            resetFlow();
+            // keep same preset; focus form
+            later(function () { innInput.focus(); }, 50);
+          });
+        });
+
+        // Recruiter hint -> open CRM and focus Ivanov
+        openCrmFromHint.addEventListener('click', function () {
+          state.selectedClientId = 'ivanov';
+          setRole('crm');
+          renderCrm();
+          // highlight card briefly
+          var card = $('clientCard');
+          if (card) {
+            card.style.boxShadow = '0 0 0 2px rgba(201,75,75,0.18), 0 26px 64px -34px rgba(16,37,34,0.42)';
+            later(function () { card.style.boxShadow = ''; }, 900);
+          }
+        });
+
+        // CRM filter
+        filterLimitTag.addEventListener('click', function () {
+          state.crmFilter = (state.crmFilter === 'limit') ? null : 'limit';
+          // when enabling filter, ensure a visible item is selected
+          renderCrm();
+        });
+
+        crmClearFilter.addEventListener('click', function () {
+          state.crmFilter = null;
+          state.crmSearch = '';
+          crmSearchInput.value = '';
+          renderCrm();
+        });
+
+        crmSearchInput.addEventListener('input', function () {
+          state.crmSearch = crmSearchInput.value || '';
+          renderCrm();
+        });
+
+        // Client list click/keyboard (event delegation)
+        clientList.addEventListener('click', function (e) {
+          var item = e.target.closest('[data-client-id]');
+          if (!item) return;
+          state.selectedClientId = item.getAttribute('data-client-id');
+          renderCrm();
+        });
+        clientList.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          var item = e.target.closest('[data-client-id]');
+          if (!item) return;
+          e.preventDefault();
+          state.selectedClientId = item.getAttribute('data-client-id');
+          renderCrm();
+        });
+
+        // Allow pressing Enter on INN to submit
+        innInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSubmit();
+          }
+        });
+      }
+
+      // -----------------------------
+      // Init
+      // -----------------------------
+      function init() {
+        bindEvents();
+        // Default: preset 1, client role
+        state.ivanovHasLimitTag = false;
+        state.ivanovLog = [];
+        updateCardHolder();
+        renderCrm();
+        setRole('client');
+        setPreset(1);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
