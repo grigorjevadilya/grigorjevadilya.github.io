@@ -782,11 +782,10 @@ svg {
 .case-card__visual {
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  min-height: 190px;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 156px;
   padding: 18px;
   overflow: hidden;
 }
@@ -819,21 +818,21 @@ svg {
 }
 
 .case-card__visual--4 {
-  background: linear-gradient(135deg, #ececea 0%, #d7dad6 55%, #b8beb8 100%);
+  background: linear-gradient(135deg, #f0ddd1 0%, #d9b89d 55%, #bf9475 100%);
 }
 
 .case-card__visual--5 {
-  background: linear-gradient(135deg, #ebe7e2 0%, #d8d1c8 55%, #bfb5a7 100%);
+  background: linear-gradient(135deg, #e4e0da 0%, #cdc6bc 55%, #b2a89b 100%);
 }
 
-/* Header for text-only case cards (04, 05) */
+/* Legacy support (case-03 used .case-card__top) */
 .case-card__top {
   position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 140px;
+  gap: 14px;
+  min-height: 156px;
   padding: 18px;
   overflow: hidden;
   background: linear-gradient(135deg, #e8eeeb 0%, #d4e2db 55%, #b8cec3 100%);
@@ -871,8 +870,8 @@ svg {
   top: auto;
   left: auto;
   z-index: 1;
-  max-width: calc(100% - 72px);
-  line-height: 1.45;
+  max-width: calc(100% - 68px);
+  line-height: 1.35;
 }
 
 .case-card__top .case-card__num {
@@ -881,21 +880,27 @@ svg {
   align-self: flex-end;
 }
 
-
 .case-card__label {
   position: relative;
   z-index: 1;
-  max-width: calc(100% - 72px);
-  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 68px);
+  padding: 8px 12px;
+  border: 1px solid rgba(35, 52, 49, 0.08);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
-  color: var(--ink-soft);
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.84);
+  color: #485856;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .case-card__num {
@@ -917,6 +922,13 @@ svg {
   flex-direction: column;
   gap: 12px;
   padding: 22px 24px 24px;
+}
+
+.case-card__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .case-card__tags {
@@ -985,6 +997,7 @@ svg {
 }
 
 .case-card p.case-card__result {
+  margin-top: auto;
   padding: 11px 14px;
   border-radius: 12px;
   background: var(--accent-soft);
@@ -1666,7 +1679,14 @@ a.contact-link__value:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 22px;
+  justify-content: flex-end;
+  gap: 10px 12px;
+  margin-left: auto;
+}
+
+.case-footer__links .button {
+  padding: 12px 18px;
+  font-size: 0.84rem;
 }
 
 .case-footer__next {
@@ -1698,6 +1718,16 @@ a.contact-link__value:hover {
   }
 
   .case-footer .button {
+    width: 100%;
+  }
+
+  .case-footer__links {
+    width: 100%;
+    margin-left: 0;
+    justify-content: stretch;
+  }
+
+  .case-footer__links .button {
     width: 100%;
   }
 
@@ -2151,19 +2181,18 @@ a.contact-link__value:hover {
     font-size: 1.35rem;
   }
 
-  .case-card__visual {
-    min-height: 150px;
-  }
-
+  .case-card__visual,
   .case-card__top {
-    min-height: 120px;
+    min-height: 132px;
     padding: 16px;
-    gap: 12px;
+    gap: 10px;
   }
 
+  .case-card__label,
   .case-card__top .case-card__label {
-    max-width: calc(100% - 58px);
-    font-size: 0.62rem;
+    max-width: calc(100% - 56px);
+    font-size: 0.58rem;
+    padding: 7px 10px;
   }
 
   .mobile-quicknav {
