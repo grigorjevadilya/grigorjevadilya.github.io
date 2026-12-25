@@ -1665,6 +1665,31 @@ a.contact-link__value:hover {
   font-weight: 600;
 }
 
+.nda-note__link {
+  display: inline;
+  margin-left: 0.2em;
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 111, 99, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.nda-note__link span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.nda-note__link:hover {
+  color: var(--accent);
+  text-decoration-color: rgba(47, 111, 99, 0.75);
+}
+
+.nda-note__link:hover span {
+  transform: translateX(3px);
+}
+
 .case-footer {
   display: flex;
   flex-wrap: wrap;
